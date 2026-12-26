@@ -217,14 +217,20 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                 {day.feastNote && (
                   <p className="mt-0.5 text-xs font-semibold text-[#1E3A5F]">{day.feastNote}</p>
                 )}
-                <ul className="tabular-times mt-2 space-y-1 text-sm">
-                  {day.items.map((it, idx) => (
-                    <li key={idx} className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium text-[#1E293B]">{it.title}</span>
-                      <span className="shrink-0 font-bold text-[#8C1D2C]">{it.time}</span>
-                    </li>
-                  ))}
-                </ul>
+                {day.items.length > 0 ? (
+                  <ul className="tabular-times mt-2 space-y-1 text-sm">
+                    {day.items.map((it, idx) => (
+                      <li key={idx} className="flex items-baseline justify-between gap-2">
+                        <span className="font-medium text-[#1E293B]">{it.title}</span>
+                        <span className="shrink-0 font-bold text-[#8C1D2C]">{it.time}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-xs italic text-[#475569]">
+                    No scheduled liturgical services
+                  </p>
+                )}
               </div>
             ))}
           </div>

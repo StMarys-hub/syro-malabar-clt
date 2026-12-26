@@ -579,7 +579,7 @@ export const PARISH_APPS = [
     subtitle_ml: 'ഇടവക കുടുംബ രജിസ്ട്രേഷൻ',
     url: 'https://stthomas.parishon.net/charlotte/site/login',
     description:
-      'Official St. Thomas Diocese parishioner portal for family registration, sacramental records,CCD enrollment, and annual contributions.',
+      'Official St. Thomas Diocese parishioner portal for family registration, sacramental records, CCD enrollment, and annual contributions.',
     highlights: ['New Family Registration', 'CCD Enrollment', 'Contribution Statements'],
     secondaryLinks: [],
   },

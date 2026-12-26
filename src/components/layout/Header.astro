@@ -11,13 +11,13 @@ const { currentPath = '/' } = Astro.props;
 
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'Worship & Sacraments', href: '/worship' },
+  { label: 'Worship', href: '/worship' },
   { label: 'Liturgy & Readings', href: '/liturgy' },
   { label: 'Bulletins', href: '/bulletins' },
   { label: 'Ministries', href: '/ministries' },
-  { label: 'Parish Apps', href: '/apps' },
+  { label: 'Apps', href: '/apps' },
   { label: 'About', href: '/about' },
-  { label: 'Visit & Connect', href: '/visit' },
+  { label: 'Visit', href: '/visit' },
 ];
 
 function isActive(href: string): boolean {
@@ -51,7 +51,7 @@ function isActive(href: string): boolean {
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary navigation" class="hidden xl:flex xl:items-center xl:gap-1">
+    <nav aria-label="Primary navigation" class="hidden lg:flex lg:items-center lg:gap-1">
       {
         navItems.map((item) => {
           const active = isActive(item.href);
@@ -60,7 +60,7 @@ function isActive(href: string): boolean {
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
+                'whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors',
                 active
                   ? 'bg-[#EEF3F8] text-[#1E3A5F]'
                   : 'text-[#1E293B] hover:bg-[#FAF8F5] hover:text-[#235789]',
@@ -75,7 +75,7 @@ function isActive(href: string): boolean {
         href={SOCIAL_LINKS.parishApp}
         target="_blank"
         rel="noopener noreferrer"
-        class="ml-2 inline-flex items-center gap-1.5 rounded-full bg-[#1E3A5F] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:bg-[#13294B]"
+        class="ml-1.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1E3A5F] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:bg-[#13294B]"
       >
         <MarThomaCross size={16} class="text-[#C49A45]" />
         <span>Parish App</span>
@@ -83,7 +83,7 @@ function isActive(href: string): boolean {
     </nav>
 
     <!-- Mobile Menu Toggle -->
-    <div class="flex items-center gap-2 xl:hidden">
+    <div class="flex items-center gap-2 lg:hidden">
       <a
         href={SOCIAL_LINKS.parishApp}
         target="_blank"
@@ -114,7 +114,7 @@ function isActive(href: string): boolean {
   <nav
     id="mobile-nav-drawer"
     aria-label="Mobile navigation"
-    class="hidden border-t border-[#E3DCD2] bg-white px-4 pt-2 pb-5 shadow-lg xl:hidden"
+    class="hidden border-t border-[#E3DCD2] bg-white px-4 pt-2 pb-5 shadow-lg lg:hidden"
   >
     <ul class="grid gap-1">
       {
