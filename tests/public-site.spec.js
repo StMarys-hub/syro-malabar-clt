@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const pages = require('./pages');
 
 const MENU_LINKS = ['Home', 'Parish History', 'Diocese History', 'Syro-Malabar Church', 'Our Parish Vicar',
-  'Bulletins', 'Liturgical Books', 'Sacraments', 'Mass Schedule', 'Ministries', 'Contact'];
+  'Bulletins', 'Liturgical Books', 'Sacraments', 'Mass Schedule', 'Ministries', 'Apps', 'Contact'];
 
 // Errors from our own code fail the test; errors from outside services (like the liturgical calendar) don't.
 function watchForErrors(page) {
@@ -101,6 +101,13 @@ test('contact page has the phone number, email and address', async ({ page }) =>
   await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
   await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
   await expect(page.getByText('715 E Arrowood Rd').first()).toBeVisible();
+});
+
+test('apps page lists all official St. Mary\'s Parish apps', async ({ page }) => {
+  await page.goto('/apps');
+  await expect(page.locator('a[href="https://app.stmarysyroclt.org/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://stmarys-hub.github.io/Ephphatha/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://stmarys-hub.github.io/carol/"]').first()).toBeVisible();
 });
 
 test.describe('on a phone', () => {

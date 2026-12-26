@@ -9,5 +9,6 @@ module.exports = [
   { path: '/liturgy/liturgical-books', title: 'Liturgical Books', heading: 'Liturgical Books' },
   { path: '/liturgy/sacraments', title: 'Sacraments', heading: 'Sacraments' },
   { path: '/ministries', title: 'Ministries', heading: 'Ministries' },
+  { path: '/apps', title: 'Parish Apps', heading: 'Parish Apps' },
   { path: '/contact', title: 'Contact', heading: 'Contact Us' },
 ];

@@ -1929,3 +1929,286 @@ h2 {
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
+
+/* Parish Apps Integration */
+.parish-apps-section,
+.home-apps-section {
+  padding: 56px 20px 68px;
+  background: #f7fafc;
+  border-top: 1px solid #e5f1f9;
+}
+
+.parish-apps-intro {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.parish-apps-intro h2,
+.home-apps-header h2 {
+  margin: 6px 0 10px;
+  color: #1f2933;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+}
+
+.parish-apps-intro p,
+.home-apps-header p {
+  margin: 0;
+  color: #4b5866;
+}
+
+.home-apps-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.parish-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.parish-app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #d8ebf8;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 71, 124, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parish-app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(15, 71, 124, 0.12);
+}
+
+.parish-app-card-featured {
+  grid-column: 1 / -1;
+  border-color: #b7d7ee;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f8fc 100%);
+}
+
+.parish-app-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.parish-app-emblem {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(15, 35, 58, 0.18);
+}
+
+.parish-app-svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+
+.parish-app-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.parish-app-meta h3 {
+  margin: 6px 0 2px;
+  color: #1f2933;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.parish-app-subtitle {
+  margin: 0;
+  color: #235789;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.parish-app-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #edf4f9;
+  color: #235789;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-badge-primary {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+.app-badge-offline {
+  background: #e9f7ef;
+  color: #166534;
+}
+
+.app-badge-push {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.app-badge-seasonal {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.parish-app-description {
+  margin: 0;
+  color: #42505d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.parish-app-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e7f1f8;
+  list-style: none;
+}
+
+.parish-app-highlights li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f2f6f8;
+  color: #273747;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.parish-app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.app-btn-primary {
+  background: #235789;
+  color: #ffffff;
+  border: 1px solid #235789;
+}
+
+.app-btn-primary:hover {
+  background: #184169;
+  border-color: #184169;
+}
+
+.app-btn-secondary {
+  background: #ffffff;
+  color: #235789;
+  border: 1px solid #b7d7ee;
+}
+
+.app-btn-secondary:hover {
+  background: #eef6fc;
+  border-color: #235789;
+}
+
+.pwa-install-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 24px 26px;
+  border: 1px solid #b7d7ee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 71, 124, 0.08);
+}
+
+.pwa-install-card h3 {
+  margin: 4px 0 8px;
+  color: #1f2933;
+}
+
+.pwa-install-card p {
+  margin: 0;
+  color: #42505d;
+}
+
+.bulletin-app-banner {
+  border-color: #b7d7ee;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f7fc 100%);
+}
+
+.bulletin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bulletin-card .bulletin-link-secondary {
+  background: #ffffff;
+  color: #235789;
+  border: 1px solid #b7d7ee;
+}
+
+.bulletin-card .bulletin-link-secondary:hover {
+  background: #eef6fc;
+  color: #184169;
+}
+
+@media (max-width: 960px) {
+  .home-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .parish-apps-grid,
+  .home-apps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parish-app-card-featured {
+    grid-column: auto;
+  }
+}

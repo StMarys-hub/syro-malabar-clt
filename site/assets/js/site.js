@@ -26,6 +26,7 @@ const navbarFallback = `
     </details>
     <a href="/#mass-times">Mass Schedule</a>
     <a data-page="ministries" href="/ministries">Ministries</a>
+    <a data-page="apps" href="/apps">Apps</a>
     <a data-page="contact" href="/contact">Contact</a>
     <a class="nav-button" href="https://stthomas.parishon.net/charlotte/site/login" target="_blank" rel="noopener noreferrer">Parish On Net</a>
   </nav>
