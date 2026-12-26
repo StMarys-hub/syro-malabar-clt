@@ -40,5 +40,6 @@ The homepage features an instant attention ribbon (`[ PARISH NOTICE ]`) directly
 
 - **Custom Parish App Subdomain (`app.stmarysyroclt.org`)**: Currently `https://parish-7tg.pages.dev/` is active. Once a DNS CNAME for `app.stmarysyroclt.org` is added, update `SOCIAL_LINKS.parishApp` in `src/data/parishContent.ts`.
 - **Dedicated Online Giving Link (Zelle / Stripe / Diocesan Giving)**: Currently `/visit#giving` routes parishioners to **Parish On Net** and the Parish Office. If a direct online donation URL is enabled, update `#giving` in `src/pages/visit.astro`.
+- **Adding Church & Event Photos to the Gallery**: Place new photos (`.jpg`, `.webp`, or `.png`) in `public/images/` and append an entry to `PARISH_GALLERY_BASE` in `src/data/parishContent.ts` (`category: 'Church & Sanctuary'` or `'Feasts & Events'`).
 - **Annual Parish Council / Ministry Leads Refresh**: Edit `VERIFIED_PARISH_INFO.trustees`, `PARISH_COUNCIL_MEMBERS`, `WARD_REPRESENTATIVES`, or `MINISTRIES_LIST` in `src/data/parishContent.ts`.
 - **Extending Liturgical Calendar Years**: Run `npm run liturgy:generate` (or `python scripts/liturgy/generate_liturgy.py --years 2026 2027 2028`) and `npm run liturgy:validate`.

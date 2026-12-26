@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   ALL_LITURGICAL_DAYS,
   getCharlotteDateIso,
@@ -8,6 +8,33 @@ import {
   LITURGICAL_SEASONS,
 } from '../../lib/liturgy';
 import type { LiturgicalDay, LiturgicalSeasonId } from '../../types/parish';
+import MarThomaCrossIcon from '../ui/MarThomaCrossIcon';
+
+const CELEBRATION_RANK_LABELS: Record<
+  LiturgicalDay['rank'],
+  { label: string; hint: string }
+> = {
+  solemnity: {
+    label: 'Major Feast (Solemnity / Thirunal)',
+    hint: 'Highest liturgical degree celebrating mysteries of Our Lord, Our Blessed Mother, or principal Apostles',
+  },
+  feast: {
+    label: 'Feast Day (Thirunal)',
+    hint: 'Liturgical feast day with dedicated proper Scripture readings',
+  },
+  sunday: {
+    label: "Lord's Day (Sunday)",
+    hint: 'Weekly celebration of the Resurrection with Sunday Qurbana lectionary readings',
+  },
+  memorial: {
+    label: 'Saint Commemoration',
+    hint: 'Commemoration (Ormma) of a Saint or Martyr within the liturgical season',
+  },
+  feria: {
+    label: 'Seasonal Weekday',
+    hint: 'Ordinary weekday (ferial liturgy) following the current Syro-Malabar liturgical season',
+  },
+};
 
 interface Props {
   initialDateIso: string;
@@ -298,7 +325,7 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
                 color: selectedSeason.badge_text,
               }}
             >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <MarThomaCrossIcon className="h-3.5 w-3.5" />
               <span>
                 {selectedDay.season_name_en} • Week {selectedDay.week_number}
               </span>
@@ -317,10 +344,13 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
             {selectedDay.liturgical_title_ml}
           </p>
 
-          {/* Badges: Rank, Obligation, Fasting */}
+          {/* Badges: Celebration Degree, Obligation, Fasting */}
           <div className="mt-4 flex flex-wrap gap-2">
-            <span className="rounded-lg bg-[#EEF3F8] px-3 py-1 text-xs font-bold capitalize text-[#1E3A5F]">
-              Rank: {selectedDay.rank}
+            <span
+              title={CELEBRATION_RANK_LABELS[selectedDay.rank]?.hint}
+              className="rounded-lg bg-[#EEF3F8] px-3 py-1 text-xs font-bold text-[#1E3A5F]"
+            >
+              {CELEBRATION_RANK_LABELS[selectedDay.rank]?.label ?? selectedDay.rank}
             </span>
             {selectedDay.is_day_of_obligation && (
               <span className="rounded-lg bg-[#FDEDEC] px-3 py-1 text-xs font-bold text-[#8C1D2C]">

@@ -12,6 +12,9 @@ export default defineConfig({
   base: basePath,
   trailingSlash: 'ignore',
   output: 'static',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -20,6 +20,31 @@ function priorityWeight(priority?: string | null): number {
   return 1;
 }
 
+function renderReadableParagraphs(text: string) {
+  const blocks = text
+    .split(/\n{2,}|\r\n\r\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (blocks.length <= 1) {
+    return (
+      <p className="whitespace-pre-line text-[15.5px] leading-[1.75] text-[#1E293B] sm:text-base">
+        {text}
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-3 text-[15.5px] leading-[1.75] text-[#1E293B] sm:text-base">
+      {blocks.map((para, idx) => (
+        <p key={idx} className="whitespace-pre-line">
+          {para}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
   const [bulletins, setBulletins] = useState<WeeklyBulletin[]>([FALLBACK_WEEKLY_BULLETIN]);
   const [notices, setNotices] = useState<SpecialNotice[]>([]);
@@ -42,7 +67,8 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
     };
   }, []);
 
-  const currentBulletin = bulletins[selectedBulletinIdx] ?? bulletins[0] ?? FALLBACK_WEEKLY_BULLETIN;
+  const currentBulletin =
+    bulletins[selectedBulletinIdx] ?? bulletins[0] ?? FALLBACK_WEEKLY_BULLETIN;
 
   const sortedAnnouncements: AnnouncementCard[] = useMemo(() => {
     return [...(currentBulletin.announcements ?? [])].sort((a, b) => {
@@ -68,14 +94,14 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
   }, [sortedAnnouncements, activeCategory, mode]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Pinned / Special Vicar Notices */}
       {notices.length > 0 && (
-        <div className="space-y-3" aria-label="Special Parish Notices">
+        <div className="space-y-4" aria-label="Special Parish Notices">
           {notices.slice(0, mode === 'home' ? 2 : 4).map((notice) => (
             <article
               key={notice.id}
-              className="rounded-2xl border border-[#C49A45]/70 bg-[#FEF9E7] p-5 shadow-xs"
+              className="rounded-2xl border border-[#C49A45]/75 border-l-4 border-l-[#8C1D2C] bg-[#FEF9E7] p-6 shadow-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8C1D2C] px-3 py-0.5 text-xs font-bold text-white">
@@ -88,23 +114,25 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                   </span>
                 )}
               </div>
-              <h3 className="mt-2 font-serif text-xl font-bold text-[#1E3A5F]">
+              <h3 className="mt-2.5 font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
                 {notice.title}
               </h3>
-              <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#1E293B]">
-                {mode === 'home' && notice.summary_preview
-                  ? notice.summary_preview
-                  : notice.raw_message || notice.summary_preview}
-              </p>
+              <div className="mt-2">
+                {renderReadableParagraphs(
+                  mode === 'home' && notice.summary_preview
+                    ? notice.summary_preview
+                    : notice.raw_message || notice.summary_preview
+                )}
+              </div>
 
               {(notice.external_links.length > 0 || notice.flyer_url) && (
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2.5">
                   {notice.flyer_url && (
                     <a
                       href={notice.flyer_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
                     >
                       <span>View Flyer</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +144,7 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                       href={lnk.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
                     >
                       <span>{lnk.label}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +178,9 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
           <h2 className="mt-1 font-serif text-2xl font-bold text-[#1E3A5F] sm:text-3xl">
             {currentBulletin.title}
           </h2>
-          <p className="mt-0.5 text-sm text-[#475569]">{currentBulletin.greeting}</p>
+          <p className="mt-0.5 text-sm font-medium text-[#475569]">
+            {currentBulletin.greeting}
+          </p>
         </div>
 
         {mode === 'full' && bulletins.length > 1 && (
@@ -198,14 +228,102 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
         </div>
       )}
 
-      {/* Full Mode: This Week's Liturgical Daily Schedule */}
+      {/* 1. Announcement Note Tiles FIRST (Spacious 2-Column Layout in Full Mode for High Readability) */}
+      <div
+        className={
+          mode === 'full'
+            ? 'grid gap-6 lg:grid-cols-2'
+            : 'grid gap-6 md:grid-cols-3'
+        }
+      >
+        {filteredAnnouncements.map((card) => {
+          const isUrgent = card.priority === 'urgent';
+          const isImportant = card.priority === 'important';
+          const topBorderClass = isUrgent
+            ? 'border-t-4 border-t-[#8C1D2C]'
+            : isImportant
+              ? 'border-t-4 border-t-[#C49A45]'
+              : 'border-t-4 border-t-[#1E3A5F]';
+
+          return (
+            <article
+              key={card.id}
+              className={`sanctuary-card flex flex-col justify-between p-6 sm:p-7 ${topBorderClass}`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-bold text-[#1E3A5F]">
+                    {card.category}
+                  </span>
+                  {isUrgent && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FDEDEC] px-3 py-1 text-xs font-bold text-[#8C1D2C]">
+                      <Bell className="h-3.5 w-3.5" aria-hidden="true" />
+                      Urgent
+                    </span>
+                  )}
+                  {isImportant && (
+                    <span className="rounded-full bg-[#FEF9E7] px-3 py-1 text-xs font-bold text-[#7A5616] ring-1 ring-[#C49A45]/40">
+                      Important
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-3.5 font-serif text-xl font-bold leading-snug text-[#1E3A5F] sm:text-2xl">
+                  {card.title}
+                </h3>
+
+                {(card.dateTimeLabel || card.locationLabel) && (
+                  <div className="mt-3 space-y-1.5 rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] px-3.5 py-2.5 text-xs font-bold">
+                    {card.dateTimeLabel && (
+                      <p className="flex items-center gap-2 text-[#7A5616]">
+                        <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{card.dateTimeLabel}</span>
+                      </p>
+                    )}
+                    {card.locationLabel && (
+                      <p className="flex items-center gap-2 text-[#475569]">
+                        <MapPin className="h-4 w-4 shrink-0 text-[#1E3A5F]" aria-hidden="true" />
+                        <span>{card.locationLabel}</span>
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className="mt-4">{renderReadableParagraphs(card.body)}</div>
+              </div>
+
+              {card.actions && card.actions.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2.5 border-t border-[#E3DCD2] pt-4">
+                  {card.actions.map((act) => (
+                    <a
+                      key={act.url}
+                      href={act.url}
+                      target={act.url.startsWith('https://') ? '_blank' : undefined}
+                      rel={act.url.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
+                    >
+                      <span>{act.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* 2. Full Mode: This Week's Liturgical Daily Schedule (Moved BELOW Announcements) */}
       {mode === 'full' && currentBulletin.daily_schedule.length > 0 && (
-        <section className="sanctuary-card p-6" aria-label="This week's liturgical services">
-          <h3 className="font-serif text-xl font-bold text-[#1E3A5F]">
+        <section className="sanctuary-card p-6 sm:p-7" aria-label="This week's liturgical services">
+          <p className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Weekly Service Calendar
+          </p>
+          <h3 className="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
             This Week&apos;s Liturgical Schedule ({currentBulletin.week_start} –{' '}
             {currentBulletin.week_end})
           </h3>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {currentBulletin.daily_schedule.map((day) => (
               <div
                 key={`${day.date}-${day.dayLabel}`}
@@ -218,7 +336,7 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                   <p className="mt-0.5 text-xs font-semibold text-[#1E3A5F]">{day.feastNote}</p>
                 )}
                 {day.items.length > 0 ? (
-                  <ul className="tabular-times mt-2 space-y-1 text-sm">
+                  <ul className="tabular-times mt-2.5 space-y-1.5 text-sm">
                     {day.items.map((it, idx) => (
                       <li key={idx} className="flex items-baseline justify-between gap-2">
                         <span className="font-medium text-[#1E293B]">{it.title}</span>
@@ -227,7 +345,7 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-2 text-xs italic text-[#475569]">
+                  <p className="mt-2.5 text-xs italic text-[#475569]">
                     No scheduled liturgical services
                   </p>
                 )}
@@ -236,81 +354,6 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
           </div>
         </section>
       )}
-
-      {/* Announcement Cards */}
-      <div className="grid gap-5 md:grid-cols-3">
-        {filteredAnnouncements.map((card) => {
-          const isUrgent = card.priority === 'urgent';
-          const isImportant = card.priority === 'important';
-          return (
-            <article
-              key={card.id}
-              className="sanctuary-card flex flex-col justify-between p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A5F]">
-                    {card.category}
-                  </span>
-                  {isUrgent && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FDEDEC] px-2.5 py-0.5 text-[11px] font-bold text-[#8C1D2C]">
-                      <Bell className="h-3 w-3" aria-hidden="true" />
-                      Urgent
-                    </span>
-                  )}
-                  {isImportant && (
-                    <span className="rounded-full bg-[#FEF9E7] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5616]">
-                      Important
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#1E3A5F]">
-                  {card.title}
-                </h3>
-
-                {(card.dateTimeLabel || card.locationLabel) && (
-                  <div className="mt-2 space-y-1 text-xs font-semibold text-[#7A5616]">
-                    {card.dateTimeLabel && (
-                      <p className="flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{card.dateTimeLabel}</span>
-                      </p>
-                    )}
-                    {card.locationLabel && (
-                      <p className="flex items-center gap-1.5 text-[#475569]">
-                        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{card.locationLabel}</span>
-                      </p>
-                    )}
-                  </div>
-                )}
-
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#475569]">
-                  {card.body}
-                </p>
-              </div>
-
-              {card.actions && card.actions.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E3DCD2] pt-3">
-                  {card.actions.map((act) => (
-                    <a
-                      key={act.url}
-                      href={act.url}
-                      target={act.url.startsWith('https://') ? '_blank' : undefined}
-                      rel={act.url.startsWith('https://') ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
-                    >
-                      <span>{act.label}</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
 
       {/* Footer CTA or Pastoral Sign-off */}
       {mode === 'home' && bulletinsHref ? (

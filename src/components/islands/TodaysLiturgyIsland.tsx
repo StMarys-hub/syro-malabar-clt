@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Calendar, Sparkles } from 'lucide-react';
+import { BookOpen, Calendar } from 'lucide-react';
 import { getCharlotteDateIso, getSeasonMeta } from '../../lib/liturgySeasons';
 import type { LiturgicalDay } from '../../types/parish';
+import MarThomaCrossIcon from '../ui/MarThomaCrossIcon';
 
 interface Props {
   initialDay: LiturgicalDay;
@@ -58,7 +59,7 @@ export default function TodaysLiturgyIsland({
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ring-1 ring-black/10"
             style={{ backgroundColor: season.badge_bg, color: season.badge_text }}
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <MarThomaCrossIcon className="h-3.5 w-3.5" />
             <span>{day.season_name_en}</span>
           </span>
           <span className="text-xs font-semibold text-[#475569]">{formattedDate}</span>

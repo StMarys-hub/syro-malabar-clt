@@ -1,4 +1,166 @@
 ---
-import LegacyRedirect from '../components/ui/LegacyRedirect.astro';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { SOCIAL_LINKS, VERIFIED_PARISH_INFO } from '../data/parishContent';
+import { withBase } from '../lib/paths';
 ---
-<LegacyRedirect to="/visit" label="Visit & Connect" />
+
+<BaseLayout
+  title="Contact Us — Directions, Registration & Parish Office"
+  description="Contact St. Mary's Syro-Malabar Catholic Church at 715 E Arrowood Rd, Charlotte, NC 28217—directions, parking, new family registration, giving, and Parish Vicar contact details."
+  currentPath="/contact"
+>
+  <PageHero
+    eyebrow="Contact & Location"
+    title="Contact & Visit Us"
+    subtitle="Conveniently located near I-77 & Arrowood Rd in Southwest Charlotte—reach our Parish Office, get directions, or register your family in our parish directory."
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Location, Directions & Parish Contact -->
+      <article class="sanctuary-card-gold flex flex-col justify-between p-7 lg:col-span-7">
+        <div>
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Parish Office &amp; Sanctuary
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+            Directions, Parking &amp; Contact Info
+          </h2>
+
+          <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <dt class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">
+                Street Address
+              </dt>
+              <dd class="mt-1 text-sm font-bold text-[#1E293B]">
+                {VERIFIED_PARISH_INFO.address_line}
+              </dd>
+            </div>
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <dt class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">
+                On-Site Parking
+              </dt>
+              <dd class="mt-1 text-sm text-[#475569]">
+                Free paved church parking directly surrounding the sanctuary with step-free entrance access.
+              </dd>
+            </div>
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <dt class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">
+                Parish Phone
+              </dt>
+              <dd class="mt-1 text-sm font-bold">
+                <a href="tel:18133182186" class="text-[#235789] hover:underline">
+                  {VERIFIED_PARISH_INFO.phone}
+                </a>
+              </dd>
+            </div>
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <dt class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">
+                Vicar Email
+              </dt>
+              <dd class="mt-1 text-sm font-bold">
+                <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="text-[#235789] hover:underline">
+                  {VERIFIED_PARISH_INFO.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Vicar Contact Row -->
+          <div class="mt-5 flex items-center gap-4 rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+            <img
+              src={withBase('/images/rajeev.jpg')}
+              alt={VERIFIED_PARISH_INFO.vicar_name}
+              width="60"
+              height="60"
+              loading="lazy"
+              class="h-15 w-15 shrink-0 rounded-xl object-cover ring-1 ring-[#C49A45]/50"
+            />
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">
+                {VERIFIED_PARISH_INFO.vicar_title}
+              </p>
+              <p class="font-serif text-xl font-bold text-[#1E3A5F]">
+                {VERIFIED_PARISH_INFO.vicar_name}
+              </p>
+              <p class="text-xs text-[#475569]">
+                Available for pastoral guidance, sacramental scheduling, and sick calls.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3 border-t border-[#E3DCD2] pt-5">
+          <a
+            href={VERIFIED_PARISH_INFO.maps_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#13294B]"
+          >
+            Open in Google Maps ↗
+          </a>
+          <a
+            href={withBase('/worship')}
+            class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-5 py-2.5 text-sm font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            View Holy Qurbana Times
+          </a>
+        </div>
+      </article>
+
+      <!-- Registration & Stewardship / Giving -->
+      <div class="space-y-6 lg:col-span-5">
+        <article class="sanctuary-card p-6">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Join Our Parish Family
+          </p>
+          <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            New Family Registration
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+            Register your household through the official St. Thomas Diocese <strong>Parish On Net</strong> portal to enroll children in CCD, receive parish communications, and connect with your neighborhood Ward (see <a href={withBase('/ministries#wards')} class="font-bold text-[#235789] hover:underline">Ministries &amp; Wards</a>).
+          </p>
+          <div class="mt-4">
+            <a
+              href={SOCIAL_LINKS.parishOnNet}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex rounded-full bg-[#1E3A5F] px-5 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
+            >
+              Register / Sign In on Parish On Net ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="sanctuary-card p-6" id="giving">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Tithes &amp; Offerings
+          </p>
+          <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            Parish Support &amp; Giving
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+            Your generous offerings sustain our Holy Qurbana liturgy, faith formation, charitable outreach, and campus upkeep. Manage annual family pledges and contribution statements via <strong>Parish On Net</strong> or speak with our Trustees (Kaikkarans) after Sunday Qurbana.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a
+              href={SOCIAL_LINKS.parishOnNet}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex rounded-full border border-[#1E3A5F]/25 bg-[#FAF8F5] px-4 py-2 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+            >
+              Parish On Net Portal ↗
+            </a>
+            <a
+              href={`mailto:${VERIFIED_PARISH_INFO.email}?subject=Parish%20Stewardship%20%26%20Giving%20Inquiry`}
+              class="inline-flex rounded-full border border-[#E3DCD2] bg-white px-4 py-2 text-xs font-bold text-[#235789] hover:bg-[#EEF3F8]"
+            >
+              Email Parish Office
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -8,7 +8,7 @@ const CORE_ROUTES = [
   { path: '/ministries', heading: 'Ministries & Family Units' },
   { path: '/apps', heading: "St. Mary's Parish Apps" },
   { path: '/about', heading: "About St. Mary's Parish" },
-  { path: '/visit', heading: 'Visit & Connect With Us' },
+  { path: '/contact', heading: 'Contact & Visit Us' },
 ];
 
 test.describe('Core Parish Pages, English Titles & WCAG Landmarks', () => {
@@ -22,10 +22,10 @@ test.describe('Core Parish Pages, English Titles & WCAG Landmarks', () => {
       const response = await page.goto(route.path);
       expect(response?.status()).toBe(200);
 
-      await expect(page.locator('h1')).toContainText(route.heading);
+      await expect(page.locator('main h1')).toContainText(route.heading);
       await expect(page.locator('main#main-content')).toBeVisible();
-      await expect(page.locator('header')).toBeVisible();
-      await expect(page.locator('footer')).toBeVisible();
+      await expect(page.locator('body > header')).toBeVisible();
+      await expect(page.locator('body > footer')).toBeVisible();
 
       // Skip-to-main-content link exists for keyboard accessibility
       await expect(page.locator('a[href="#main-content"]')).toHaveCount(1);
@@ -78,6 +78,12 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await page.goto('/apps');
     await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
     await expect(page.getByText('Reserved Space • Launching Soon')).toBeVisible();
+
+    // Verify Church & Events Gallery on Home + Holy Matrimony label on /worship
+    await page.goto('/');
+    await expect(page.getByText('Our Church & Events Gallery')).toBeVisible();
+    await page.goto('/worship');
+    await expect(page.getByRole('heading', { name: 'Holy Matrimony', exact: true })).toBeVisible();
   });
 
   test('renders one-line Parish Notice ribbon when posted and auto-hides when cleared', async ({
@@ -114,7 +120,7 @@ test.describe('Supabase Outage Resilience & Security Boundary', () => {
     await expect(main.getByText('10:30 AM').first()).toBeVisible();
 
     await page.goto('/bulletins');
-    await expect(page.locator('h1')).toContainText('Weekly Bulletins');
+    await expect(page.locator('main h1')).toContainText('Weekly Bulletins');
     await expect(page.getByText('Fr. Rajeev Valiyaveettil').first()).toBeVisible();
   });
 

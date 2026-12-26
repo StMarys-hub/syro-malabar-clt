@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import LiveBulletinIsland from '../components/islands/LiveBulletinIsland';
 import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
+import ParishGalleryIsland from '../components/islands/ParishGalleryIsland';
 import ParishNoticeBarIsland from '../components/islands/ParishNoticeBarIsland';
 import TodaysLiturgyIsland from '../components/islands/TodaysLiturgyIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import MarThomaCross from '../components/ui/MarThomaCross.astro';
 import {
   PARISH_APPS,
+  PARISH_GALLERY_BASE,
   SOCIAL_LINKS,
   VERIFIED_PARISH_INFO,
 } from '../data/parishContent';
@@ -36,80 +38,122 @@ try {
 } catch {
   initialNoticeRaw = '';
 }
+
+const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
+  ...item,
+  src: withBase(item.src),
+}));
 ---
 
 <BaseLayout
   title="St. Mary's Syro-Malabar Catholic Church | Charlotte, NC"
   currentPath="/"
 >
-  <!-- Hero Section -->
+  <!-- Balanced 2-Column Sanctuary Hero Section -->
   <section class="relative overflow-hidden border-b border-[#E3DCD2] bg-[#13294B] text-white">
     <div
-      class="absolute inset-0 bg-cover bg-center opacity-35"
+      class="absolute inset-0 bg-cover bg-center opacity-32"
       style={`background-image: url('${withBase('/images/home1.jpg')}');`}
       aria-hidden="true"
     ></div>
     <div
       class="absolute inset-0"
-      style="background: linear-gradient(95deg, rgba(19, 41, 75, 0.94) 0%, rgba(19, 41, 75, 0.80) 52%, rgba(19, 41, 75, 0.55) 100%);"
+      style="background: linear-gradient(98deg, rgba(19, 41, 75, 0.95) 0%, rgba(19, 41, 75, 0.84) 55%, rgba(19, 41, 75, 0.68) 100%);"
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <!-- Current Syro-Malabar Liturgical Season Pill -->
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C49A45]/60 bg-[#1E3A5F]/90 px-4 py-1.5 text-xs font-bold text-[#F5DEB3] shadow-sm">
-        <MarThomaCross size={16} class="text-[#C49A45]" />
-        <span>Liturgical Season: {initialLiturgyDay.season_name_en}</span>
-      </div>
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left Column: Season Badge, Balanced Title, Mission & Aligned CTAs -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#C49A45]/60 bg-[#1E3A5F]/90 px-4 py-1.5 text-xs font-bold tracking-wide text-[#F5DEB3] shadow-sm">
+            <MarThomaCross size={16} class="text-[#C49A45]" />
+            <span>Liturgical Season: {initialLiturgyDay.season_name_en}</span>
+          </div>
 
-      <h1 class="mt-4 max-w-3xl font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-        St. Mary&apos;s Syro-Malabar Catholic Church
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-        Rooted in the Apostolic faith of St. Thomas the Apostle and the East Syriac liturgical tradition—welcoming families across Charlotte and the Carolinas in prayer, Holy Qurbana, and fellowship.
-      </p>
+          <h1 class="mt-5 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+            <span class="block">St. Mary&apos;s Syro-Malabar</span>
+            <span class="mt-1 block text-[#F5DEB3]">Catholic Church</span>
+          </h1>
 
-      <!-- Instant Sunday Holy Qurbana Strip -->
-      <div class="mt-7 inline-flex flex-wrap items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 backdrop-blur-xs">
-        <div>
-          <p class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]">
-            Sunday Holy Qurbana
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            Rooted in the Apostolic faith of St. Thomas the Apostle and the East Syriac liturgical tradition—welcoming families across Charlotte and the Carolinas in prayer, Holy Qurbana, and fellowship.
           </p>
-          <p class="tabular-times mt-0.5 text-sm font-bold text-white sm:text-base">
-            8:00 AM (Malayalam) &nbsp;•&nbsp; 10:30 AM (Malayalam / English 1st &amp; 3rd Sun)
-          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={withBase('/worship')}
+              class="inline-flex min-h-12 items-center rounded-full bg-[#C49A45] px-6 py-3 text-sm font-extrabold text-[#13294B] shadow-md transition hover:bg-[#d6ad56]"
+            >
+              Qurbana &amp; Worship Schedule
+            </a>
+            <a
+              href={withBase('/liturgy')}
+              class="inline-flex min-h-12 items-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
+            >
+              Liturgical Calendar &amp; Readings
+            </a>
+            <a
+              href={withBase('/contact')}
+              class="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-slate-100 transition hover:bg-white/10"
+            >
+              Contact &amp; Directions
+            </a>
+          </div>
         </div>
-        <span class="hidden h-8 w-px bg-white/20 sm:block" aria-hidden="true"></span>
-        <div>
-          <p class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]">
-            Location
-          </p>
-          <p class="mt-0.5 text-sm font-semibold text-slate-100">
-            715 E Arrowood Rd, Charlotte, NC 28217
-          </p>
-        </div>
-      </div>
 
-      <!-- Primary CTAs -->
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href={withBase('/worship')}
-          class="inline-flex min-h-12 items-center rounded-full bg-[#C49A45] px-6 py-3 text-sm font-extrabold text-[#13294B] shadow-md transition hover:bg-[#d6ad56]"
-        >
-          Qurbana &amp; Worship Schedule
-        </a>
-        <a
-          href={withBase('/liturgy')}
-          class="inline-flex min-h-12 items-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
-        >
-          Liturgical Calendar &amp; Readings
-        </a>
-        <a
-          href={withBase('/visit')}
-          class="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-slate-100 transition hover:bg-white/10"
-        >
-          Plan Your Visit
-        </a>
+        <!-- Right Column: Structured Worship & Sanctuary Card -->
+        <div class="lg:col-span-5">
+          <aside
+            aria-label="Holy Qurbana timings and church address"
+            class="rounded-2xl border border-[#C49A45]/45 bg-[#0F2342]/80 p-6 shadow-xl backdrop-blur-sm sm:p-7"
+          >
+            <div class="flex items-center gap-2 border-b border-white/15 pb-3.5">
+              <MarThomaCross size={18} class="text-[#C49A45]" />
+              <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#F5DEB3]">
+                Sanctuary Worship At a Glance
+              </p>
+            </div>
+
+            <dl class="tabular-times mt-4 space-y-4 text-sm">
+              <div>
+                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
+                  Sunday Holy Qurbana
+                </dt>
+                <dd class="mt-1 space-y-0.5 text-base font-bold text-white">
+                  <p>8:00 AM — Malayalam</p>
+                  <p>10:30 AM — Malayalam (English 1st &amp; 3rd Sun)</p>
+                </dd>
+              </div>
+
+              <div class="border-t border-white/12 pt-3.5">
+                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
+                  Weekday &amp; Saturday Qurbana
+                </dt>
+                <dd class="mt-1 text-sm font-semibold text-slate-100">
+                  Tue – Fri: 7:00 PM (+ Novenas / Adoration) &nbsp;•&nbsp; Sat: 10:00 AM
+                </dd>
+              </div>
+
+              <div class="border-t border-white/12 pt-3.5">
+                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
+                  Sanctuary Address
+                </dt>
+                <dd class="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-slate-100">
+                  <span>{VERIFIED_PARISH_INFO.address_line}</span>
+                  <a
+                    href={VERIFIED_PARISH_INFO.maps_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-bold text-[#F3D382] underline-offset-4 hover:text-white hover:underline"
+                  >
+                    Directions ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -154,90 +198,97 @@ try {
     </div>
   </section>
 
-  <!-- St. Mary's Parish Apps Ecosystem -->
-  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" id="parish-apps">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
-          Digital Parish Companion
-        </p>
-        <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
-          St. Mary&apos;s Parish Apps
-        </h2>
-        <p class="mt-1 max-w-2xl text-sm text-[#475569] sm:text-base">
-          Stay connected throughout the week with mobile bulletins, push alerts, daily Scripture, and family registration.
-        </p>
-      </div>
-      <a
-        href={withBase('/apps')}
-        class="text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
-      >
-        Phone Install Guide &amp; All Apps →
-      </a>
-    </div>
+  <!-- Our Church & Events Photo Gallery -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" id="gallery">
+    <ParishGalleryIsland client:visible items={galleryItems} />
+  </section>
 
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        PARISH_APPS.map((app) => {
-          const isComingSoon = app.status === 'coming_soon';
-          return (
-            <article
-              class:list={[
-                'flex flex-col justify-between p-6',
-                isComingSoon
-                  ? 'rounded-2xl border-2 border-dashed border-[#C49A45]/65 bg-[#FEF9E7]/45 shadow-xs'
-                  : 'sanctuary-card',
-              ]}
-            >
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    class:list={[
-                      'rounded-full px-2.5 py-0.5 text-[11px] font-bold',
-                      isComingSoon
-                        ? 'bg-[#FEF9E7] text-[#7A5616] ring-1 ring-[#C49A45]/50'
-                        : 'bg-[#EEF3F8] text-[#1E3A5F]',
-                    ]}
-                  >
-                    {app.badge}
-                  </span>
-                  {isComingSoon && (
-                    <span class="rounded-full bg-[#1E3A5F] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider uppercase text-[#F5DEB3]">
-                      Coming Soon
+  <!-- St. Mary's Parish Apps Ecosystem -->
+  <section class="border-t border-[#E3DCD2] bg-[#FAF8F5] py-14" id="parish-apps">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Digital Parish Companion
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+            St. Mary&apos;s Parish Apps
+          </h2>
+          <p class="mt-1 max-w-2xl text-sm text-[#475569] sm:text-base">
+            Stay connected throughout the week with mobile bulletins, push alerts, daily Scripture, and family registration.
+          </p>
+        </div>
+        <a
+          href={withBase('/apps')}
+          class="text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+        >
+          Phone Install Guide &amp; All Apps →
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          PARISH_APPS.map((app) => {
+            const isComingSoon = app.status === 'coming_soon';
+            return (
+              <article
+                class:list={[
+                  'flex flex-col justify-between p-6',
+                  isComingSoon
+                    ? 'rounded-2xl border-2 border-dashed border-[#C49A45]/65 bg-[#FEF9E7]/45 shadow-xs'
+                    : 'sanctuary-card',
+                ]}
+              >
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      class:list={[
+                        'rounded-full px-2.5 py-0.5 text-[11px] font-bold',
+                        isComingSoon
+                          ? 'bg-[#FEF9E7] text-[#7A5616] ring-1 ring-[#C49A45]/50'
+                          : 'bg-[#EEF3F8] text-[#1E3A5F]',
+                      ]}
+                    >
+                      {app.badge}
                     </span>
+                    {isComingSoon && (
+                      <span class="rounded-full bg-[#1E3A5F] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider uppercase text-[#F5DEB3]">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="mt-3 font-serif text-xl font-bold text-[#1E3A5F]">{app.name}</h3>
+                  <p class="mt-0.5 text-xs font-semibold text-[#7A5616]">{app.tagline}</p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">{app.description}</p>
+                </div>
+                <div class="mt-5 border-t border-[#E3DCD2] pt-3">
+                  {isComingSoon ? (
+                    <a
+                      href={withBase('/ministries')}
+                      class="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A5616] hover:text-[#1E3A5F] hover:underline"
+                    >
+                      <span>In Development • Connect with Choir Ministry →</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={app.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+                    >
+                      <span>Launch {app.name} →</span>
+                    </a>
                   )}
                 </div>
-                <h3 class="mt-3 font-serif text-xl font-bold text-[#1E3A5F]">{app.name}</h3>
-                <p class="mt-0.5 text-xs font-semibold text-[#7A5616]">{app.tagline}</p>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">{app.description}</p>
-              </div>
-              <div class="mt-5 border-t border-[#E3DCD2] pt-3">
-                {isComingSoon ? (
-                  <a
-                    href={withBase('/ministries')}
-                    class="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A5616] hover:text-[#1E3A5F] hover:underline"
-                  >
-                    <span>In Development • Connect with Choir Ministry →</span>
-                  </a>
-                ) : (
-                  <a
-                    href={app.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
-                  >
-                    <span>Launch {app.name} →</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })
-      }
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
   </section>
 
-  <!-- Heritage & Visit Charlotte Callout -->
+  <!-- Heritage & Contact Callout -->
   <section class="border-t border-[#E3DCD2] bg-[#F2ECE3]/50 py-14">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
       <article class="sanctuary-card flex flex-col justify-between p-7 lg:col-span-7">

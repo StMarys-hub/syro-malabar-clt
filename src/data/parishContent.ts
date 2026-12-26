@@ -277,7 +277,7 @@ export const SACRAMENTS_LIST = [
       'Available before weekday and weekend Holy Qurbana, during Great Fast / Feast retreats, or anytime by appointment with the Vicar.',
   },
   {
-    name: 'Holy Matrimony (Kudasha)',
+    name: 'Holy Matrimony',
     name_ml: 'വിവാഹം',
     summary:
       'A lifelong covenant of love and fidelity raised by Christ to the dignity of a Sacrament, crowned in the Syro-Malabar marriage liturgy.',
@@ -696,3 +696,56 @@ export const WARD_REPRESENTATIVES = [
     rep2: 'Nimmy Tom Puthenpurackal',
   },
 ] as const;
+
+export interface ParishGalleryItem {
+  id: string;
+  title: string;
+  category: 'Church & Sanctuary' | 'Feasts & Events';
+  src: string;
+  alt: string;
+  caption: string;
+  dateLabel?: string;
+}
+
+export const PARISH_GALLERY_BASE: readonly ParishGalleryItem[] = [
+  {
+    id: 'madbaha-sanctuary',
+    title: 'The Madbaha (Main Sanctuary & Altar)',
+    category: 'Church & Sanctuary',
+    src: '/images/home3.png',
+    alt: "Main sanctuary and altar of St. Mary's Syro-Malabar Catholic Church featuring the Risen Christ mural and carved Mar Thoma Cross",
+    caption:
+      'Our consecrated sanctuary altar adorned with the Risen Lord, the carved wooden Mar Thoma Cross, Our Blessed Mother, and St. Thomas.',
+    dateLabel: '715 E Arrowood Rd, Charlotte',
+  },
+  {
+    id: 'church-campus-exterior',
+    title: "St. Mary's Church Campus & Sacred Heart Shrine",
+    category: 'Church & Sanctuary',
+    src: '/images/home2.webp',
+    alt: "Exterior of St. Mary's Syro-Malabar Catholic Church and Sacred Heart of Jesus shrine surrounded by blooming roses",
+    caption:
+      'Church exterior, blooming Sacred Heart garden shrine, and ceremonial flagpole (Kodimaram) on our Charlotte campus.',
+    dateLabel: 'Charlotte, NC',
+  },
+  {
+    id: 'pontifical-qurbana',
+    title: 'Solemn Pontifical Holy Qurbana',
+    category: 'Feasts & Events',
+    src: '/images/home1.jpg',
+    alt: "Bishops and concelebrating priests celebrating Solemn Holy Qurbana at St. Mary's sanctuary altar",
+    caption:
+      'Bishops and clergy gathered around the sanctuary bema during a solemn liturgical celebration at St. Mary’s.',
+    dateLabel: 'Parish Consecration & Solemnities',
+  },
+  {
+    id: 'parish-feast-thirunnal',
+    title: 'Annual Parish Feast (Thirunnal) Celebration',
+    category: 'Feasts & Events',
+    src: '/images/ParishFeast2026.jpeg',
+    alt: "St. Mary's Syro-Malabar Catholic Church Parish Feast 2026 schedule and celebration poster",
+    caption:
+      'Nine-day Marian Thirunnal celebration uniting Wards 1–5 in Kodiyettu, Rosary, Novena, Holy Qurbana, and Eucharistic Procession.',
+    dateLabel: 'Annual Marian Perunnal',
+  },
+];

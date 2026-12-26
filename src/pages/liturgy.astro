@@ -11,6 +11,13 @@ import {
 
 const todayIso = getCharlotteDateIso();
 const upcomingFeasts = getUpcomingMajorDays(todayIso, 8);
+const RANK_BADGES: Record<string, string> = {
+  solemnity: 'Major Feast',
+  feast: 'Feast Day',
+  sunday: "Lord's Day",
+  memorial: 'Commemoration',
+  feria: 'Weekday',
+};
 ---
 
 <BaseLayout
@@ -52,7 +59,7 @@ const upcomingFeasts = getUpcomingMajorDays(todayIso, 8);
                       class="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                       style={`background-color: ${season.badge_bg}; color: ${season.badge_text};`}
                     >
-                      {day.rank}
+                      {RANK_BADGES[day.rank] ?? day.rank}
                     </span>
                   </div>
                   <h3 class="mt-2 font-serif text-lg font-bold leading-snug text-[#1E3A5F]">
