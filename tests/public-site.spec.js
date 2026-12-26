@@ -108,7 +108,7 @@ test('contact page has the phone number, email and address', async ({ page }) =>
 
 test('apps page lists all official St. Mary\'s Parish apps', async ({ page }) => {
   await page.goto('/apps');
-  await expect(page.locator('a[href="https://app.stmarysyroclt.org/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://parish-7tg.pages.dev/"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://stmarys-hub.github.io/Ephphatha/"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://stmarys-hub.github.io/carol/"]').first()).toBeVisible();
 });

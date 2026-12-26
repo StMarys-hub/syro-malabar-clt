@@ -1,0 +1,856 @@
+/* ==========================================================================
+   St. Mary's Syro-Malabar Catholic Church — Homepage Redesign Stylesheet
+   Scoped strictly to body[data-page="home"] so the 10 subpages never regress.
+   Palette aligned with St. Mary's Parish App (#1E3A5F / #FAF8F5) & site navbar.
+   ========================================================================== */
+
+body[data-page="home"] {
+  --home-canvas: #faf8f5;
+  --home-linen: #f2ece3;
+  --home-surface: #ffffff;
+  --home-border: #e3dcd2;
+  --home-border-strong: #cfc4b4;
+  --home-navy: #1e3a5f;
+  --home-navy-deep: #13294b;
+  --home-navy-soft: #eef3f8;
+  --home-crimson: #8c1d2c;
+  --home-gold-text: #7a5616;     /* >= 5.7:1 WCAG AA on #FAF8F5 / #FFFFFF */
+  --home-gold-decor: #c49a45;    /* Decorative borders/icons on dark navy */
+  --home-ink: #1e293b;
+  --home-muted: #475569;
+  --home-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --home-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  background: var(--home-canvas);
+  color: var(--home-ink);
+  font-family: var(--home-font-body);
+}
+
+body[data-page="home"] main {
+  background: var(--home-canvas);
+}
+
+body[data-page="home"] h1,
+body[data-page="home"] h2,
+body[data-page="home"] h3 {
+  font-family: var(--home-font-display);
+  letter-spacing: -0.01em;
+}
+
+body[data-page="home"] .home-eyebrow {
+  margin: 0 0 8px;
+  color: var(--home-gold-text);
+  font-family: var(--home-font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .home-container {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Hero ---------- */
+body[data-page="home"] .hero {
+  position: relative;
+  min-height: clamp(430px, 60vh, 560px);
+  display: flex;
+  align-items: flex-end;
+  padding: 48px 0 56px;
+  overflow: hidden;
+  background: var(--home-navy-deep);
+}
+
+body[data-page="home"] .hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+body[data-page="home"] .hero .slide {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/home1.jpg');
+  background-position: center 35%;
+  background-size: cover;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+body[data-page="home"] .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    95deg,
+    rgba(19, 41, 75, 0.88) 0%,
+    rgba(19, 41, 75, 0.72) 48%,
+    rgba(19, 41, 75, 0.28) 100%
+  );
+}
+
+body[data-page="home"] .hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+body[data-page="home"] .hero-content {
+  max-width: 680px;
+  color: #ffffff;
+}
+
+body[data-page="home"] .hero-diocese {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border: 1px solid rgba(196, 154, 69, 0.55);
+  border-radius: 999px;
+  background: rgba(19, 41, 75, 0.65);
+  color: #f8e5b8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .hero-content h1 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+
+body[data-page="home"] .hero-meta {
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.55;
+}
+
+body[data-page="home"] .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body[data-page="home"] .home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--home-font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+body[data-page="home"] .home-btn-primary {
+  background: var(--home-navy);
+  color: #ffffff;
+  border: 1px solid var(--home-navy);
+}
+
+body[data-page="home"] .home-btn-primary:hover {
+  background: var(--home-navy-deep);
+  border-color: var(--home-navy-deep);
+}
+
+body[data-page="home"] .home-btn-hero-primary {
+  background: #ffffff;
+  color: var(--home-navy-deep);
+  border: 1px solid #ffffff;
+}
+
+body[data-page="home"] .home-btn-hero-primary:hover {
+  background: #f2ece3;
+  border-color: #f2ece3;
+}
+
+body[data-page="home"] .home-btn-hero-ghost {
+  background: rgba(19, 41, 75, 0.55);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+body[data-page="home"] .home-btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+}
+
+body[data-page="home"] .home-btn-outline {
+  background: var(--home-surface);
+  color: var(--home-navy);
+  border: 1px solid var(--home-border-strong);
+}
+
+body[data-page="home"] .home-btn-outline:hover {
+  background: var(--home-navy-soft);
+  border-color: var(--home-navy);
+}
+
+/* ---------- Non-Overlapping Quick-Action Bar ---------- */
+body[data-page="home"] .quick-actions-band {
+  background: var(--home-surface);
+  border-bottom: 1px solid var(--home-border);
+  padding: 18px 0;
+}
+
+body[data-page="home"] .quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body[data-page="home"] .quick-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: var(--home-canvas);
+  color: var(--home-navy);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+body[data-page="home"] .quick-action-tile:hover {
+  border-color: var(--home-navy);
+  background: var(--home-navy-soft);
+  transform: translateY(-1px);
+}
+
+body[data-page="home"] .quick-action-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--home-navy);
+  color: #f8e5b8;
+}
+
+body[data-page="home"] .quick-action-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-page="home"] .quick-action-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body[data-page="home"] .quick-action-text strong {
+  color: var(--home-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body[data-page="home"] .quick-action-text span {
+  color: var(--home-muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* ---------- Announcements Bar ---------- */
+body[data-page="home"] .announcement-ticker {
+  background: #f6efe0;
+  border-bottom: 1px solid var(--home-border);
+  padding: 0;
+}
+
+body[data-page="home"] .announcement-banner-inner {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body[data-page="home"] .announcement-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--home-crimson);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .announcement-banner-inner #announcement-text {
+  margin: 0;
+  padding: 0;
+  color: var(--home-navy-deep);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: normal;
+  animation: none;
+}
+
+/* ---------- Holy Qurbana Schedule Section ---------- */
+body[data-page="home"] .schedule-section {
+  background: var(--home-canvas);
+  padding: 64px 0;
+}
+
+body[data-page="home"] .schedule-section .birds {
+  display: none;
+}
+
+body[data-page="home"] .schedule-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+body[data-page="home"] .schedule-header h2 {
+  margin: 0;
+  color: var(--home-navy-deep);
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+body[data-page="home"] .schedule-header p {
+  margin: 6px 0 0;
+  color: var(--home-muted);
+  font-size: 0.96rem;
+}
+
+body[data-page="home"] .schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+body[data-page="home"] .schedule-card {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(19, 41, 75, 0.05);
+}
+
+body[data-page="home"] .schedule-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-page="home"] .schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--home-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="home"] .schedule-table thead th {
+  background: var(--home-navy);
+  color: #ffffff;
+  padding: 14px 18px;
+  font-family: var(--home-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+body[data-page="home"] .schedule-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--home-border);
+  color: var(--home-ink);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+body[data-page="home"] .schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body[data-page="home"] .schedule-table tbody tr.schedule-row-sunday {
+  background: #fbf7ee;
+}
+
+body[data-page="home"] .schedule-table tbody td[data-label="Day"] {
+  font-weight: 700;
+  color: var(--home-navy-deep);
+  white-space: nowrap;
+}
+
+body[data-page="home"] .schedule-table tbody td[data-label="Time"] {
+  font-weight: 700;
+  color: var(--home-navy);
+  white-space: nowrap;
+}
+
+body[data-page="home"] .schedule-note {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--home-navy-soft);
+  border-top: 1px solid var(--home-border);
+  color: var(--home-muted);
+  font-size: 0.86rem;
+}
+
+body[data-page="home"] .schedule-note a {
+  color: var(--home-navy);
+  font-weight: 700;
+}
+
+/* Outreach & Side Column */
+body[data-page="home"] .schedule-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+body[data-page="home"] .outreach-card,
+body[data-page="home"] .home-bulletin-panel {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(19, 41, 75, 0.05);
+}
+
+body[data-page="home"] .outreach-card h3,
+body[data-page="home"] .home-bulletin-panel h3 {
+  margin: 0 0 12px;
+  color: var(--home-navy-deep);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+body[data-page="home"] .outreach-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body[data-page="home"] .outreach-list li {
+  padding-top: 14px;
+  border-top: 1px solid var(--home-border);
+}
+
+body[data-page="home"] .outreach-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+body[data-page="home"] .outreach-time {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--home-gold-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .outreach-list strong {
+  display: block;
+  color: var(--home-ink);
+  font-size: 0.95rem;
+}
+
+body[data-page="home"] .outreach-list span {
+  display: block;
+  color: var(--home-muted);
+  font-size: 0.88rem;
+}
+
+body[data-page="home"] .home-bulletin-panel {
+  background: linear-gradient(155deg, #ffffff 0%, #f4f7fb 100%);
+  border-color: #cbd8e6;
+}
+
+body[data-page="home"] .home-bulletin-panel p {
+  margin: 0 0 16px;
+  color: var(--home-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+body[data-page="home"] .home-bulletin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Liturgical Life Band ---------- */
+body[data-page="home"] .liturgical-calendar-section {
+  background: var(--home-linen);
+  border-top: 1px solid var(--home-border);
+  border-bottom: 1px solid var(--home-border);
+  padding: 64px 0;
+}
+
+body[data-page="home"] .liturgical-section-header {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+body[data-page="home"] .liturgical-section-header h2 {
+  margin: 0 0 8px;
+  color: var(--home-navy-deep);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 700;
+}
+
+body[data-page="home"] .liturgical-section-header p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.96rem;
+}
+
+body[data-page="home"] .liturgical-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+body[data-page="home"] .liturgical-widget-card {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  padding: 26px;
+  min-height: 220px;
+  box-shadow: 0 8px 24px rgba(19, 41, 75, 0.05);
+}
+
+body[data-page="home"] .liturgical-widget-card h3 {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--home-border);
+  color: var(--home-navy-deep);
+  font-size: 1.45rem;
+}
+
+/* ---------- Official Parish Apps Section ---------- */
+body[data-page="home"] .home-apps-section {
+  background: var(--home-canvas);
+  border-top: 0;
+  padding: 64px 0;
+}
+
+body[data-page="home"] .home-apps-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+body[data-page="home"] .home-apps-header h2 {
+  margin: 0 0 8px;
+  color: var(--home-navy-deep);
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+}
+
+body[data-page="home"] .home-apps-header p {
+  margin: 0;
+  color: var(--home-muted);
+  max-width: 620px;
+}
+
+body[data-page="home"] .home-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body[data-page="home"] .parish-app-card {
+  border-color: var(--home-border);
+  box-shadow: 0 8px 22px rgba(19, 41, 75, 0.05);
+  padding: 22px;
+}
+
+body[data-page="home"] .parish-app-meta h3 {
+  font-family: var(--home-font-display);
+  font-size: 1.32rem;
+  color: var(--home-navy-deep);
+}
+
+/* ---------- Pastoral Welcome & Visit Us Band ---------- */
+body[data-page="home"] .welcome-visit-section {
+  background: var(--home-linen);
+  border-top: 1px solid var(--home-border);
+  padding: 64px 0;
+}
+
+body[data-page="home"] .welcome-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+body[data-page="home"] .pastoral-card,
+body[data-page="home"] .visit-card {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(19, 41, 75, 0.05);
+}
+
+body[data-page="home"] .pastoral-card {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+body[data-page="home"] .pastoral-portrait {
+  width: 164px;
+  height: 204px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 14px;
+  border: 1px solid var(--home-border);
+  display: block;
+}
+
+body[data-page="home"] .pastoral-body h2,
+body[data-page="home"] .visit-card h2 {
+  margin: 0 0 10px;
+  color: var(--home-navy-deep);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.18;
+}
+
+body[data-page="home"] .pastoral-body p {
+  margin: 0 0 14px;
+  color: var(--home-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+body[data-page="home"] .pastoral-vicar-line {
+  margin: 0 0 18px;
+  color: var(--home-navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+body[data-page="home"] .pastoral-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body[data-page="home"] .visit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+body[data-page="home"] .visit-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body[data-page="home"] .visit-details li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body[data-page="home"] .visit-details span {
+  color: var(--home-gold-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .visit-details strong,
+body[data-page="home"] .visit-details a {
+  color: var(--home-ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body[data-page="home"] .visit-details a:hover {
+  color: var(--home-navy);
+  text-decoration: underline;
+}
+
+body[data-page="home"] .visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Footer Override for Homepage ---------- */
+body[data-page="home"] .site-footer {
+  background: var(--home-navy-deep);
+  border-top: 3px solid var(--home-gold-decor);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body[data-page="home"] .site-footer strong,
+body[data-page="home"] .site-footer a {
+  color: #ffffff;
+}
+
+body[data-page="home"] .site-footer p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1080px) {
+  body[data-page="home"] .home-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="home"] .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  body[data-page="home"] .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="home"] .liturgical-calendar-grid,
+  body[data-page="home"] .welcome-visit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="home"] .pastoral-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  body[data-page="home"] .pastoral-portrait {
+    width: 132px;
+    height: 164px;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="home"] .home-container,
+  body[data-page="home"] .hero-inner,
+  body[data-page="home"] .announcement-banner-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body[data-page="home"] .hero {
+    min-height: clamp(390px, 56vh, 480px);
+    padding: 36px 0 40px;
+  }
+
+  body[data-page="home"] .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(19, 41, 75, 0.55) 0%,
+      rgba(19, 41, 75, 0.88) 100%
+    );
+  }
+
+  body[data-page="home"] .hero-actions,
+  body[data-page="home"] .visit-actions,
+  body[data-page="home"] .pastoral-actions {
+    flex-direction: column;
+  }
+
+  body[data-page="home"] .hero-actions .home-btn,
+  body[data-page="home"] .visit-actions .home-btn {
+    width: 100%;
+  }
+
+  body[data-page="home"] .announcement-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  body[data-page="home"] .home-apps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="home"] .schedule-section,
+  body[data-page="home"] .liturgical-calendar-section,
+  body[data-page="home"] .home-apps-section,
+  body[data-page="home"] .welcome-visit-section {
+    padding: 44px 0;
+  }
+
+  /* Keep semantic table intact and legible on 375px phones */
+  body[data-page="home"] .schedule-table thead th,
+  body[data-page="home"] .schedule-table tbody td {
+    padding: 10px 10px;
+    font-size: 0.84rem;
+  }
+
+  body[data-page="home"] .schedule-table tbody td[data-label="Time"] {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .quick-action-tile,
+  body[data-page="home"] .home-btn,
+  body[data-page="home"] .parish-app-card {
+    transition: none;
+  }
+
+  body[data-page="home"] .quick-action-tile:hover,
+  body[data-page="home"] .parish-app-card:hover {
+    transform: none;
+  }
+}

@@ -4,141 +4,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>St. Mary's Syro CLT</title>
+  <meta name="description" content="St. Mary's Syro-Malabar Catholic Church in Charlotte, NC — Holy Qurbana schedule, liturgical readings, weekly bulletins, and official parish apps.">
   <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body data-page="home">
   <div id="navbar"></div>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-label="Welcome to St. Mary's Syro-Malabar Catholic Church">
       <div class="hero-slides" aria-hidden="true">
         <span class="slide slide-one"></span>
       </div>
-      <div class="hero-text">
-
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-diocese">St. Thomas Syro-Malabar Catholic Diocese of Chicago</p>
+          <h1>St. Mary's Syro-Malabar Catholic Church</h1>
+          <p class="hero-meta">
+            715 E Arrowood Rd, Charlotte, NC 28217 &middot; Consecrated July 22, 2017
+          </p>
+          <div class="hero-actions">
+            <a class="home-btn home-btn-hero-primary" href="#mass-times">Holy Qurbana Schedule</a>
+            <a class="home-btn home-btn-hero-ghost" href="https://parish-7tg.pages.dev/" target="_blank" rel="noopener noreferrer">Open Parish App</a>
+          </div>
+        </div>
       </div>
-      <a class="hero-scroll-link" href="#announcements" aria-label="Scroll to announcements">
-        <span aria-hidden="true"></span>
-      </a>
+    </section>
+
+    <section class="quick-actions-band" aria-label="Quick parish links">
+      <div class="home-container">
+        <div class="quick-actions-grid">
+          <a class="quick-action-tile" href="#mass-times">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="quick-action-text">
+              <strong>Qurbana Times</strong>
+              <span>Sun 8:00 &amp; 10:30 AM</span>
+            </span>
+          </a>
+
+          <a class="quick-action-tile" href="https://parish-7tg.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <span class="quick-action-text">
+              <strong>Parish App</strong>
+              <span>Live Bulletins &amp; Alerts</span>
+            </span>
+          </a>
+
+          <a class="quick-action-tile" href="https://stmarys-hub.github.io/Ephphatha/" target="_blank" rel="noopener noreferrer">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="quick-action-text">
+              <strong>Ephphatha Bible</strong>
+              <span>English &amp; Malayalam</span>
+            </span>
+          </a>
+
+          <a class="quick-action-tile" href="https://stthomas.parishon.net/charlotte/site/login" target="_blank" rel="noopener noreferrer">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="quick-action-text">
+              <strong>Parish On Net</strong>
+              <span>Member Login</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="announcement-ticker" id="announcements" aria-label="Parish announcements">
-      <div class="announcement-track-wrap">
-        <div class="announcement-track">
-          <p id="announcement-text"></p>
-        </div>
+      <div class="announcement-banner-inner">
+        <span class="announcement-pill">Announcement</span>
+        <p id="announcement-text"></p>
       </div>
     </section>
 
     <section class="schedule-section reveal" id="mass-times">
-      <div class="birds" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <div class="home-container">
+        <div class="schedule-header">
+          <div>
+            <p class="home-eyebrow">Worship With Us</p>
+            <h2>Holy Qurbana Schedule</h2>
+            <p>Regular weekly Holy Qurbana, novenas, and Eucharistic adoration at our Charlotte sanctuary.</p>
+          </div>
+          <a class="home-btn home-btn-outline" href="https://maps.google.com/?q=715+E+Arrowood+Rd,+Charlotte,+NC+28217" target="_blank" rel="noopener noreferrer">Get Directions</a>
+        </div>
 
+        <div class="schedule-layout">
+          <div class="schedule-card">
+            <div class="schedule-table-wrap">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Services</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="schedule-row-sunday">
+                    <td data-label="Day">Sunday</td>
+                    <td data-label="Time">8:00 AM<br>10:30 AM</td>
+                    <td data-label="Services">
+                      Holy Qurbana &mdash; Malayalam<br>
+                      Holy Qurbana &mdash; Malayalam, English (1st &amp; 3rd Sunday)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Monday</td>
+                    <td data-label="Time">&mdash;</td>
+                    <td data-label="Services">No Holy Qurbana</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Tuesday</td>
+                    <td data-label="Time">7:00 PM</td>
+                    <td data-label="Services">Holy Qurbana</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Wednesday</td>
+                    <td data-label="Time">7:00 PM</td>
+                    <td data-label="Services">Holy Qurbana &amp; St. Joseph Novena</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Thursday</td>
+                    <td data-label="Time">7:00 PM</td>
+                    <td data-label="Services">Holy Qurbana &amp; St. Jude Novena</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Friday</td>
+                    <td data-label="Time">7:00 PM</td>
+                    <td data-label="Services">Holy Qurbana &amp; Adoration</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Day">Saturday</td>
+                    <td data-label="Time">10:00 AM</td>
+                    <td data-label="Services">Holy Qurbana &amp; Mother Mary Novena</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="schedule-note">
+              For feast-day or seasonal schedule updates, view the live weekly bulletin in the <a href="https://parish-7tg.pages.dev/" target="_blank" rel="noopener noreferrer">St. Mary's Parish App</a>.
+            </p>
+          </div>
 
+          <aside class="schedule-aside" aria-label="South Carolina outreach and weekly bulletin">
+            <article class="outreach-card">
+              <p class="home-eyebrow">South Carolina Missions</p>
+              <h3>Outreach Holy Qurbana</h3>
+              <ul class="outreach-list">
+                <li>
+                  <span class="outreach-time">1st Sunday &middot; 4:30 PM</span>
+                  <strong>Transfiguration Catholic Church</strong>
+                  <span>Blythewood, SC</span>
+                </li>
+                <li>
+                  <span class="outreach-time">2nd Sunday &middot; 5:00 PM</span>
+                  <strong>St. Rafka Maronite Catholic Church</strong>
+                  <span>Greer, SC</span>
+                </li>
+              </ul>
+            </article>
 
-      <div class="section-inner reveal">
-        <p class="section-label">Worship With Us</p>
-        <h2>Holy Qurbana Schedule</h2>
-
-        <div class="schedule-table-wrap">
-          <table class="schedule-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Time</th>
-                <th>Services</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Day">Sunday</td>
-                <td data-label="Time">8:00 AM<br>10:30 AM</td>
-                <td data-label="Services">Holy Qurbana - Malayalam<br>Holy Qurbana - Malayalam, English (1st &amp; 3rd Sunday)<br>Holy Qurbana – Transfiguration Catholic Church, Blythewood, SC (1st Sunday, 4:30 PM) <br>Holy Qurbana – St. Rafka Maronite Catholic Church, Greer, SC (2nd Sunday, 5:00 PM)</td>
-                <td data-label="Schedule">8:00 AM - Holy Qurbana - Malayalam<br>10:00 AM - Holy Qurbana - Malayalam, English (1st &amp; 3rd Sunday)</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Monday</td>
-                <td data-label="Time">NA</td>
-                <td data-label="Services">No Holy Qurbana</td>
-                <td data-label="Schedule">NA - No Holy Qurbana</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Tuesday</td>
-                <td data-label="Time">7:00 PM</td>
-                <td data-label="Services">Holy Qurbana</td>
-                <td data-label="Schedule">7:00 PM - Holy Qurbana</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Wednesday</td>
-                <td data-label="Time">7:00 PM</td>
-                <td data-label="Services">Holy Qurbana &amp; St. Joseph Novena</td>
-                <td data-label="Schedule">7:00 PM - Holy Qurbana &amp; St. Joseph Novena</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Thursday</td>
-                <td data-label="Time">7:00 PM</td>
-                <td data-label="Services">Holy Qurbana &amp; St. Jude Novena</td>
-                <td data-label="Schedule">7:00 PM - Holy Qurbana &amp; St. Jude Novena</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Friday</td>
-                <td data-label="Time">7:00 PM</td>
-                <td data-label="Services">Holy Qurbana &amp; Adoration</td>
-                <td data-label="Schedule">7:00 PM - Holy Qurbana &amp; Adoration</td>
-              </tr>
-              <tr>
-                <td data-label="Day">Saturday</td>
-                <td data-label="Time">10:00 AM</td>
-                <td data-label="Services">Holy Qurbana &amp; Mother Mary Novena</td>
-                <td data-label="Schedule">10:00 AM - Holy Qurbana &amp; Mother Mary Novena</td>
-              </tr>
-            </tbody>
-          </table>
+            <article class="home-bulletin-panel">
+              <p class="home-eyebrow">Weekly Bulletin</p>
+              <h3>Announcements &amp; Schedule</h3>
+              <p>Read live weekly bulletins in the St. Mary's Parish App, or open the archived PDF bulletin (June 1 &ndash; June 7, 2026).</p>
+              <div class="home-bulletin-actions">
+                <a class="home-btn home-btn-primary" href="https://parish-7tg.pages.dev/" target="_blank" rel="noopener noreferrer">Open Parish App</a>
+                <a class="home-btn home-btn-outline" href="/bulletins/Weekly%20Schedule%20%2806-01-2026%20-%2006-07-2026%29.pdf" target="_blank" rel="noopener noreferrer">Archived PDF</a>
+              </div>
+            </article>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="liturgical-calendar-section reveal" aria-label="About us and liturgical calendar">
-      <div class="section-inner">
-        <div class="liturgical-content-layout">
-          <article class="liturgical-widget-card about-us-card">
-            <h3>About Us</h3>
-            <p>St. Mary's Syro-Malabar Catholic Church serves the Syro-Malabar Catholic community in Charlotte, NC, through Holy Qurbana, faith formation, fellowship, and parish ministries.</p>
-            <div class="about-us-actions">
-              <a href="/about/parish-history">Learn More</a>
+    <section class="liturgical-calendar-section reveal" aria-label="Liturgical readings and Syro-Malabar calendar">
+      <div class="home-container">
+        <div class="liturgical-section-header">
+          <p class="home-eyebrow">Liturgical Life</p>
+          <h2>Daily Readings &amp; Syro-Malabar Calendar</h2>
+          <p>Follow today's Syro-Malabar liturgical Scripture readings and upcoming feast days.</p>
+        </div>
+
+        <div class="liturgical-calendar-grid">
+          <article class="liturgical-widget-card">
+            <h3>Liturgical Bible Readings</h3>
+            <div id="SyroCalendar_LiturgicalReadings_Eng" class="syro-widget-placeholder">
+              Loading readings...
             </div>
           </article>
 
-          <div class="liturgical-calendar-grid">
-            <article class="liturgical-widget-card">
-              <h3>Liturgical Bible Readings</h3>
-              <div id="SyroCalendar_LiturgicalReadings_Eng" class="syro-widget-placeholder">
-                Loading readings...
-              </div>
-            </article>
-
-            <article class="liturgical-widget-card">
-              <h3>Syro-Malabar Calendar</h3>
-              <div id="SyroCalendar_Events_TableForm" class="syro-widget-placeholder">
-                Loading calendar...
-              </div>
-            </article>
-          </div>
-
-          <article class="bulletin-card home-bulletin-card">
-            <div>
-              <p class="section-label">Current Bulletin</p>
-              <h3>Weekly Announcements &amp; Schedule</h3>
-              <p>June 1, 2026 - June 7, 2026 &mdash; or view live weekly updates anytime in the St. Mary's Parish App.</p>
-            </div>
-            <div class="bulletin-card-actions">
-              <a href="https://app.stmarysyroclt.org/" target="_blank" rel="noopener noreferrer">Open Parish App</a>
-              <a class="bulletin-link-secondary" href="/bulletins/Weekly%20Schedule%20%2806-01-2026%20-%2006-07-2026%29.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <article class="liturgical-widget-card">
+            <h3>Syro-Malabar Calendar</h3>
+            <div id="SyroCalendar_Events_TableForm" class="syro-widget-placeholder">
+              Loading calendar...
             </div>
           </article>
         </div>
@@ -146,14 +217,14 @@
     </section>
 
     <section class="home-apps-section reveal" id="parish-apps" aria-label="St. Mary's Parish Apps">
-      <div class="section-inner">
+      <div class="home-container">
         <div class="home-apps-header">
           <div>
-            <p class="section-label">Digital Ministry</p>
+            <p class="home-eyebrow">Digital Ministry</p>
             <h2>St. Mary's Parish Apps</h2>
-            <p>Install our official parish companion apps for live bulletins, bilingual Bible reading, and Christmas carol tracking.</p>
+            <p>Install our official companion web apps for live bulletins, bilingual Bible reading, seasonal caroling, and parish member access.</p>
           </div>
-          <a class="app-btn app-btn-secondary" href="/apps">Explore All Apps</a>
+          <a class="home-btn home-btn-outline" href="/apps">Explore All Apps</a>
         </div>
 
         <div class="home-apps-grid">
@@ -176,7 +247,7 @@
             </div>
             <p class="parish-app-description">Live weekly bulletins, Holy Qurbana schedules, push alerts, ministry updates, and reimbursements.</p>
             <div class="parish-app-actions">
-              <a class="app-btn app-btn-primary" href="https://app.stmarysyroclt.org/" target="_blank" rel="noopener noreferrer">Open App</a>
+              <a class="app-btn app-btn-primary" href="https://parish-7tg.pages.dev/" target="_blank" rel="noopener noreferrer">Open App</a>
             </div>
           </article>
 
@@ -223,6 +294,74 @@
             <p class="parish-app-description">Live Ward W1&ndash;W5 house-to-house carol routes, real-time ETA updates, and the Christmas songbook.</p>
             <div class="parish-app-actions">
               <a class="app-btn app-btn-primary" href="https://stmarys-hub.github.io/carol/" target="_blank" rel="noopener noreferrer">Open Carol App</a>
+            </div>
+          </article>
+
+          <article class="parish-app-card">
+            <div class="parish-app-header">
+              <div class="parish-app-emblem" style="background-color: #235789;" aria-hidden="true">
+                <svg viewBox="0 0 100 100" class="parish-app-svg">
+                  <rect x="20" y="24" width="60" height="52" rx="10" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>
+                  <path d="M34 44 H66 M34 58 H54" stroke="#F5C542" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="parish-app-meta">
+                <div class="parish-app-badges">
+                  <span class="app-badge">Diocese Portal</span>
+                </div>
+                <h3>Parish On Net</h3>
+              </div>
+            </div>
+            <p class="parish-app-description">Official diocesan member portal for family registration, parish records, and member login.</p>
+            <div class="parish-app-actions">
+              <a class="app-btn app-btn-secondary" href="https://stthomas.parishon.net/charlotte/site/login" target="_blank" rel="noopener noreferrer">Sign In</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="welcome-visit-section reveal" aria-label="About our parish and visit information">
+      <div class="home-container">
+        <div class="welcome-visit-grid">
+          <article class="pastoral-card">
+            <img class="pastoral-portrait" src="/images/rajeev.jpg" alt="Fr. Rajeev Valiyaveettil, Parish Vicar" loading="lazy" width="164" height="204">
+            <div class="pastoral-body">
+              <p class="home-eyebrow">Our Parish Community</p>
+              <h2>Rooted in Faith &amp; Heritage</h2>
+              <p>
+                St. Mary's Syro-Malabar Catholic Church serves the Syro-Malabar Catholic community in Charlotte, NC, through Holy Qurbana, faith formation, fellowship, and parish ministries. Consecrated on July 22, 2017, our parish belongs to the St. Thomas Syro-Malabar Catholic Diocese of Chicago.
+              </p>
+              <p class="pastoral-vicar-line">Parish Vicar: Fr. Rajeev Valiyaveettil</p>
+              <div class="pastoral-actions">
+                <a class="home-btn home-btn-primary" href="/about/parish-history">Parish History</a>
+                <a class="home-btn home-btn-outline" href="/about/our-parish-vicar">Our Parish Vicar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="visit-card">
+            <div>
+              <p class="home-eyebrow">Plan Your Visit</p>
+              <h2>Visit Our Sanctuary</h2>
+              <ul class="visit-details">
+                <li>
+                  <span>Address</span>
+                  <strong>715 E Arrowood Rd, Charlotte, NC 28217</strong>
+                </li>
+                <li>
+                  <span>Phone</span>
+                  <a href="tel:18133182186">813-318-2186</a>
+                </li>
+                <li>
+                  <span>Email</span>
+                  <a href="mailto:vicar@stmarysyroclt.org">vicar@stmarysyroclt.org</a>
+                </li>
+              </ul>
+            </div>
+            <div class="visit-actions">
+              <a class="home-btn home-btn-primary" href="https://maps.google.com/?q=715+E+Arrowood+Rd,+Charlotte,+NC+28217" target="_blank" rel="noopener noreferrer">Directions</a>
+              <a class="home-btn home-btn-outline" href="/contact">Contact &amp; Council</a>
             </div>
           </article>
         </div>
