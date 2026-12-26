@@ -11,9 +11,9 @@ const CORE_ROUTES = [
   { path: '/visit', heading: 'Visit & Connect With Us' },
 ];
 
-test.describe('Core Parish Pages, WCAG Landmarks & Bilingual Rendering', () => {
+test.describe('Core Parish Pages, English Titles & WCAG Landmarks', () => {
   for (const route of CORE_ROUTES) {
-    test(`renders ${route.path} with semantic landmarks, zero console errors, and Malayalam script`, async ({
+    test(`renders ${route.path} with clean English page title, enhanced top ribbon, and zero console errors`, async ({
       page,
     }) => {
       const errors: string[] = [];
@@ -30,9 +30,9 @@ test.describe('Core Parish Pages, WCAG Landmarks & Bilingual Rendering', () => {
       // Skip-to-main-content link exists for keyboard accessibility
       await expect(page.locator('a[href="#main-content"]')).toHaveCount(1);
 
-      // Bilingual Malayalam element exists with proper lang="ml" attribute
-      const mlNodes = page.locator('[lang="ml"]');
-      expect(await mlNodes.count()).toBeGreaterThan(0);
+      // Verify zero Malayalam font text inside the page hero / title banner
+      const heroMlCount = await page.locator('main > section:first-of-type [lang="ml"]').count();
+      expect(heroMlCount).toBe(0);
 
       // Every visible image has a non-empty alt attribute (unless decorative aria-hidden)
       const missingAltCount = await page.evaluate(() => {
@@ -46,7 +46,7 @@ test.describe('Core Parish Pages, WCAG Landmarks & Bilingual Rendering', () => {
   }
 });
 
-test.describe('Syro-Malabar Liturgical Calendar & Daily Bible Readings', () => {
+test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App', () => {
   test('displays Today Readings on Homepage and interactive date navigation on /liturgy', async ({
     page,
   }) => {
@@ -67,6 +67,18 @@ test.describe('Syro-Malabar Liturgical Calendar & Daily Bible Readings', () => {
     await expect(page.getByText('John 20:24–29')).toBeVisible();
     await expect(page.getByText('Holy Day of Obligation')).toBeVisible();
   });
+
+  test('renders upcoming Choir & Liturgical Hymnal app space on Home and /apps', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
+    await expect(page.getByText('Coming Soon').first()).toBeVisible();
+
+    await page.goto('/apps');
+    await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
+    await expect(page.getByText('Reserved Space • Launching Soon')).toBeVisible();
+  });
 });
 
 test.describe('Supabase Outage Resilience & Security Boundary', () => {
@@ -76,9 +88,10 @@ test.describe('Supabase Outage Resilience & Security Boundary', () => {
     await page.route('**/*.supabase.co/**', (route) => route.abort('failed'));
 
     await page.goto('/');
-    await expect(page.getByText('Holy Qurbana & Novena Schedule')).toBeVisible();
-    await expect(page.getByText('8:00 AM').first()).toBeVisible();
-    await expect(page.getByText('10:30 AM').first()).toBeVisible();
+    const main = page.locator('main');
+    await expect(main.getByText('Holy Qurbana & Novena Schedule')).toBeVisible();
+    await expect(main.getByText('8:00 AM').first()).toBeVisible();
+    await expect(main.getByText('10:30 AM').first()).toBeVisible();
 
     await page.goto('/bulletins');
     await expect(page.locator('h1')).toContainText('Weekly Bulletins');

@@ -1,5 +1,5 @@
 ---
-import { SOCIAL_LINKS } from '../../data/parishContent';
+import { SOCIAL_LINKS, VERIFIED_PARISH_INFO } from '../../data/parishContent';
 import { withBase } from '../../lib/paths';
 import MarThomaCross from '../ui/MarThomaCross.astro';
 
@@ -12,7 +12,7 @@ const { currentPath = '/' } = Astro.props;
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Worship', href: '/worship' },
-  { label: 'Liturgy & Readings', href: '/liturgy' },
+  { label: 'Liturgy', href: '/liturgy' },
   { label: 'Bulletins', href: '/bulletins' },
   { label: 'Ministries', href: '/ministries' },
   { label: 'Apps', href: '/apps' },
@@ -33,80 +33,161 @@ function isActive(href: string): boolean {
   Skip to main content
 </a>
 
-<header class="sticky top-0 z-50 border-b border-[#E3DCD2] bg-white/95 backdrop-blur-md shadow-xs">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-    <!-- Brand -->
-    <a
-      href={withBase('/')}
-      class="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-offset-4"
-      aria-label="St. Mary's Syro-Malabar Catholic Church, Charlotte — Home"
-    >
-      <img
-        src={withBase('/images/navbarImage.png')}
-        alt="St. Mary's Syro-Malabar Catholic Church"
-        width="240"
-        height="56"
-        class="h-11 w-auto max-w-[215px] object-contain sm:h-13 sm:max-w-[260px]"
-      />
-    </a>
+<header class="sticky top-0 z-50 bg-white shadow-[0_8px_28px_-12px_rgba(19,41,75,0.16)]">
+  <!-- Tier 1: Sanctuary Top Utility Ribbon -->
+  <div class="hidden border-b border-[#C49A45]/35 bg-[#13294B] text-xs text-slate-200 md:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
+      <!-- Clickable Address, Email & Phone -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a
+          href={VERIFIED_PARISH_INFO.maps_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-slate-200 transition hover:text-[#F5DEB3]"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0 text-[#C49A45]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{VERIFIED_PARISH_INFO.address_line}</span>
+        </a>
 
-    <!-- Desktop Navigation -->
-    <nav aria-label="Primary navigation" class="hidden lg:flex lg:items-center lg:gap-1">
-      {
-        navItems.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <a
-              href={withBase(item.href)}
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors',
-                active
-                  ? 'bg-[#EEF3F8] text-[#1E3A5F]'
-                  : 'text-[#1E293B] hover:bg-[#FAF8F5] hover:text-[#235789]',
-              ]}
-            >
-              {item.label}
-            </a>
-          );
-        })
-      }
-      <a
-        href={SOCIAL_LINKS.parishApp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ml-1.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1E3A5F] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:bg-[#13294B]"
-      >
-        <MarThomaCross size={16} class="text-[#C49A45]" />
-        <span>Parish App</span>
-      </a>
-    </nav>
+        <span class="text-white/20" aria-hidden="true">|</span>
 
-    <!-- Mobile Menu Toggle -->
-    <div class="flex items-center gap-2 lg:hidden">
+        <a
+          href={`mailto:${VERIFIED_PARISH_INFO.email}`}
+          class="inline-flex items-center gap-1.5 text-slate-200 transition hover:text-[#F5DEB3]"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0 text-[#C49A45]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6" />
+          </svg>
+          <span>{VERIFIED_PARISH_INFO.email}</span>
+        </a>
+
+        <span class="hidden text-white/20 lg:inline" aria-hidden="true">|</span>
+
+        <a
+          href="tel:18133182186"
+          class="tabular-times hidden items-center gap-1.5 text-slate-200 transition hover:text-[#F5DEB3] lg:inline-flex"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0 text-[#C49A45]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8 9.75a16 16 0 0 0 6.25 6.25l1.3-1.29a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>(813) 318-2186</span>
+        </a>
+      </div>
+
+      <!-- Right Liturgical Timing & Portal Quick Link -->
+      <div class="flex items-center gap-3">
+        <span class="tabular-times hidden items-center gap-1.5 font-semibold text-[#F5DEB3] xl:inline-flex">
+          <MarThomaCross size={13} class="text-[#C49A45]" />
+          <span>Sun Qurbana: 8:00 AM &amp; 10:30 AM</span>
+        </span>
+        <span class="hidden text-white/20 xl:inline" aria-hidden="true">|</span>
+        <a
+          href={SOCIAL_LINKS.parishOnNet}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-white transition hover:text-[#F5DEB3] hover:underline"
+        >
+          Parish On Net ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Main Brand Lockup & Primary Navigation Ribbon -->
+  <div class="border-b border-[#E3DCD2] bg-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+      <!-- Crisp Vector + Marian Medallion Brand Lockup -->
       <a
-        href={SOCIAL_LINKS.parishApp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white sm:text-sm"
+        href={withBase('/')}
+        class="group flex items-center gap-3 rounded-xl py-0.5 focus-visible:outline-offset-4"
+        aria-label="St. Mary's Syro-Malabar Catholic Church, Charlotte — Home"
       >
-        Parish App
+        <div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EEF3F8] ring-2 ring-[#C49A45]/75 shadow-xs transition group-hover:ring-[#1E3A5F] sm:h-13 sm:w-13">
+          <img
+            src={withBase('/images/favicon.png')}
+            alt=""
+            width="52"
+            height="52"
+            aria-hidden="true"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="border-l border-[#E3DCD2] pl-3">
+          <p class="font-serif text-xl font-bold leading-none tracking-tight text-[#1E3A5F] transition group-hover:text-[#235789] sm:text-2xl">
+            St. Mary&apos;s
+          </p>
+          <p class="mt-1 text-[10px] font-extrabold tracking-[0.12em] uppercase text-[#7A5616] sm:text-[11px]">
+            Syro-Malabar Catholic Church
+          </p>
+          <p class="hidden text-[11px] font-medium text-[#475569] sm:block">
+            Charlotte, North Carolina
+          </p>
+        </div>
       </a>
-      <button
-        id="mobile-nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-        aria-label="Toggle navigation menu"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] text-[#1E3A5F] hover:bg-[#EEF3F8]"
-      >
-        <svg id="nav-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="nav-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex lg:items-center lg:gap-1">
+        {
+          navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={withBase(item.href)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition-colors',
+                  active
+                    ? 'bg-[#EEF3F8] text-[#1E3A5F] ring-1 ring-[#1E3A5F]/15'
+                    : 'text-[#1E293B] hover:bg-[#FAF8F5] hover:text-[#235789]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        <a
+          href={SOCIAL_LINKS.parishApp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-2 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C49A45]/45 bg-gradient-to-b from-[#1E3A5F] to-[#13294B] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:from-[#23456f] hover:to-[#1E3A5F]"
+        >
+          <MarThomaCross size={16} class="text-[#C49A45]" />
+          <span>Parish App</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <a
+          href={SOCIAL_LINKS.parishApp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#C49A45]/45 bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white sm:text-sm"
+        >
+          <MarThomaCross size={14} class="text-[#C49A45]" />
+          <span>Parish App</span>
+        </a>
+        <button
+          id="mobile-nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] text-[#1E3A5F] hover:bg-[#EEF3F8]"
+        >
+          <svg id="nav-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="nav-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -114,7 +195,7 @@ function isActive(href: string): boolean {
   <nav
     id="mobile-nav-drawer"
     aria-label="Mobile navigation"
-    class="hidden border-t border-[#E3DCD2] bg-white px-4 pt-2 pb-5 shadow-lg lg:hidden"
+    class="hidden border-b border-[#E3DCD2] bg-white px-4 pt-2 pb-5 shadow-lg lg:hidden"
   >
     <ul class="grid gap-1">
       {
@@ -139,6 +220,16 @@ function isActive(href: string): boolean {
         })
       }
     </ul>
+
+    <!-- Mobile Utility Info Strip -->
+    <div class="mt-4 space-y-1.5 rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-3.5 text-xs text-[#475569]">
+      <p class="font-bold text-[#1E3A5F]">Sunday Holy Qurbana: 8:00 AM &amp; 10:30 AM</p>
+      <p>{VERIFIED_PARISH_INFO.address_line}</p>
+      <div class="flex flex-wrap gap-3 pt-1 font-bold text-[#235789]">
+        <a href="tel:18133182186">(813) 318-2186</a>
+        <a href={`mailto:${VERIFIED_PARISH_INFO.email}`}>{VERIFIED_PARISH_INFO.email}</a>
+      </div>
+    </div>
   </nav>
 </header>
 

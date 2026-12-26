@@ -535,12 +535,25 @@ export const MINISTRIES_LIST = [
   },
 ] as const;
 
-export const PARISH_APPS = [
+export interface ParishAppCardItem {
+  id: string;
+  status: 'active' | 'coming_soon';
+  badge: string;
+  name: string;
+  tagline: string;
+  url: string;
+  description: string;
+  highlights: readonly string[];
+  secondaryLinks: readonly { label: string; url: string }[];
+}
+
+export const PARISH_APPS: readonly ParishAppCardItem[] = [
   {
     id: 'parish-pwa',
+    status: 'active',
     badge: 'Official Mobile PWA',
     name: "St. Mary's Parish App",
-    subtitle_ml: 'സെന്റ് മേരീസ് ഇടവക ആപ്പ്',
+    tagline: 'Weekly Bulletins, Push Alerts & Schedules',
     url: 'https://parish-7tg.pages.dev/',
     description:
       'Live weekly bulletins, push notifications for schedule changes, special Vicar notices, ministry updates, and digital parish reimbursements.',
@@ -552,20 +565,22 @@ export const PARISH_APPS = [
   },
   {
     id: 'ephphatha',
+    status: 'active',
     badge: 'Daily Scripture & Catechism',
     name: 'Ephphatha — Bible in a Year',
-    subtitle_ml: 'എഫ്ഫാത്താ — അനുദിന വചനപാരായണം',
+    tagline: '365-Day Bilingual Scripture Sanctuary',
     url: 'https://stmarys-hub.github.io/Ephphatha/',
     description:
-      'Structured 365-day Catholic Bible reading companion with audio playback, daily reflections, and reading progress tracking.',
-    highlights: ['365-Day Reading Plan', 'Audio Companion', 'Mobile Friendly'],
+      'Structured 365-day Catholic Bible reading companion with English & Malayalam Scripture, daily reflections, and reading progress tracking.',
+    highlights: ['365-Day Reading Plan', 'Audio & Reflections', 'Mobile Friendly'],
     secondaryLinks: [],
   },
   {
     id: 'carol',
+    status: 'active',
     badge: 'Seasonal Ministry App',
     name: "St. Mary's Christmas Carol Companion",
-    subtitle_ml: 'ക്രിസ്മസ് കരോൾ ഗാനാവലി',
+    tagline: 'Ward W1–W5 Routes & Carol Songbook',
     url: 'https://stmarys-hub.github.io/carol/',
     description:
       'Multi-Ward (Wards 1–5) Christmas caroling songbook with Malayalam & Manglish lyrics, low-glare night reader, and route schedules.',
@@ -574,16 +589,29 @@ export const PARISH_APPS = [
   },
   {
     id: 'parish-on-net',
+    status: 'active',
     badge: 'Diocesan Directory Portal',
     name: 'Parish On Net',
-    subtitle_ml: 'ഇടവക കുടുംബ രജിസ്ട്രേഷൻ',
+    tagline: 'Family Directory, CCD & Contributions',
     url: 'https://stthomas.parishon.net/charlotte/site/login',
     description:
       'Official St. Thomas Diocese parishioner portal for family registration, sacramental records, CCD enrollment, and annual contributions.',
     highlights: ['New Family Registration', 'CCD Enrollment', 'Contribution Statements'],
     secondaryLinks: [],
   },
-] as const;
+  {
+    id: 'choir-hymnal',
+    status: 'coming_soon',
+    badge: 'Upcoming Ministry App',
+    name: "St. Mary's Choir & Liturgical Hymnal",
+    tagline: 'Qurbana Hymns, Setlists & Rehearsal Companion',
+    url: '',
+    description:
+      'Upcoming digital hymnal and choir workspace featuring Holy Qurbana songs, seasonal feast hymns, Malayalam & Manglish lyrics, scales/chords, and weekly choir setlists.',
+    highlights: ['Qurbana & Feast Hymns', 'Weekly Choir Setlists', 'Low-Glare Choir Reader'],
+    secondaryLinks: [],
+  },
+];
 
 export const PREVIOUS_VICARS = [
   {

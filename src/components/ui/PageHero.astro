@@ -4,11 +4,10 @@ import MarThomaCross from './MarThomaCross.astro';
 interface Props {
   eyebrow: string;
   title: string;
-  titleMl?: string;
   subtitle: string;
 }
 
-const { eyebrow, title, titleMl, subtitle } = Astro.props;
+const { eyebrow, title, subtitle } = Astro.props;
 ---
 
 <section class="relative overflow-hidden border-b border-[#E3DCD2] bg-[#13294B] py-12 text-white sm:py-16">
@@ -25,13 +24,6 @@ const { eyebrow, title, titleMl, subtitle } = Astro.props;
     <h1 class="mt-2.5 font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl">
       {title}
     </h1>
-    {
-      titleMl && (
-        <p class="lang-ml mt-1.5 text-base font-semibold text-[#F5DEB3] sm:text-lg" lang="ml">
-          {titleMl}
-        </p>
-      )
-    }
     <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
       {subtitle}
     </p>
