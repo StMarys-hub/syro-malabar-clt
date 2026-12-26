@@ -79,6 +79,26 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
     await expect(page.getByText('Reserved Space • Launching Soon')).toBeVisible();
   });
+
+  test('renders one-line Parish Notice ribbon when posted and auto-hides when cleared', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const noticeBar = page.locator('#parish-notice-bar');
+    await expect(noticeBar).toBeVisible();
+    await expect(noticeBar).toContainText('PARISH NOTICE');
+    await expect(noticeBar).toContainText('Christmas Eve Qurbana');
+
+    // Simulate clearing parish-notice.txt and no pinned Supabase notice -> bar hides cleanly
+    await page.route('**/parish-notice.txt', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/plain', body: '# No active notice\n' })
+    );
+    await page.route('**/rest/v1/special_notices**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+    );
+    await page.goto('/');
+    await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
+  });
 });
 
 test.describe('Supabase Outage Resilience & Security Boundary', () => {

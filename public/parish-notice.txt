@@ -1,0 +1,10 @@
+# ============================================================================
+# ONE-LINE PARISH NOTICE BANNER (Homepage Attention Ribbon)
+# ============================================================================
+# - Write a single line below to display an important parish notice/timing.
+# - Optional auto-expiry date:  2027-01-02 | New Year's Day Holy Qurbana @ 9:30 AM
+# - To REMOVE / HIDE the banner: delete or comment out (#) the active line below.
+#   (When empty, any Pinned Special Notice in the Parish App will show instead.)
+# ============================================================================
+
+Christmas Eve Qurbana @7.30PM. Christmas Day Qurbana @9.00AM

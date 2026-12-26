@@ -20,7 +20,23 @@ Local `.env` is already configured (and gitignored). For **GitHub Actions** (`Se
 
 ---
 
-## 2. Optional Future Drop-In Updates
+## 2. Updating or Removing the One-Line Parish Notice Ribbon
+
+The homepage features an instant attention ribbon (`[ PARISH NOTICE ]`) directly under the Hero banner:
+
+- **To post or update a notice**: Edit `public/parish-notice.txt` (directly on GitHub or locally) with a single line, for example:
+  ```text
+  Christmas Eve Qurbana @7.30PM. Christmas Day Qurbana @9.00AM
+  ```
+- **Optional auto-expiry date**: Prefix the line with `YYYY-MM-DD |` so it removes itself automatically after the event passes:
+  ```text
+  2027-01-02 | New Year's Eve Qurbana @10:30PM • New Year's Day Qurbana @9:30AM
+  ```
+- **To remove/hide the ribbon**: Delete or comment out (`#`) the active line in `public/parish-notice.txt`. When empty, the bar disappears completely (unless a **Pinned Special Notice** is currently pinned in the Parish App, in which case it displays that pinned notice automatically).
+
+---
+
+## 3. Optional Future Drop-In Updates
 
 - **Custom Parish App Subdomain (`app.stmarysyroclt.org`)**: Currently `https://parish-7tg.pages.dev/` is active. Once a DNS CNAME for `app.stmarysyroclt.org` is added, update `SOCIAL_LINKS.parishApp` in `src/data/parishContent.ts`.
 - **Dedicated Online Giving Link (Zelle / Stripe / Diocesan Giving)**: Currently `/visit#giving` routes parishioners to **Parish On Net** and the Parish Office. If a direct online donation URL is enabled, update `#giving` in `src/pages/visit.astro`.

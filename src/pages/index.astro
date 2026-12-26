@@ -1,6 +1,9 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import LiveBulletinIsland from '../components/islands/LiveBulletinIsland';
 import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
+import ParishNoticeBarIsland from '../components/islands/ParishNoticeBarIsland';
 import TodaysLiturgyIsland from '../components/islands/TodaysLiturgyIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import MarThomaCross from '../components/ui/MarThomaCross.astro';
@@ -23,6 +26,16 @@ const startIdx = Math.max(
   ALL_LITURGICAL_DAYS.findIndex((d) => d.date === todayIso) - 2
 );
 const windowLiturgyDays = ALL_LITURGICAL_DAYS.slice(startIdx, startIdx + 45);
+
+let initialNoticeRaw = '';
+try {
+  initialNoticeRaw = fs.readFileSync(
+    path.resolve(process.cwd(), 'public/parish-notice.txt'),
+    'utf-8'
+  );
+} catch {
+  initialNoticeRaw = '';
+}
 ---
 
 <BaseLayout
@@ -42,7 +55,7 @@ const windowLiturgyDays = ALL_LITURGICAL_DAYS.slice(startIdx, startIdx + 45);
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
+    <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <!-- Current Syro-Malabar Liturgical Season Pill -->
       <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C49A45]/60 bg-[#1E3A5F]/90 px-4 py-1.5 text-xs font-bold text-[#F5DEB3] shadow-sm">
         <MarThomaCross size={16} class="text-[#C49A45]" />
@@ -100,6 +113,14 @@ const windowLiturgyDays = ALL_LITURGICAL_DAYS.slice(startIdx, startIdx + 45);
       </div>
     </div>
   </section>
+
+  <!-- One-Line Parish Notice / Urgent Event Timings Ribbon (auto-hides when empty) -->
+  <ParishNoticeBarIsland
+    client:load
+    initialRawText={initialNoticeRaw}
+    noticeTxtUrl={withBase('/parish-notice.txt')}
+    bulletinsHref={withBase('/bulletins')}
+  />
 
   <!-- 2-Column Worship Schedule & Today's Syro-Malabar Readings -->
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" aria-label="Schedules and Today's Readings">
