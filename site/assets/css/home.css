@@ -570,6 +570,62 @@ body[data-page="home"] .liturgical-widget-card h3 {
   font-size: 1.45rem;
 }
 
+body[data-page="home"] .syro-widget-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: var(--home-canvas);
+}
+
+body[data-page="home"] .syro-fallback-message {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+body[data-page="home"] .syro-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body[data-page="home"] .syro-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--home-border-strong);
+  border-radius: 999px;
+  background: var(--home-surface);
+  color: var(--home-navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-page="home"] .syro-fallback-btn:hover {
+  background: var(--home-navy-soft);
+  border-color: var(--home-navy);
+}
+
+body[data-page="home"] .syro-fallback-btn-primary {
+  background: var(--home-navy);
+  border-color: var(--home-navy);
+  color: #ffffff;
+}
+
+body[data-page="home"] .syro-fallback-btn-primary:hover {
+  background: var(--home-navy-deep);
+  border-color: var(--home-navy-deep);
+}
+
 /* ---------- Official Parish Apps Section ---------- */
 body[data-page="home"] .home-apps-section {
   background: var(--home-canvas);

@@ -203,10 +203,10 @@ function initSyroCalendarWidgets() {
     return;
   }
 
-  const unavailableText = 'Liturgical information is currently unavailable.';
-  const widgetLoadTimeout = 20000;
+  const widgetLoadTimeout = 6000;
   const widgets = [readingsWidget, eventsWidget].filter(Boolean);
   const initialTextByWidget = new Map();
+  const isAuthorizedDomain = ['stmarysyroclt.org', 'www.stmarysyroclt.org'].includes(window.location.hostname);
 
   widgets.forEach((widget) => {
     initialTextByWidget.set(widget, widget.textContent.trim());
@@ -214,18 +214,65 @@ function initSyroCalendarWidgets() {
   });
 
   const hasLoadedContent = (widget) => {
+    if (widget.dataset.fallbackRendered === 'true') {
+      return false;
+    }
     const text = widget.textContent.trim();
-    return text && text !== initialTextByWidget.get(widget) && text !== unavailableText;
+    return Boolean(text) && text !== initialTextByWidget.get(widget);
+  };
+
+  const createFallbackLink = (label, href, isPrimary) => {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = isPrimary ? 'syro-fallback-btn syro-fallback-btn-primary' : 'syro-fallback-btn';
+    link.textContent = label;
+    return link;
   };
 
   const showUnavailable = (widget) => {
-    if (!widget || hasLoadedContent(widget)) {
+    if (!widget || hasLoadedContent(widget) || widget.dataset.fallbackRendered === 'true') {
       return;
     }
 
+    widget.dataset.fallbackRendered = 'true';
     widget.classList.remove('is-loading');
-    widget.classList.add('syro-widget-error');
-    widget.textContent = unavailableText;
+    widget.classList.add('syro-widget-error', 'syro-widget-fallback');
+    widget.textContent = '';
+
+    const isReadings = widget === readingsWidget;
+    const message = document.createElement('p');
+    message.className = 'syro-fallback-message';
+    if (isAuthorizedDomain) {
+      message.textContent = isReadings
+        ? 'Live SyroCalendar readings are temporarily unavailable. You can view today\'s readings directly below.'
+        : 'Live Syro-Malabar calendar events are temporarily unavailable. You can view today\'s calendar directly below.';
+    } else {
+      message.textContent = isReadings
+        ? 'Live SyroCalendar readings activate automatically on stmarysyroclt.org (domain-authorized by SyroCalendar). Open today\'s readings directly:'
+        : 'Live Syro-Malabar calendar events activate automatically on stmarysyroclt.org (domain-authorized by SyroCalendar). Open today\'s calendar directly:';
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'syro-fallback-actions';
+    actions.appendChild(
+      createFallbackLink(
+        isReadings ? 'View Today\'s Readings on SyroCalendar' : 'Open SyroCalendar.com',
+        'https://syrocalendar.com/',
+        true
+      )
+    );
+    actions.appendChild(
+      createFallbackLink(
+        isReadings ? 'Open Ephphatha Bible' : 'Open Parish App',
+        isReadings ? 'https://stmarys-hub.github.io/Ephphatha/' : 'https://parish-7tg.pages.dev/',
+        false
+      )
+    );
+
+    widget.appendChild(message);
+    widget.appendChild(actions);
   };
 
   widgets.forEach((widget) => {
