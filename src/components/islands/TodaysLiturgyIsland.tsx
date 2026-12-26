@@ -1,0 +1,135 @@
+import { useEffect, useState } from 'react';
+import { BookOpen, Calendar, Sparkles } from 'lucide-react';
+import { getCharlotteDateIso, getSeasonMeta } from '../../lib/liturgySeasons';
+import type { LiturgicalDay } from '../../types/parish';
+
+interface Props {
+  initialDay: LiturgicalDay;
+  windowDays: LiturgicalDay[];
+  liturgyHref: string;
+}
+
+export default function TodaysLiturgyIsland({
+  initialDay,
+  windowDays,
+  liturgyHref,
+}: Props) {
+  const [day, setDay] = useState<LiturgicalDay>(initialDay);
+
+  useEffect(() => {
+    const todayIso = getCharlotteDateIso();
+    if (todayIso === day.date) return;
+
+    const fromWindow = windowDays.find((d) => d.date === todayIso);
+    if (fromWindow) {
+      setDay(fromWindow);
+      return;
+    }
+
+    // Lazy-load full multi-year dataset only if visitor date is outside the preloaded window
+    import('../../lib/liturgy').then((mod) => {
+      setDay(mod.getLiturgicalDay(todayIso));
+    });
+  }, []);
+
+  const season = getSeasonMeta(day.season_id);
+  const formattedDate = new Date(`${day.date}T12:00:00`).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
+  const readingRows = [
+    day.readings.old_testament_1,
+    day.readings.old_testament_2,
+    day.readings.epistle,
+    day.readings.gospel,
+  ];
+
+  return (
+    <article
+      className="sanctuary-card-gold flex h-full flex-col justify-between p-6 sm:p-7"
+      aria-labelledby="todays-readings-heading"
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ring-1 ring-black/10"
+            style={{ backgroundColor: season.badge_bg, color: season.badge_text }}
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{day.season_name_en}</span>
+          </span>
+          <span className="text-xs font-semibold text-[#475569]">{formattedDate}</span>
+        </div>
+
+        <p className="mt-3 text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Today&apos;s Syro-Malabar Liturgy &amp; Readings
+        </p>
+        <h2
+          id="todays-readings-heading"
+          className="mt-1 font-serif text-2xl font-bold leading-snug text-[#1E3A5F]"
+        >
+          {day.liturgical_title_en}
+        </h2>
+        <p className="lang-ml mt-0.5 text-sm font-semibold text-[#475569]" lang="ml">
+          {day.liturgical_title_ml}
+        </p>
+
+        {/* Obligation & Fasting Pills */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {day.is_day_of_obligation && (
+            <span className="rounded-md bg-[#FDEDEC] px-2.5 py-0.5 text-xs font-bold text-[#8C1D2C]">
+              Day of Obligation
+            </span>
+          )}
+          {day.fasting_observance !== 'none' && (
+            <span className="rounded-md bg-[#F5EEF8] px-2.5 py-0.5 text-xs font-semibold text-[#5B2C6F]">
+              {day.fasting_label_en}
+            </span>
+          )}
+          <span className="rounded-md bg-[#EEF3F8] px-2.5 py-0.5 text-xs font-semibold text-[#1E3A5F]">
+            Week {day.week_number}
+          </span>
+        </div>
+
+        {/* 4-Part Syro-Malabar Qurbana Readings */}
+        <dl className="mt-5 grid gap-2.5 border-t border-[#E3DCD2] pt-4 sm:grid-cols-2">
+          {readingRows.map((item, idx) => {
+            const isGospel = idx === 3;
+            return (
+              <div
+                key={item.label}
+                className={`rounded-xl border p-3 ${
+                  isGospel
+                    ? 'border-[#C49A45]/60 bg-[#FEF9E7]/70'
+                    : 'border-[#E3DCD2] bg-[#FAF8F5]'
+                }`}
+              >
+                <dt className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#7A5616]">
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </dt>
+                <dd className="mt-1 font-serif text-base font-bold text-[#1E3A5F]">
+                  {item.reference}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+
+      <div className="mt-5 flex items-center justify-between border-t border-[#E3DCD2] pt-4">
+        <span className="text-xs text-[#475569]">East Syriac Qurbana Lectionary</span>
+        <a
+          href={liturgyHref}
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+        >
+          <Calendar className="h-4 w-4" aria-hidden="true" />
+          <span>Full Liturgical Calendar →</span>
+        </a>
+      </div>
+    </article>
+  );
+}

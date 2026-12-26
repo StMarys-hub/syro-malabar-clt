@@ -1,0 +1,83 @@
+---
+import LiveBulletinIsland from '../components/islands/LiveBulletinIsland';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { SOCIAL_LINKS } from '../data/parishContent';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Weekly Bulletins & Special Parish Notices"
+  description="Read live weekly parish bulletins, liturgical schedules, urgent Vicar notices, and archived PDF schedules for St. Mary's Syro-Malabar Catholic Church, Charlotte."
+  currentPath="/bulletins"
+>
+  <PageHero
+    eyebrow="Parish Communications"
+    title="Weekly Bulletins & Parish Notices"
+    titleMl="ഇടവക ബുള്ളറ്റിനും അറിയിപ്പുകളും"
+    subtitle="Synced directly with the St. Mary's Parish App—featuring this week's liturgical schedule, priority announcements, Vicar notices, and rolling weekly archive."
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <LiveBulletinIsland client:load mode="full" />
+  </section>
+
+  <!-- PDF Archive & Mobile App Banner -->
+  <section class="border-t border-[#E3DCD2] bg-[#F2ECE3]/60 py-14">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+      <article class="sanctuary-card flex flex-col justify-between p-6">
+        <div>
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Printable PDF Archive
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            Archived PDF Bulletin
+          </h2>
+          <p class="mt-2 text-sm text-[#475569]">
+            Weekly Schedule &amp; Announcements (June 1 – June 7, 2026) preserved in printable PDF format.
+          </p>
+        </div>
+        <div class="mt-5">
+          <a
+            href={withBase('/bulletins/Weekly%20Schedule%20%2806-01-2026%20-%2006-07-2026%29.pdf')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full border border-[#1E3A5F]/25 bg-white px-5 py-2.5 text-sm font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            Download Archived PDF ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="sanctuary-card-gold flex flex-col justify-between p-6">
+        <div>
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Never Miss an Update
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            Push Notifications on Your Phone
+          </h2>
+          <p class="mt-2 text-sm text-[#475569]">
+            Install the St. Mary&apos;s Parish App on iPhone or Android to receive instant push notifications whenever a new bulletin or urgent schedule change is published.
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={SOCIAL_LINKS.parishApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#13294B]"
+          >
+            Open Parish App ↗
+          </a>
+          <a
+            href={withBase('/apps')}
+            class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-5 py-2.5 text-sm font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            Install Instructions
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

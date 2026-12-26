@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Syro-Malabar Annual Liturgical Calendar & Lectionary Dataset",
+  "type": "object",
+  "required": ["year", "tradition", "generated_at", "seasons", "days"],
+  "properties": {
+    "year": { "type": "integer", "minimum": 2024, "maximum": 2100 },
+    "tradition": { "type": "string", "minLength": 5 },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "seasons": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "name_en", "name_ml", "theme_color", "badge_bg", "badge_text", "description"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "subara",
+              "yalda",
+              "denha",
+              "sawma-rabba",
+              "qyamta",
+              "slihe",
+              "qaita",
+              "eliya-sliba-muse",
+              "qudash-edta"
+            ]
+          },
+          "name_en": { "type": "string", "minLength": 3 },
+          "name_ml": { "type": "string", "minLength": 2 },
+          "theme_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "badge_bg": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "badge_text": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "description": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 365,
+      "maxItems": 366,
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "weekday",
+          "season_id",
+          "season_name_en",
+          "season_name_ml",
+          "week_number",
+          "liturgical_title_en",
+          "liturgical_title_ml",
+          "rank",
+          "is_day_of_obligation",
+          "fasting_observance",
+          "fasting_label_en",
+          "feasts",
+          "readings",
+          "liturgical_notes"
+        ],
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "weekday": {
+            "type": "string",
+            "enum": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+          },
+          "season_id": {
+            "type": "string",
+            "enum": [
+              "subara",
+              "yalda",
+              "denha",
+              "sawma-rabba",
+              "qyamta",
+              "slihe",
+              "qaita",
+              "eliya-sliba-muse",
+              "qudash-edta"
+            ]
+          },
+          "season_name_en": { "type": "string", "minLength": 3 },
+          "season_name_ml": { "type": "string", "minLength": 2 },
+          "week_number": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "liturgical_title_en": { "type": "string", "minLength": 3 },
+          "liturgical_title_ml": { "type": "string", "minLength": 2 },
+          "rank": {
+            "type": "string",
+            "enum": ["solemnity", "feast", "sunday", "memorial", "feria"]
+          },
+          "is_day_of_obligation": { "type": "boolean" },
+          "fasting_observance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "friday_abstinence",
+              "lenten_fast",
+              "obligatory_fast_and_abstinence",
+              "nineveh_fast",
+              "marian_fast",
+              "advent_fast"
+            ]
+          },
+          "fasting_label_en": { "type": "string" },
+          "feasts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name_en", "name_ml"],
+              "properties": {
+                "name_en": { "type": "string", "minLength": 3 },
+                "name_ml": { "type": "string", "minLength": 2 }
+              }
+            }
+          },
+          "readings": {
+            "type": "object",
+            "required": ["old_testament_1", "old_testament_2", "epistle", "gospel"],
+            "properties": {
+              "old_testament_1": { "$ref": "#/$defs/readingItem" },
+              "old_testament_2": { "$ref": "#/$defs/readingItem" },
+              "epistle": { "$ref": "#/$defs/readingItem" },
+              "gospel": { "$ref": "#/$defs/readingItem" }
+            }
+          },
+          "liturgical_notes": { "type": "string", "minLength": 5 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "readingItem": {
+      "type": "object",
+      "required": ["label", "reference"],
+      "properties": {
+        "label": { "type": "string", "minLength": 3 },
+        "reference": { "type": "string", "minLength": 3 }
+      }
+    }
+  }
+}

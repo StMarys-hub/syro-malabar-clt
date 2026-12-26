@@ -1,0 +1,34 @@
+{
+  "name": "syro-malabar-clt",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website of St. Mary's Syro-Malabar Catholic Church, Charlotte, NC — Astro + Tailwind CSS + React Islands + Supabase Read-Only + Python Liturgical Engine",
+  "scripts": {
+    "liturgy:generate": "python scripts/liturgy/generate_liturgy.py --years 2026 2027",
+    "liturgy:validate": "python scripts/liturgy/validate_liturgy.py",
+    "liturgy:test": "python -m unittest discover -s scripts/liturgy/tests -p \"test_*.py\"",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "@astrojs/sitemap": "^3.3.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "astro": "^5.4.2",
+    "lucide-react": "^0.477.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.9"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@playwright/test": "^1.51.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2"
+  }
+}

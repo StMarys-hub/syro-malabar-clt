@@ -1,0 +1,352 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Bell, Calendar, ExternalLink, MapPin, Pin, Radio } from 'lucide-react';
+import { FALLBACK_WEEKLY_BULLETIN, SOCIAL_LINKS } from '../../data/parishContent';
+import { fetchLiveBulletins, fetchLiveSpecialNotices } from '../../lib/parishApi';
+import type {
+  AnnouncementCard,
+  DataSourceStatus,
+  SpecialNotice,
+  WeeklyBulletin,
+} from '../../types/parish';
+
+interface Props {
+  mode: 'home' | 'full';
+  bulletinsHref?: string;
+}
+
+function priorityWeight(priority?: string | null): number {
+  if (priority === 'urgent') return 3;
+  if (priority === 'important') return 2;
+  return 1;
+}
+
+export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
+  const [bulletins, setBulletins] = useState<WeeklyBulletin[]>([FALLBACK_WEEKLY_BULLETIN]);
+  const [notices, setNotices] = useState<SpecialNotice[]>([]);
+  const [source, setSource] = useState<DataSourceStatus>('fallback');
+  const [selectedBulletinIdx, setSelectedBulletinIdx] = useState(0);
+  const [activeCategory, setActiveCategory] = useState<string>('All');
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchLiveBulletins(4), fetchLiveSpecialNotices(4)]).then(
+      ([bRes, nRes]) => {
+        if (!active) return;
+        setBulletins(bRes.bulletins);
+        setNotices(nRes.notices);
+        setSource(bRes.source === 'live' || nRes.source === 'live' ? 'live' : bRes.source);
+      }
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const currentBulletin = bulletins[selectedBulletinIdx] ?? bulletins[0] ?? FALLBACK_WEEKLY_BULLETIN;
+
+  const sortedAnnouncements: AnnouncementCard[] = useMemo(() => {
+    return [...(currentBulletin.announcements ?? [])].sort((a, b) => {
+      const diff = priorityWeight(b.priority) - priorityWeight(a.priority);
+      return diff !== 0 ? diff : (a.order ?? 0) - (b.order ?? 0);
+    });
+  }, [currentBulletin]);
+
+  const categories = useMemo(() => {
+    const set = new Set<string>(['All']);
+    for (const a of sortedAnnouncements) {
+      if (a.category) set.add(a.category);
+    }
+    return Array.from(set);
+  }, [sortedAnnouncements]);
+
+  const filteredAnnouncements = useMemo(() => {
+    const list =
+      activeCategory === 'All'
+        ? sortedAnnouncements
+        : sortedAnnouncements.filter((a) => a.category === activeCategory);
+    return mode === 'home' ? list.slice(0, 3) : list;
+  }, [sortedAnnouncements, activeCategory, mode]);
+
+  return (
+    <div className="space-y-6">
+      {/* Pinned / Special Vicar Notices */}
+      {notices.length > 0 && (
+        <div className="space-y-3" aria-label="Special Parish Notices">
+          {notices.slice(0, mode === 'home' ? 2 : 4).map((notice) => (
+            <article
+              key={notice.id}
+              className="rounded-2xl border border-[#C49A45]/70 bg-[#FEF9E7] p-5 shadow-xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8C1D2C] px-3 py-0.5 text-xs font-bold text-white">
+                  <Pin className="h-3 w-3" aria-hidden="true" />
+                  <span>{notice.category_badge}</span>
+                </span>
+                {notice.event_date_label && (
+                  <span className="text-xs font-bold text-[#7A5616]">
+                    {notice.event_date_label}
+                  </span>
+                )}
+              </div>
+              <h3 className="mt-2 font-serif text-xl font-bold text-[#1E3A5F]">
+                {notice.title}
+              </h3>
+              <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#1E293B]">
+                {mode === 'home' && notice.summary_preview
+                  ? notice.summary_preview
+                  : notice.raw_message || notice.summary_preview}
+              </p>
+
+              {(notice.external_links.length > 0 || notice.flyer_url) && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {notice.flyer_url && (
+                    <a
+                      href={notice.flyer_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
+                    >
+                      <span>View Flyer</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  {notice.external_links.map((lnk) => (
+                    <a
+                      key={lnk.url}
+                      href={lnk.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+                    >
+                      <span>{lnk.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
+      {/* Header & Archive Week Selector */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+              Parish Bulletin &amp; Announcements
+            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A5F]">
+              <Radio className="h-3 w-3 text-[#1E6B43]" aria-hidden="true" />
+              <span>
+                {source === 'live'
+                  ? 'Live from Parish App'
+                  : source === 'cache'
+                    ? 'Cached Bulletin'
+                    : 'Parish Bulletin'}
+              </span>
+            </span>
+          </div>
+          <h2 className="mt-1 font-serif text-2xl font-bold text-[#1E3A5F] sm:text-3xl">
+            {currentBulletin.title}
+          </h2>
+          <p className="mt-0.5 text-sm text-[#475569]">{currentBulletin.greeting}</p>
+        </div>
+
+        {mode === 'full' && bulletins.length > 1 && (
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Bulletin week archive">
+            {bulletins.map((b, idx) => (
+              <button
+                key={b.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === selectedBulletinIdx}
+                onClick={() => {
+                  setSelectedBulletinIdx(idx);
+                  setActiveCategory('All');
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  idx === selectedBulletinIdx
+                    ? 'bg-[#1E3A5F] text-white'
+                    : 'border border-[#E3DCD2] bg-white text-[#1E3A5F] hover:bg-[#EEF3F8]'
+                }`}
+              >
+                {idx === 0 ? `Current (${b.week_start})` : `Week of ${b.week_start}`}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Category Filter Pills */}
+      {categories.length > 2 && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter announcements by category">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                activeCategory === cat
+                  ? 'bg-[#1E3A5F] text-white'
+                  : 'border border-[#E3DCD2] bg-white text-[#1E293B] hover:bg-[#EEF3F8]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Full Mode: This Week's Liturgical Daily Schedule */}
+      {mode === 'full' && currentBulletin.daily_schedule.length > 0 && (
+        <section className="sanctuary-card p-6" aria-label="This week's liturgical services">
+          <h3 className="font-serif text-xl font-bold text-[#1E3A5F]">
+            This Week&apos;s Liturgical Schedule ({currentBulletin.week_start} –{' '}
+            {currentBulletin.week_end})
+          </h3>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {currentBulletin.daily_schedule.map((day) => (
+              <div
+                key={`${day.date}-${day.dayLabel}`}
+                className="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4"
+              >
+                <p className="text-xs font-extrabold uppercase tracking-wide text-[#7A5616]">
+                  {day.dayLabel}
+                </p>
+                {day.feastNote && (
+                  <p className="mt-0.5 text-xs font-semibold text-[#1E3A5F]">{day.feastNote}</p>
+                )}
+                <ul className="tabular-times mt-2 space-y-1 text-sm">
+                  {day.items.map((it, idx) => (
+                    <li key={idx} className="flex items-baseline justify-between gap-2">
+                      <span className="font-medium text-[#1E293B]">{it.title}</span>
+                      <span className="shrink-0 font-bold text-[#8C1D2C]">{it.time}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Announcement Cards */}
+      <div className="grid gap-5 md:grid-cols-3">
+        {filteredAnnouncements.map((card) => {
+          const isUrgent = card.priority === 'urgent';
+          const isImportant = card.priority === 'important';
+          return (
+            <article
+              key={card.id}
+              className="sanctuary-card flex flex-col justify-between p-6"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A5F]">
+                    {card.category}
+                  </span>
+                  {isUrgent && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FDEDEC] px-2.5 py-0.5 text-[11px] font-bold text-[#8C1D2C]">
+                      <Bell className="h-3 w-3" aria-hidden="true" />
+                      Urgent
+                    </span>
+                  )}
+                  {isImportant && (
+                    <span className="rounded-full bg-[#FEF9E7] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5616]">
+                      Important
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-3 font-serif text-xl font-bold leading-snug text-[#1E3A5F]">
+                  {card.title}
+                </h3>
+
+                {(card.dateTimeLabel || card.locationLabel) && (
+                  <div className="mt-2 space-y-1 text-xs font-semibold text-[#7A5616]">
+                    {card.dateTimeLabel && (
+                      <p className="flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{card.dateTimeLabel}</span>
+                      </p>
+                    )}
+                    {card.locationLabel && (
+                      <p className="flex items-center gap-1.5 text-[#475569]">
+                        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{card.locationLabel}</span>
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#475569]">
+                  {card.body}
+                </p>
+              </div>
+
+              {card.actions && card.actions.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E3DCD2] pt-3">
+                  {card.actions.map((act) => (
+                    <a
+                      key={act.url}
+                      href={act.url}
+                      target={act.url.startsWith('https://') ? '_blank' : undefined}
+                      rel={act.url.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
+                    >
+                      <span>{act.label}</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Footer CTA or Pastoral Sign-off */}
+      {mode === 'home' && bulletinsHref ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <a
+            href={bulletinsHref}
+            className="inline-flex items-center gap-2 rounded-full bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#13294B]"
+          >
+            <span>Read Full Weekly Bulletin &amp; Archive →</span>
+          </a>
+          <a
+            href={SOCIAL_LINKS.parishApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+          >
+            <span>Get Instant Push Alerts in Parish App</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      ) : (
+        <div className="sanctuary-card flex flex-col justify-between gap-4 bg-[#F2ECE3]/60 p-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm italic text-[#475569]">{currentBulletin.sign_off.closing}</p>
+            <p className="font-serif text-xl font-bold text-[#1E3A5F]">
+              {currentBulletin.sign_off.name}
+            </p>
+            <p className="text-xs font-semibold text-[#475569]">
+              {currentBulletin.sign_off.title}
+            </p>
+          </div>
+          <a
+            href={SOCIAL_LINKS.parishApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#13294B]"
+          >
+            <span>Open in St. Mary&apos;s Parish App</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}

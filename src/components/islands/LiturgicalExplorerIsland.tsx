@@ -1,0 +1,404 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import {
+  ALL_LITURGICAL_DAYS,
+  getCharlotteDateIso,
+  getLiturgicalDay,
+  getSeasonMeta,
+  LITURGICAL_SEASONS,
+} from '../../lib/liturgy';
+import type { LiturgicalDay, LiturgicalSeasonId } from '../../types/parish';
+
+interface Props {
+  initialDateIso: string;
+}
+
+const WEEKDAY_HEADERS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
+  const [selectedIso, setSelectedIso] = useState<string>(initialDateIso);
+  const [viewMonthKey, setViewMonthKey] = useState<string>(initialDateIso.slice(0, 7));
+  const [activeSeasonFilter, setActiveSeasonFilter] = useState<LiturgicalSeasonId | 'all'>('all');
+  const [hydrated, setHydrated] = useState(false);
+  const userTouchedRef = useRef(false);
+
+  useEffect(() => {
+    setHydrated(true);
+    const todayIso = getCharlotteDateIso();
+    if (!userTouchedRef.current && todayIso !== initialDateIso) {
+      setSelectedIso(todayIso);
+      setViewMonthKey(todayIso.slice(0, 7));
+    }
+  }, [initialDateIso]);
+
+  const selectedDay: LiturgicalDay = useMemo(
+    () => getLiturgicalDay(selectedIso),
+    [selectedIso]
+  );
+  const selectedSeason = getSeasonMeta(selectedDay.season_id);
+
+  const availableMonths = useMemo(() => {
+    const set = new Set<string>();
+    for (const d of ALL_LITURGICAL_DAYS) {
+      set.add(d.date.slice(0, 7));
+    }
+    return Array.from(set).sort();
+  }, []);
+
+  const monthDays = useMemo(
+    () => ALL_LITURGICAL_DAYS.filter((d) => d.date.startsWith(viewMonthKey)),
+    [viewMonthKey]
+  );
+
+  const leadingBlankCount = useMemo(() => {
+    if (monthDays.length === 0) return 0;
+    const firstDate = new Date(`${monthDays[0].date}T12:00:00`);
+    return firstDate.getDay();
+  }, [monthDays]);
+
+  const monthLabel = useMemo(() => {
+    const [yr, mo] = viewMonthKey.split('-').map(Number);
+    return new Date(yr, (mo || 1) - 1, 1).toLocaleDateString('en-US', {
+      month: 'long',
+      year: 'numeric',
+    });
+  }, [viewMonthKey]);
+
+  function stepMonth(delta: number) {
+    const idx = availableMonths.indexOf(viewMonthKey);
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < availableMonths.length) {
+      setViewMonthKey(availableMonths[nextIdx]);
+    }
+  }
+
+  function jumpToToday() {
+    const today = getCharlotteDateIso();
+    setSelectedIso(today);
+    setViewMonthKey(today.slice(0, 7));
+    setActiveSeasonFilter('all');
+  }
+
+  function jumpToNextSunday() {
+    const today = getCharlotteDateIso();
+    const sun = ALL_LITURGICAL_DAYS.find((d) => d.date >= today && d.weekday === 'Sunday');
+    if (sun) {
+      setSelectedIso(sun.date);
+      setViewMonthKey(sun.date.slice(0, 7));
+      setActiveSeasonFilter('all');
+    }
+  }
+
+  function jumpToSeason(seasonId: LiturgicalSeasonId) {
+    setActiveSeasonFilter(seasonId);
+    const today = getCharlotteDateIso();
+    const match =
+      ALL_LITURGICAL_DAYS.find((d) => d.date >= today && d.season_id === seasonId) ??
+      ALL_LITURGICAL_DAYS.find((d) => d.season_id === seasonId);
+    if (match) {
+      setSelectedIso(match.date);
+      setViewMonthKey(match.date.slice(0, 7));
+    }
+  }
+
+  const formattedSelectedDate = new Date(`${selectedDay.date}T12:00:00`).toLocaleDateString(
+    'en-US',
+    {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    }
+  );
+
+  return (
+    <div className="space-y-8" data-hydrated={hydrated ? 'true' : 'false'}>
+      {/* 9-Season Syro-Malabar Liturgical Cycle Ribbon */}
+      <div className="sanctuary-card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+              Nine Liturgical Seasons of the Syro-Malabar Church
+            </p>
+            <p className="text-sm text-[#475569]">
+              Select any season to jump directly to its liturgical weeks and Qurbana readings.
+            </p>
+          </div>
+          {activeSeasonFilter !== 'all' && (
+            <button
+              type="button"
+              onClick={() => setActiveSeasonFilter('all')}
+              className="rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+            >
+              Reset Filter
+            </button>
+          )}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Syro-Malabar liturgical seasons">
+          {LITURGICAL_SEASONS.map((s) => {
+            const isSelected = selectedDay.season_id === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => jumpToSeason(s.id)}
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold transition ring-1 ${
+                  isSelected
+                    ? 'ring-2 ring-[#1E3A5F] shadow-xs'
+                    : 'ring-black/10 opacity-90 hover:opacity-100'
+                }`}
+                style={{ backgroundColor: s.badge_bg, color: s.badge_text }}
+              >
+                <span>{s.name_en}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main 2-Column Calendar + Lectionary Reader */}
+      <div className="grid gap-8 lg:grid-cols-12">
+        {/* Left: Month Calendar Grid */}
+        <div className="sanctuary-card p-5 sm:p-6 lg:col-span-5">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => stepMonth(-1)}
+              disabled={availableMonths.indexOf(viewMonthKey) <= 0}
+              aria-label="Previous month"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] text-[#1E3A5F] hover:bg-[#EEF3F8] disabled:opacity-40"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <h2 className="font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
+              {monthLabel}
+            </h2>
+            <button
+              type="button"
+              onClick={() => stepMonth(1)}
+              disabled={availableMonths.indexOf(viewMonthKey) >= availableMonths.length - 1}
+              aria-label="Next month"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] text-[#1E3A5F] hover:bg-[#EEF3F8] disabled:opacity-40"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Quick Jump Controls */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#E3DCD2] pb-3">
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={jumpToToday}
+                className="rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={jumpToNextSunday}
+                className="rounded-lg border border-[#E3DCD2] bg-[#FAF8F5] px-3 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+              >
+                Next Sunday
+              </button>
+            </div>
+            <label className="sr-only" htmlFor="liturgy-date-input">
+              Jump to date
+            </label>
+            <input
+              id="liturgy-date-input"
+              type="date"
+              min="2026-01-01"
+              max="2027-12-31"
+              value={selectedIso}
+              onChange={(e) => {
+                if (e.target.value) {
+                  userTouchedRef.current = true;
+                  setSelectedIso(e.target.value);
+                  setViewMonthKey(e.target.value.slice(0, 7));
+                }
+              }}
+              className="rounded-lg border border-[#E3DCD2] bg-white px-2.5 py-1 text-xs font-semibold text-[#1E293B]"
+            />
+          </div>
+
+          {/* Weekday Headers */}
+          <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-bold text-[#475569]">
+            {WEEKDAY_HEADERS.map((wd) => (
+              <div key={wd} className={wd === 'Sun' ? 'text-[#8C1D2C]' : ''}>
+                {wd}
+              </div>
+            ))}
+          </div>
+
+          {/* Calendar Days */}
+          <div className="mt-2 grid grid-cols-7 gap-1">
+            {Array.from({ length: leadingBlankCount }).map((_, i) => (
+              <div key={`blank-${i}`} className="h-11" aria-hidden="true" />
+            ))}
+            {monthDays.map((d) => {
+              const dayNum = Number(d.date.slice(8, 10));
+              const isSelected = d.date === selectedIso;
+              const isSunday = d.weekday === 'Sunday';
+              const hasFeast = d.rank === 'solemnity' || d.rank === 'feast' || d.feasts.length > 0;
+              const dimmed =
+                activeSeasonFilter !== 'all' && d.season_id !== activeSeasonFilter;
+              const sMeta = getSeasonMeta(d.season_id);
+
+              return (
+                <button
+                  key={d.date}
+                  type="button"
+                  onClick={() => setSelectedIso(d.date)}
+                  aria-label={`${d.date}: ${d.liturgical_title_en}`}
+                  aria-pressed={isSelected}
+                  className={`relative flex h-11 flex-col items-center justify-center rounded-xl text-sm font-bold transition ${
+                    isSelected
+                      ? 'bg-[#1E3A5F] text-white shadow-sm'
+                      : isSunday
+                        ? 'bg-[#FDEDEC]/70 text-[#8C1D2C] hover:bg-[#FDEDEC]'
+                        : 'bg-[#FAF8F5] text-[#1E293B] hover:bg-[#EEF3F8]'
+                  } ${dimmed ? 'opacity-35' : ''}`}
+                >
+                  <span>{dayNum}</span>
+                  <span
+                    className="mt-0.5 h-1.5 w-1.5 rounded-full"
+                    style={{
+                      backgroundColor: isSelected
+                        ? '#C49A45'
+                        : hasFeast
+                          ? '#8C1D2C'
+                          : sMeta.theme_color,
+                    }}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#E3DCD2] pt-3 text-xs text-[#475569]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#8C1D2C]" /> Sunday / Feast
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1E3A5F]" /> Selected Day
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Selected Day Lectionary & Liturgical Proper */}
+        <div className="sanctuary-card-gold p-6 sm:p-8 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold ring-1 ring-black/10"
+              style={{
+                backgroundColor: selectedSeason.badge_bg,
+                color: selectedSeason.badge_text,
+              }}
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {selectedDay.season_name_en} • Week {selectedDay.week_number}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#475569]">
+              <CalendarDays className="h-4 w-4 text-[#7A5616]" aria-hidden="true" />
+              <span>{formattedSelectedDate}</span>
+            </span>
+          </div>
+
+          <h3 className="mt-3 font-serif text-2xl font-bold leading-snug text-[#1E3A5F] sm:text-3xl">
+            {selectedDay.liturgical_title_en}
+          </h3>
+          <p className="lang-ml mt-1 text-base font-semibold text-[#475569]" lang="ml">
+            {selectedDay.liturgical_title_ml}
+          </p>
+
+          {/* Badges: Rank, Obligation, Fasting */}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="rounded-lg bg-[#EEF3F8] px-3 py-1 text-xs font-bold capitalize text-[#1E3A5F]">
+              Rank: {selectedDay.rank}
+            </span>
+            {selectedDay.is_day_of_obligation && (
+              <span className="rounded-lg bg-[#FDEDEC] px-3 py-1 text-xs font-bold text-[#8C1D2C]">
+                Holy Day of Obligation
+              </span>
+            )}
+            <span
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                selectedDay.fasting_observance === 'none'
+                  ? 'bg-[#E9F7EF] text-[#1E6B43]'
+                  : 'bg-[#F5EEF8] text-[#5B2C6F]'
+              }`}
+            >
+              {selectedDay.fasting_label_en}
+            </span>
+          </div>
+
+          {/* Feast Commemorations */}
+          {selectedDay.feasts.length > 0 && (
+            <div className="mt-5 rounded-xl border border-[#C49A45]/40 bg-[#FEF9E7]/60 p-4">
+              <p className="text-xs font-extrabold tracking-wider uppercase text-[#7A5616]">
+                Feast &amp; Saint Commemoration
+              </p>
+              <ul className="mt-1.5 space-y-1">
+                {selectedDay.feasts.map((f) => (
+                  <li key={f.name_en} className="text-sm font-bold text-[#1E3A5F]">
+                    {f.name_en}{' '}
+                    <span className="lang-ml font-normal text-[#475569]" lang="ml">
+                      ({f.name_ml})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* 4-Part Syro-Malabar Qurbana Bible Readings */}
+          <div className="mt-6">
+            <h4 className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+              Holy Qurbana Lectionary Readings
+            </h4>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {[
+                selectedDay.readings.old_testament_1,
+                selectedDay.readings.old_testament_2,
+                selectedDay.readings.epistle,
+                selectedDay.readings.gospel,
+              ].map((r, idx) => {
+                const isGospel = idx === 3;
+                return (
+                  <div
+                    key={r.label}
+                    className={`rounded-xl border p-4 ${
+                      isGospel
+                        ? 'border-[#C49A45] bg-[#FEF9E7]/80'
+                        : 'border-[#E3DCD2] bg-[#FAF8F5]'
+                    }`}
+                  >
+                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A5616]">
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{r.label}</span>
+                    </p>
+                    <p className="mt-1.5 font-serif text-lg font-bold text-[#1E3A5F]">
+                      {r.reference}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Season Context & Liturgical Note */}
+          <div className="mt-6 rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4 text-sm text-[#475569]">
+            <p className="font-semibold text-[#1E3A5F]">{selectedDay.liturgical_notes}</p>
+            <p className="mt-1">{selectedSeason.description}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

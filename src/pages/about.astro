@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import {
+  ECCLESIAL_LEADERS,
+  PARISH_COUNCIL_MEMBERS,
+  PREVIOUS_VICARS,
+  VERIFIED_PARISH_INFO,
+} from '../data/parishContent';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="About Us — Parish History, Clergy, Heritage & Diocese"
+  description="Learn about the history of St. Mary's Syro-Malabar Catholic Church in Charlotte (1992–2017 consecration), Fr. Rajeev Valiyaveettil, Parish Council, Syro-Malabar Apostolic heritage, and the Diocese of Chicago."
+  currentPath="/about"
+>
+  <PageHero
+    eyebrow="Our Identity & Story"
+    title="About St. Mary's Parish"
+    titleMl="ഇടവക ചരിത്രവും പൈതൃകവും"
+    subtitle="From monthly Malayalam Qurbana gatherings in 1992 to a consecrated sanctuary in Charlotte—discover our pastoral leadership, Parish Council, St. Thomas Christian heritage, and Diocese."
+  />
+
+  <!-- Quick Section Anchor Bar -->
+  <nav aria-label="About page sections" class="border-b border-[#E3DCD2] bg-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#vicar" class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]">Our Parish Vicar</a>
+      <a href="#history" class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]">Parish History</a>
+      <a href="#council" class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]">Trustees &amp; Parish Council</a>
+      <a href="#heritage" class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]">Syro-Malabar Church</a>
+      <a href="#diocese" class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]">Diocese of Chicago</a>
+    </div>
+  </nav>
+
+  <!-- Our Parish Vicar & Previous Vicars -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="vicar">
+    <div class="sanctuary-card-gold flex flex-col items-start gap-6 p-7 sm:flex-row sm:items-center">
+      <img
+        src={withBase('/images/rajeev.jpg')}
+        alt={VERIFIED_PARISH_INFO.vicar_name}
+        width="140"
+        height="140"
+        class="h-32 w-32 rounded-2xl object-cover shadow-sm ring-2 ring-[#C49A45]/60 sm:h-36 sm:w-36"
+      />
+      <div>
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          {VERIFIED_PARISH_INFO.vicar_title}
+        </p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+          {VERIFIED_PARISH_INFO.vicar_name}
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+          Shepherding the St. Mary&apos;s Syro-Malabar Catholic community in Charlotte and our South Carolina outreach missions in Blythewood and Greer.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-xs font-bold">
+          <a href="tel:18133182186" class="rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-white hover:bg-[#13294B]">
+            Call {VERIFIED_PARISH_INFO.phone}
+          </a>
+          <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="rounded-lg border border-[#E3DCD2] bg-[#FAF8F5] px-3.5 py-2 text-[#1E3A5F] hover:bg-[#EEF3F8]">
+            {VERIFIED_PARISH_INFO.email}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <h3 class="font-serif text-2xl font-bold text-[#1E3A5F]">Previous Parish Vicars</h3>
+      <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          PREVIOUS_VICARS.map((priest) => (
+            <article class="sanctuary-card flex items-center gap-4 p-4">
+              <img
+                src={withBase(priest.photo)}
+                alt={priest.name}
+                width="64"
+                height="64"
+                loading="lazy"
+                class="h-16 w-16 shrink-0 rounded-xl object-cover"
+              />
+              <div>
+                <h4 class="font-serif text-lg font-bold leading-snug text-[#1E3A5F]">
+                  {priest.name}
+                </h4>
+                <p class="text-xs font-semibold text-[#7A5616]">{priest.tenure}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Parish History (1992 - Present) -->
+  <section class="border-y border-[#E3DCD2] bg-[#F2ECE3]/60 py-14" id="history">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        The Humble Beginning &amp; Growth
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        History of St. Mary&apos;s Parish, Charlotte
+      </h2>
+
+      <div class="mt-8 space-y-6">
+        <article class="sanctuary-card p-6">
+          <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">
+            1. Early Liturgical Gatherings (1992 – 2012)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+            From 1992 onwards, Malayalee Catholic families in Greater Charlotte gathered monthly at St. Vincent de Paul Church for Malayalam Holy Mass and Bible study celebrated by Fr. Philip Kolithanath—who continued driving monthly from High Point even after his transfer. From 2000 to 2012, Fr. Joseph Ayathupadam spiritually shepherded the community, celebrating monthly Malayalam Mass at St. Vincent de Paul, St. Thomas Aquinas, and later St. Philip Neri Catholic Church.
+          </p>
+        </article>
+
+        <article class="sanctuary-card p-6">
+          <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">
+            2. North &amp; South Charlotte Prayer Groups (2003 – 2008)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+            In 2003, St. Mary&apos;s Prayer Group formed in North Charlotte for weekly Rosary and intercessory prayer. As families multiplied across the metro area, the Holy Family Catholic Prayer Group was established in South Charlotte in 2008—becoming the spiritual cornerstone for retreats and Syro-Malabar sacramental life.
+          </p>
+        </article>
+
+        <article class="sanctuary-card p-6">
+          <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">
+            3. St. Mary&apos;s Catholic Mission &amp; Arrowood Campus Purchase (2013 – 2016)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+            In 2013, Bishop Mar Jacob Angadiath entrusted Fr. Paul Chalissery (and subsequently Fr. Jobymon Joseph Chelakunnel) from Raleigh to celebrate monthly Malayalam Qurbana at St. Matthew Catholic Church chapel in Ballantyne, graciously hosted by Msgr. John J. McSweeney. Searching for a permanent spiritual home, the community identified a partially completed church building centrally located at <strong>715 E Arrowood Rd, Charlotte, NC 28217</strong>. Under Fr. Paul Chalissery and a 16-member building committee, community fundraisers closed the property purchase on <strong>June 29, 2015</strong>, followed by the groundbreaking ceremony led by Bishop Mar Joy Alappatt on <strong>December 26, 2015</strong>, with dedicated assistance from Fr. Binoy Davis.
+          </p>
+        </article>
+
+        <article class="sanctuary-card-gold p-6">
+          <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">
+            4. Parish Consecration (July 22, 2017 – Present)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+            On <strong>July 22, 2017</strong>, Bishop Mar Jacob Angadiath solemnly consecrated the sanctuary and elevated St. Mary&apos;s Catholic Mission to <strong>St. Mary&apos;s Syro-Malabar Catholic Church</strong>, appointing Fr. Paul Chalissery as first pastor. Guided by our clergy, Sisters, and Parish Councils, our parish family has flourished from thirty-five founding families to well over a hundred vibrant households.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trustees & Parish Council -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" id="council">
+    <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+      Lay Stewardship
+    </p>
+    <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+      Trustees (Kaikkarans) &amp; Parish Council
+    </h2>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        VERIFIED_PARISH_INFO.trustees.map((t) => (
+          <article class="sanctuary-card-gold p-5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#7A5616]">{t.role}</p>
+            <h3 class="mt-1 font-serif text-xl font-bold text-[#1E3A5F]">{t.name}</h3>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 sanctuary-card p-6">
+      <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">Parish Council Members</h3>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          PARISH_COUNCIL_MEMBERS.map((m) => (
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-3.5">
+              <p class="text-sm font-bold text-[#1E293B]">{m.name}</p>
+              <p class="text-xs text-[#475569]">{m.role}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Syro-Malabar Heritage & Diocese of Chicago -->
+  <section class="border-t border-[#E3DCD2] bg-[#F2ECE3]/60 py-14" id="heritage">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" id="diocese">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        Ecclesial Communion
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        The Syro-Malabar Church &amp; Eparchy of Chicago
+      </h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          ECCLESIAL_LEADERS.map((leader) => (
+            <article class="sanctuary-card flex items-center gap-4 p-5">
+              <img
+                src={withBase(leader.photo)}
+                alt={leader.name}
+                width="76"
+                height="76"
+                loading="lazy"
+                class="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-black/10"
+              />
+              <div>
+                <h3 class="font-serif text-lg font-bold leading-snug text-[#1E3A5F]">
+                  {leader.name}
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-[#475569]">{leader.role}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <article class="sanctuary-card p-6">
+          <h3 class="font-serif text-2xl font-bold text-[#1E3A5F]">
+            Apostolic Heritage of Mar Thoma (52 AD)
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
+            The Syro-Malabar Catholic Church is the second-largest Eastern Catholic Church in full communion with the Pope, tracing its origin to St. Thomas the Apostle who landed at Kodungallur, India in 52 AD and founded the <em>Ezharappallikal</em> (Seven and a Half Churches). Sharing the ancient East Syriac liturgical heritage while preserving rich Indian Christian spirituality, the Church celebrates the Holy Qurbana of Mar Addai and Mar Mari.
+          </p>
+        </article>
+
+        <article class="sanctuary-card p-6">
+          <h3 class="font-serif text-2xl font-bold text-[#1E3A5F]">
+            St. Thomas Syro-Malabar Catholic Diocese of Chicago
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
+            Established by Pope St. John Paul II on March 13, 2001 with Mar Jacob Angadiath as founding Bishop, the Eparchy of Chicago shepherds Syro-Malabar parishes and missions across the United States. On July 3, 2022, Pope Francis appointed Bishop Mar Joy Alappatt as second Bishop of the Eparchy.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

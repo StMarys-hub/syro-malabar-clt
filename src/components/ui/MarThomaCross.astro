@@ -1,0 +1,53 @@
+---
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: className = 'text-[#C49A45]', size = 28 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  class={className}
+>
+  <!-- Descending Dove of the Holy Spirit (Ruha d'Qudsha) -->
+  <path
+    d="M32 4C29.5 7 26.5 8.5 23 8.5C26 10.5 28.5 11 32 13.5C35.5 11 38 10.5 41 8.5C37.5 8.5 34.5 7 32 4Z"
+    fill="currentColor"
+    opacity="0.92"
+  />
+  <!-- Vertical & Horizontal Beam of the Mar Thoma Sliba -->
+  <path
+    d="M32 15V47M16 28H48"
+    stroke="currentColor"
+    stroke-width="4.2"
+    stroke-linecap="round"
+  />
+  <!-- Trefoil Buds Symbolizing Risen Life -->
+  <circle cx="32" cy="14.5" r="2.6" fill="currentColor" />
+  <circle cx="29.3" cy="16.8" r="1.9" fill="currentColor" />
+  <circle cx="34.7" cy="16.8" r="1.9" fill="currentColor" />
+
+  <circle cx="15.5" cy="28" r="2.6" fill="currentColor" />
+  <circle cx="17.8" cy="25.3" r="1.9" fill="currentColor" />
+  <circle cx="17.8" cy="30.7" r="1.9" fill="currentColor" />
+
+  <circle cx="48.5" cy="28" r="2.6" fill="currentColor" />
+  <circle cx="46.2" cy="25.3" r="1.9" fill="currentColor" />
+  <circle cx="46.2" cy="30.7" r="1.9" fill="currentColor" />
+
+  <!-- Blooming Three-Petal Lotus Base (Indian Christian Heritage) -->
+  <path
+    d="M32 47C27 47 22 49.5 19.5 53C24 53.5 28.5 52.5 32 50.5C35.5 52.5 40 53.5 44.5 53C42 49.5 37 47 32 47Z"
+    fill="currentColor"
+    opacity="0.9"
+  />
+  <!-- Three-Stepped Golgotha Pedestal -->
+  <rect x="23" y="54.5" width="18" height="2.4" rx="1.2" fill="currentColor" />
+  <rect x="19" y="58" width="26" height="2.6" rx="1.3" fill="currentColor" opacity="0.85" />
+</svg>

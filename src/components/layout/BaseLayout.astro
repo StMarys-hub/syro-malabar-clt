@@ -1,0 +1,83 @@
+---
+import '../../styles/global.css';
+import { VERIFIED_PARISH_INFO } from '../../data/parishContent';
+import { withBase } from '../../lib/paths';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = "Official website of St. Mary's Syro-Malabar Catholic Church in Charlotte, NC — Holy Qurbana schedules, Syro-Malabar Liturgical Calendar & Daily Bible Readings, weekly bulletins, sacraments, and ministries.",
+  currentPath = '/',
+} = Astro.props;
+
+const fullTitle = title.includes("St. Mary's")
+  ? title
+  : `${title} | St. Mary's Syro-Malabar Catholic Church, Charlotte`;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://stmarysyroclt.org').toString();
+
+const churchSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CatholicChurch',
+  name: VERIFIED_PARISH_INFO.parish_name,
+  description,
+  url: 'https://stmarysyroclt.org',
+  telephone: VERIFIED_PARISH_INFO.phone,
+  email: VERIFIED_PARISH_INFO.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '715 E Arrowood Rd',
+    addressLocality: 'Charlotte',
+    addressRegion: 'NC',
+    postalCode: '28217',
+    addressCountry: 'US',
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: VERIFIED_PARISH_INFO.diocese_name,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={withBase('/images/favicon.png')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={withBase('/images/home1.jpg')} />
+
+    <!-- Fonts: Cormorant Garamond, Plus Jakarta Sans & Noto Sans Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(churchSchema)} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#FAF8F5] text-[#1E293B]">
+    <Header currentPath={currentPath} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

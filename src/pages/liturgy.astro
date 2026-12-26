@@ -1,0 +1,119 @@
+---
+import LiturgicalExplorerIsland from '../components/islands/LiturgicalExplorerIsland';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { LITURGICAL_BOOK_GROUPS } from '../data/parishContent';
+import {
+  getCharlotteDateIso,
+  getSeasonMeta,
+  getUpcomingMajorDays,
+} from '../lib/liturgy';
+
+const todayIso = getCharlotteDateIso();
+const upcomingFeasts = getUpcomingMajorDays(todayIso, 8);
+---
+
+<BaseLayout
+  title="Syro-Malabar Liturgical Calendar & Daily Bible Readings"
+  description="Explore the nine seasons of the Syro-Malabar Liturgical Year, feast days, fasting observances, daily and Sunday Qurbana Bible readings, and prayer books."
+  currentPath="/liturgy"
+>
+  <PageHero
+    eyebrow="East Syriac Lectionary & Calendar"
+    title="Liturgical Calendar & Bible Readings"
+    titleMl="സീറോ-മലബാർ ആരാധനാക്രമ കലണ്ടറും തിരുവചന ഭാഗങ്ങളും"
+    subtitle="Navigate the nine liturgical seasons of the Syro-Malabar Church—from Subara (Annunciation) to Qudash Edta (Dedication of the Church)—with daily and Sunday Qurbana Scripture readings."
+  />
+
+  <!-- Interactive Liturgical Calendar & Readings Explorer -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="calendar">
+    <LiturgicalExplorerIsland client:load initialDateIso={todayIso} />
+  </section>
+
+  <!-- Upcoming Feasts & Commemorations -->
+  <section class="border-t border-[#E3DCD2] bg-[#F2ECE3]/60 py-14" id="feasts">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        Liturgical Highlights
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        Upcoming Feasts, Fast Days &amp; Solemnities
+      </h2>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          upcomingFeasts.map((day) => {
+            const season = getSeasonMeta(day.season_id);
+            return (
+              <article class="sanctuary-card flex flex-col justify-between p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#7A5616]">{day.date}</span>
+                    <span
+                      class="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                      style={`background-color: ${season.badge_bg}; color: ${season.badge_text};`}
+                    >
+                      {day.rank}
+                    </span>
+                  </div>
+                  <h3 class="mt-2 font-serif text-lg font-bold leading-snug text-[#1E3A5F]">
+                    {day.liturgical_title_en}
+                  </h3>
+                  <p class="lang-ml mt-0.5 text-xs text-[#475569]" lang="ml">
+                    {day.liturgical_title_ml}
+                  </p>
+                </div>
+                <p class="mt-3 border-t border-[#E3DCD2] pt-2 text-xs font-semibold text-[#1E3A5F]">
+                  Gospel: {day.readings.gospel.reference}
+                </p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Prayer & Liturgical Books -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" id="books">
+    <div class="max-w-3xl">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        Liturgical Resources
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        Prayer &amp; Holy Qurbana Books
+      </h2>
+      <p class="mt-2 text-base text-[#475569]">
+        Downloadable Malayalam, Manglish, and English texts for Holy Qurbana, novenas, and Holy Week services.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        LITURGICAL_BOOK_GROUPS.map((grp) => (
+          <article class="sanctuary-card p-6">
+            <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">{grp.category}</h3>
+            <ul class="mt-4 divide-y divide-[#E3DCD2]">
+              {grp.items.map((book) => (
+                <li class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <div>
+                    <p class="text-sm font-bold text-[#1E293B]">{book.title}</p>
+                    <p class="text-xs text-[#475569]">{book.lang}</p>
+                  </div>
+                  <a
+                    href={book.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shrink-0 rounded-lg border border-[#E3DCD2] bg-[#FAF8F5] px-3 py-1.5 text-xs font-bold text-[#235789] hover:bg-[#EEF3F8] hover:text-[#1E3A5F]"
+                  >
+                    Open PDF ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { withBase } from '../../lib/paths';
+
+interface Props {
+  to: string;
+  label: string;
+}
+
+const { to, label } = Astro.props;
+const targetUrl = withBase(to);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to {label}…</title>
+    <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
+    <link rel="canonical" href={targetUrl} />
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem; background: #FAF8F5; color: #1E293B;">
+    <p>
+      Redirecting to <a href={targetUrl}>{label}</a>…
+    </p>
+  </body>
+</html>

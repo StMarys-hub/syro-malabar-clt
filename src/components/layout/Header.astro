@@ -1,0 +1,170 @@
+---
+import { SOCIAL_LINKS } from '../../data/parishContent';
+import { withBase } from '../../lib/paths';
+import MarThomaCross from '../ui/MarThomaCross.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Worship & Sacraments', href: '/worship' },
+  { label: 'Liturgy & Readings', href: '/liturgy' },
+  { label: 'Bulletins', href: '/bulletins' },
+  { label: 'Ministries', href: '/ministries' },
+  { label: 'Parish Apps', href: '/apps' },
+  { label: 'About', href: '/about' },
+  { label: 'Visit & Connect', href: '/visit' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-lg focus:bg-[#13294B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+>
+  Skip to main content
+</a>
+
+<header class="sticky top-0 z-50 border-b border-[#E3DCD2] bg-white/95 backdrop-blur-md shadow-xs">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+    <!-- Brand -->
+    <a
+      href={withBase('/')}
+      class="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-offset-4"
+      aria-label="St. Mary's Syro-Malabar Catholic Church, Charlotte — Home"
+    >
+      <img
+        src={withBase('/images/navbarImage.png')}
+        alt="St. Mary's Syro-Malabar Catholic Church"
+        width="240"
+        height="56"
+        class="h-11 w-auto max-w-[215px] object-contain sm:h-13 sm:max-w-[260px]"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden xl:flex xl:items-center xl:gap-1">
+      {
+        navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
+                active
+                  ? 'bg-[#EEF3F8] text-[#1E3A5F]'
+                  : 'text-[#1E293B] hover:bg-[#FAF8F5] hover:text-[#235789]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href={SOCIAL_LINKS.parishApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ml-2 inline-flex items-center gap-1.5 rounded-full bg-[#1E3A5F] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:bg-[#13294B]"
+      >
+        <MarThomaCross size={16} class="text-[#C49A45]" />
+        <span>Parish App</span>
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="flex items-center gap-2 xl:hidden">
+      <a
+        href={SOCIAL_LINKS.parishApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white sm:text-sm"
+      >
+        Parish App
+      </a>
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] text-[#1E3A5F] hover:bg-[#EEF3F8]"
+      >
+        <svg id="nav-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="nav-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-[#E3DCD2] bg-white px-4 pt-2 pb-5 shadow-lg xl:hidden"
+  >
+    <ul class="grid gap-1">
+      {
+        navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li>
+              <a
+                href={withBase(item.href)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-11 items-center rounded-xl px-4 py-2.5 text-base font-semibold transition-colors',
+                  active
+                    ? 'bg-[#EEF3F8] text-[#1E3A5F]'
+                    : 'text-[#1E293B] hover:bg-[#FAF8F5] hover:text-[#235789]',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('nav-icon-open');
+  const iconClose = document.getElementById('nav-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!btn || !drawer || !iconOpen || !iconClose) return;
+    btn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!expanded);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      btn.focus();
+    }
+  });
+</script>

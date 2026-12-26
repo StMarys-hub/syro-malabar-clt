@@ -1,0 +1,94 @@
+---
+import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { SACRAMENTS_LIST, VERIFIED_PARISH_INFO } from '../data/parishContent';
+---
+
+<BaseLayout
+  title="Worship, Holy Qurbana Schedule & Sacraments"
+  description="Live Holy Qurbana, Confession, Adoration, Novena, and South Carolina outreach mission schedules, plus guidelines for the Seven Sacraments at St. Mary's Syro-Malabar Catholic Church, Charlotte."
+  currentPath="/worship"
+>
+  <PageHero
+    eyebrow="Worship & Sacraments"
+    title="Holy Qurbana & Sacramental Life"
+    titleMl="വിശുദ്ധ കുർബാനയും കൂദാശകളും"
+    subtitle="Gather around the altar in the East Syriac liturgical tradition for Sunday and weekday Holy Qurbana, perpetual novenas, Eucharistic Adoration, and the Seven Sacraments."
+  />
+
+  <!-- Live Schedules Section -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" id="schedules">
+    <LiveScheduleIsland client:load />
+
+    <!-- Confession & Pastoral Notes Banner -->
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <article class="sanctuary-card p-6">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Reconciliation &amp; Adoration
+        </p>
+        <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          Confession &amp; Weekly Devotions
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+          The Sacrament of Reconciliation (Confession) is available before weekday and weekend Holy Qurbana or by appointment with {VERIFIED_PARISH_INFO.vicar_name}. Eucharistic Adoration is held every Friday following the 7:00 PM Holy Qurbana.
+        </p>
+      </article>
+
+      <article class="sanctuary-card p-6">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Pastoral Assistance &amp; Funerals
+        </p>
+        <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          Hospital Visits, Sick Calls &amp; Bereavement
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+          For urgent Anointing of the Sick, homebound Holy Communion, or Christian funeral liturgy coordination, please call the Parish Vicar directly at{' '}
+          <a href="tel:18133182186" class="font-bold text-[#235789] underline">
+            {VERIFIED_PARISH_INFO.phone}
+          </a>{' '}
+          or email{' '}
+          <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="font-bold text-[#235789] underline">
+            {VERIFIED_PARISH_INFO.email}
+          </a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Seven Holy Sacraments (Razeh / Kudashakal) -->
+  <section class="border-t border-[#E3DCD2] bg-[#F2ECE3]/60 py-14" id="sacraments">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Grace Through the Church
+        </p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+          The Seven Holy Sacraments
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-[#475569]">
+          Sacraments are visible signs and living instruments of invisible divine grace instituted by Christ. Below are parish guidelines for celebrating the sacraments in the Syro-Malabar rite.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          SACRAMENTS_LIST.map((sac) => (
+            <article class="sanctuary-card-gold flex flex-col justify-between p-6">
+              <div>
+                <p class="lang-ml text-xs font-bold text-[#7A5616]" lang="ml">
+                  {sac.name_ml}
+                </p>
+                <h3 class="mt-1 font-serif text-xl font-bold text-[#1E3A5F]">{sac.name}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">{sac.summary}</p>
+              </div>
+              <p class="mt-4 border-t border-[#E3DCD2] pt-3 text-xs font-semibold leading-relaxed text-[#1E3A5F]">
+                {sac.guideline}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

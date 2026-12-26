@@ -1,0 +1,96 @@
+import { expect, test } from '@playwright/test';
+
+const CORE_ROUTES = [
+  { path: '/', heading: "St. Mary's Syro-Malabar Catholic Church" },
+  { path: '/worship', heading: 'Holy Qurbana & Sacramental Life' },
+  { path: '/liturgy', heading: 'Liturgical Calendar & Bible Readings' },
+  { path: '/bulletins', heading: 'Weekly Bulletins & Parish Notices' },
+  { path: '/ministries', heading: 'Ministries & Family Units' },
+  { path: '/apps', heading: "St. Mary's Parish Apps" },
+  { path: '/about', heading: "About St. Mary's Parish" },
+  { path: '/visit', heading: 'Visit & Connect With Us' },
+];
+
+test.describe('Core Parish Pages, WCAG Landmarks & Bilingual Rendering', () => {
+  for (const route of CORE_ROUTES) {
+    test(`renders ${route.path} with semantic landmarks, zero console errors, and Malayalam script`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+
+      const response = await page.goto(route.path);
+      expect(response?.status()).toBe(200);
+
+      await expect(page.locator('h1')).toContainText(route.heading);
+      await expect(page.locator('main#main-content')).toBeVisible();
+      await expect(page.locator('header')).toBeVisible();
+      await expect(page.locator('footer')).toBeVisible();
+
+      // Skip-to-main-content link exists for keyboard accessibility
+      await expect(page.locator('a[href="#main-content"]')).toHaveCount(1);
+
+      // Bilingual Malayalam element exists with proper lang="ml" attribute
+      const mlNodes = page.locator('[lang="ml"]');
+      expect(await mlNodes.count()).toBeGreaterThan(0);
+
+      // Every visible image has a non-empty alt attribute (unless decorative aria-hidden)
+      const missingAltCount = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll('img')).filter(
+          (img) => img.getAttribute('aria-hidden') !== 'true' && !img.getAttribute('alt')?.trim()
+        ).length;
+      });
+      expect(missingAltCount).toBe(0);
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test.describe('Syro-Malabar Liturgical Calendar & Daily Bible Readings', () => {
+  test('displays Today Readings on Homepage and interactive date navigation on /liturgy', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByText("Today's Syro-Malabar Liturgy & Readings")).toBeVisible();
+    await expect(page.getByText('Holy Gospel (Ewangelion)')).toBeVisible();
+
+    await page.goto('/liturgy');
+    await expect(
+      page.getByText('Nine Liturgical Seasons of the Syro-Malabar Church', { exact: true })
+    ).toBeVisible();
+
+    // Wait for React Island hydration, then jump to Dukrana (July 3, 2026)
+    await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
+    const dateInput = page.locator('#liturgy-date-input');
+    await dateInput.fill('2026-07-03');
+    await expect(page.getByRole('heading', { level: 3 }).first()).toContainText('Dukrana');
+    await expect(page.getByText('John 20:24–29')).toBeVisible();
+    await expect(page.getByText('Holy Day of Obligation')).toBeVisible();
+  });
+});
+
+test.describe('Supabase Outage Resilience & Security Boundary', () => {
+  test('gracefully falls back to verified schedule & bulletin when Supabase is unreachable', async ({
+    page,
+  }) => {
+    await page.route('**/*.supabase.co/**', (route) => route.abort('failed'));
+
+    await page.goto('/');
+    await expect(page.getByText('Holy Qurbana & Novena Schedule')).toBeVisible();
+    await expect(page.getByText('8:00 AM').first()).toBeVisible();
+    await expect(page.getByText('10:30 AM').first()).toBeVisible();
+
+    await page.goto('/bulletins');
+    await expect(page.locator('h1')).toContainText('Weekly Bulletins');
+    await expect(page.getByText('Fr. Rajeev Valiyaveettil').first()).toBeVisible();
+  });
+
+  test('legacy /admin route is retired (returns 404, zero Firebase scripts)', async ({
+    page,
+  }) => {
+    const res = await page.goto('/admin');
+    expect(res?.status()).toBe(404);
+    const html = await page.content();
+    expect(html).not.toContain('firebase');
+  });
+});

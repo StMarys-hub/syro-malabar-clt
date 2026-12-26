@@ -1,0 +1,299 @@
+import {
+  FALLBACK_REGULAR_SCHEDULES,
+  FALLBACK_WEEKLY_BULLETIN,
+} from '../data/parishContent';
+import type {
+  AnnouncementCard,
+  DataSourceStatus,
+  MinistryUpdate,
+  RegularScheduleItem,
+  SpecialNotice,
+  SpecialNoticeLink,
+  WeeklyBulletin,
+} from '../types/parish';
+import { sanitizeActionUrl, sanitizePlainText } from './sanitize';
+import { isSupabaseConfigured, supabaseRestGet } from './supabase';
+
+const CACHE_KEYS = {
+  bulletins: 'syro_clt_cache_bulletins_v1',
+  schedules: 'syro_clt_cache_schedules_v1',
+  notices: 'syro_clt_cache_notices_v1',
+  ministries: 'syro_clt_cache_ministries_v1',
+} as const;
+
+function readLocalCache<T>(key: string): T | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalCache<T>(key: string, value: T): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota / private-mode restrictions
+  }
+}
+
+function sanitizeAnnouncement(card: AnnouncementCard): AnnouncementCard {
+  const safeActions = (card.actions ?? [])
+    .map((act) => {
+      const safeUrl = sanitizeActionUrl(act.url);
+      if (!safeUrl) return null;
+      return {
+        label: sanitizePlainText(act.label, 80) || 'Open Link',
+        kind: act.kind,
+        url: safeUrl,
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  return {
+    id: sanitizePlainText(card.id, 80),
+    order: typeof card.order === 'number' ? card.order : 0,
+    title: sanitizePlainText(card.title, 200),
+    priority:
+      card.priority === 'urgent' || card.priority === 'important'
+        ? card.priority
+        : 'normal',
+    category: sanitizePlainText(card.category, 80) || 'General & Parish',
+    dateTimeLabel: card.dateTimeLabel ? sanitizePlainText(card.dateTimeLabel, 140) : null,
+    locationLabel: card.locationLabel ? sanitizePlainText(card.locationLabel, 160) : null,
+    body: sanitizePlainText(card.body, 3000),
+    actions: safeActions,
+  };
+}
+
+function sanitizeBulletin(raw: WeeklyBulletin): WeeklyBulletin {
+  return {
+    ...raw,
+    id: sanitizePlainText(raw.id, 80),
+    week_start: sanitizePlainText(raw.week_start, 20),
+    week_end: sanitizePlainText(raw.week_end, 20),
+    title: sanitizePlainText(raw.title, 200),
+    subtitle: sanitizePlainText(raw.subtitle, 240),
+    greeting: sanitizePlainText(raw.greeting, 300),
+    intro_text: raw.intro_text ? sanitizePlainText(raw.intro_text, 1500) : null,
+    daily_schedule: Array.isArray(raw.daily_schedule)
+      ? raw.daily_schedule.map((d) => ({
+          date: sanitizePlainText(d.date, 20),
+          dayLabel: sanitizePlainText(d.dayLabel, 80),
+          feastNote: d.feastNote ? sanitizePlainText(d.feastNote, 200) : null,
+          items: Array.isArray(d.items)
+            ? d.items.map((it) => ({
+                time: sanitizePlainText(it.time, 40),
+                title: sanitizePlainText(it.title, 200),
+                celebrant: it.celebrant ? sanitizePlainText(it.celebrant, 120) : null,
+              }))
+            : [],
+        }))
+      : [],
+    announcements: Array.isArray(raw.announcements)
+      ? raw.announcements.map(sanitizeAnnouncement)
+      : [],
+    sign_off: {
+      closing: sanitizePlainText(raw.sign_off?.closing ?? 'With Prayers,', 100),
+      name: sanitizePlainText(raw.sign_off?.name ?? 'Fr. Rajeev Valiyaveettil', 120),
+      title: sanitizePlainText(
+        raw.sign_off?.title ?? "Parish Vicar, St. Mary's Syro-Malabar Catholic Church",
+        160
+      ),
+      email: sanitizePlainText(raw.sign_off?.email ?? 'vicar@stmarysyroclt.org', 120),
+      website: sanitizePlainText(raw.sign_off?.website ?? 'https://stmarysyroclt.org', 120),
+    },
+  };
+}
+
+export async function fetchLiveBulletins(limit = 4): Promise<{
+  bulletins: WeeklyBulletin[];
+  source: DataSourceStatus;
+}> {
+  if (!isSupabaseConfigured) {
+    return { bulletins: [FALLBACK_WEEKLY_BULLETIN], source: 'fallback' };
+  }
+
+  try {
+    const data = await supabaseRestGet<WeeklyBulletin>('weekly_bulletins', {
+      select:
+        'id,week_start,week_end,title,subtitle,greeting,intro_text,daily_schedule,announcements,sign_off,status,published_at,scheduled_publish_at,updated_at',
+      status: 'eq.published',
+      order: 'week_start.desc',
+      limit: String(limit + 2),
+    });
+
+    const nowMs = Date.now();
+    const rows = ((data ?? []) as WeeklyBulletin[])
+      .filter((b) => !b.scheduled_publish_at || Date.parse(b.scheduled_publish_at) <= nowMs)
+      .slice(0, limit)
+      .map(sanitizeBulletin);
+
+    if (rows.length > 0) {
+      writeLocalCache(CACHE_KEYS.bulletins, rows);
+      return { bulletins: rows, source: 'live' };
+    }
+
+    return { bulletins: [FALLBACK_WEEKLY_BULLETIN], source: 'fallback' };
+  } catch {
+    const cached = readLocalCache<WeeklyBulletin[]>(CACHE_KEYS.bulletins);
+    if (cached && cached.length > 0) {
+      return { bulletins: cached.slice(0, limit), source: 'cache' };
+    }
+    return { bulletins: [FALLBACK_WEEKLY_BULLETIN], source: 'fallback' };
+  }
+}
+
+export async function fetchLiveRegularSchedules(): Promise<{
+  schedules: RegularScheduleItem[];
+  source: DataSourceStatus;
+}> {
+  if (!isSupabaseConfigured) {
+    return { schedules: FALLBACK_REGULAR_SCHEDULES, source: 'fallback' };
+  }
+
+  try {
+    const data = await supabaseRestGet<RegularScheduleItem>('regular_schedules', {
+      select: 'id,sort_order,group_name,day_label,time_label,title,location,notes,is_active',
+      is_active: 'eq.true',
+      order: 'sort_order.asc',
+    });
+
+    const rows = ((data ?? []) as RegularScheduleItem[]).map((item) => ({
+      id: sanitizePlainText(item.id, 80),
+      sort_order: typeof item.sort_order === 'number' ? item.sort_order : 0,
+      group_name: sanitizePlainText(item.group_name, 120),
+      day_label: sanitizePlainText(item.day_label, 80),
+      time_label: sanitizePlainText(item.time_label, 80),
+      title: sanitizePlainText(item.title, 200),
+      location: item.location ? sanitizePlainText(item.location, 200) : null,
+      notes: item.notes ? sanitizePlainText(item.notes, 300) : null,
+      is_active: Boolean(item.is_active),
+    }));
+
+    if (rows.length > 0) {
+      writeLocalCache(CACHE_KEYS.schedules, rows);
+      return { schedules: rows, source: 'live' };
+    }
+
+    return { schedules: FALLBACK_REGULAR_SCHEDULES, source: 'fallback' };
+  } catch {
+    const cached = readLocalCache<RegularScheduleItem[]>(CACHE_KEYS.schedules);
+    if (cached && cached.length > 0) {
+      return { schedules: cached, source: 'cache' };
+    }
+    return { schedules: FALLBACK_REGULAR_SCHEDULES, source: 'fallback' };
+  }
+}
+
+export async function fetchLiveSpecialNotices(limit = 4): Promise<{
+  notices: SpecialNotice[];
+  source: DataSourceStatus;
+}> {
+  if (!isSupabaseConfigured) {
+    return { notices: [], source: 'fallback' };
+  }
+
+  try {
+    const data = await supabaseRestGet<Record<string, unknown>>('special_notices', {
+      select:
+        'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,sign_off,is_pinned,published_at',
+      status: 'eq.published',
+      order: 'is_pinned.desc,created_at.desc',
+      limit: String(limit),
+    });
+
+    const rows: SpecialNotice[] = ((data ?? []) as Record<string, unknown>[]).map((raw) => {
+      const blocks =
+        raw.structured_blocks && typeof raw.structured_blocks === 'object'
+          ? (raw.structured_blocks as Record<string, unknown>)
+          : {};
+
+      const rawLinks = [
+        ...(Array.isArray(blocks.externalLinks) ? blocks.externalLinks : []),
+        ...(Array.isArray(blocks.mediaLinks) ? blocks.mediaLinks : []),
+      ] as Array<Record<string, unknown>>;
+
+      const externalLinks: SpecialNoticeLink[] = rawLinks
+        .map((lnk) => {
+          const safe = sanitizeActionUrl(lnk.url);
+          if (!safe) return null;
+          return {
+            label: sanitizePlainText(lnk.label, 80) || 'Open Link',
+            url: safe,
+          };
+        })
+        .filter((x): x is SpecialNoticeLink => x !== null);
+
+      return {
+        id: sanitizePlainText(raw.id, 80),
+        title: sanitizePlainText(raw.title, 200),
+        category_badge: sanitizePlainText(raw.category_badge, 60) || 'Vicar Note',
+        summary_preview: sanitizePlainText(raw.summary_preview, 400),
+        raw_message: sanitizePlainText(raw.raw_message, 3500),
+        event_date_label: blocks.eventDateLabel
+          ? sanitizePlainText(blocks.eventDateLabel, 140)
+          : null,
+        location_label: blocks.locationLabel
+          ? sanitizePlainText(blocks.locationLabel, 160)
+          : null,
+        flyer_url: sanitizeActionUrl(raw.flyer_url),
+        external_links: externalLinks,
+        sign_off: sanitizePlainText(raw.sign_off, 100) || 'Fr. Rajeev Valiyaveettil',
+        is_pinned: Boolean(raw.is_pinned),
+        published_at: sanitizePlainText(raw.published_at, 40),
+      };
+    });
+
+    writeLocalCache(CACHE_KEYS.notices, rows);
+    return { notices: rows, source: 'live' };
+  } catch {
+    const cached = readLocalCache<SpecialNotice[]>(CACHE_KEYS.notices);
+    if (cached) {
+      return { notices: cached.slice(0, limit), source: 'cache' };
+    }
+    return { notices: [], source: 'fallback' };
+  }
+}
+
+export async function fetchLiveMinistryUpdates(limit = 8): Promise<{
+  updates: MinistryUpdate[];
+  source: DataSourceStatus;
+}> {
+  if (!isSupabaseConfigured) {
+    return { updates: [], source: 'fallback' };
+  }
+
+  try {
+    const data = await supabaseRestGet<Record<string, unknown>>('ministry_updates', {
+      select:
+        'id,ministry_name,title,body,week_label,event_date_label,location_label,published_at',
+      status: 'eq.published',
+      order: 'created_at.desc',
+      limit: String(limit),
+    });
+
+    const rows: MinistryUpdate[] = ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+      id: sanitizePlainText(r.id, 80),
+      ministry_name: sanitizePlainText(r.ministry_name, 120),
+      title: sanitizePlainText(r.title, 200),
+      body: sanitizePlainText(r.body, 2000),
+      week_label: r.week_label ? sanitizePlainText(r.week_label, 100) : null,
+      event_date_label: r.event_date_label ? sanitizePlainText(r.event_date_label, 120) : null,
+      location_label: r.location_label ? sanitizePlainText(r.location_label, 160) : null,
+      published_at: r.published_at ? sanitizePlainText(r.published_at, 40) : null,
+    }));
+
+    writeLocalCache(CACHE_KEYS.ministries, rows);
+    return { updates: rows, source: 'live' };
+  } catch {
+    const cached = readLocalCache<MinistryUpdate[]>(CACHE_KEYS.ministries);
+    if (cached) {
+      return { updates: cached.slice(0, limit), source: 'cache' };
+    }
+    return { updates: [], source: 'fallback' };
+  }
+}
