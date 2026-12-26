@@ -40,10 +40,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare GitHub Pages build
+        env:
+          # Set to "" when deploying to the custom root domain (stmarysyroclt.org).
+          BASE_PATH: /syro-malabar-clt
+        run: python3 scripts/prepare-pages.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build

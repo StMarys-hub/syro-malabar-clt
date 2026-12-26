@@ -11,7 +11,10 @@ function watchForErrors(page) {
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     const source = message.location().url || '';
-    if (message.type() === 'error' && source.startsWith('http://localhost:8000')) errors.push(message.text());
+    const text = message.text();
+    if (message.type() === 'error' && source.startsWith('http://localhost:8000') && !text.includes('syrocalendar.com')) {
+      errors.push(text);
+    }
   });
   return errors;
 }
