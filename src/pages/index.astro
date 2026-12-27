@@ -49,110 +49,148 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
   title="St. Mary's Syro-Malabar Catholic Church | Charlotte, NC"
   currentPath="/"
 >
-  <!-- Balanced 2-Column Sanctuary Hero Section -->
-  <section class="relative overflow-hidden border-b border-[#E3DCD2] bg-[#13294B] text-white">
+  <!-- Monumental Sanctuary Nave Hero with Integrated Holy Qurbana Predella -->
+  <section
+    aria-labelledby="hero-parish-title"
+    class="relative overflow-hidden border-b border-[#C49A45]/35 bg-[#13294B] text-white"
+  >
+    <!-- Sanctuary Photography & Marian Navy Atmospheric Veil -->
     <div
-      class="absolute inset-0 bg-cover bg-center opacity-32"
+      class="absolute inset-0 bg-cover bg-center opacity-28"
       style={`background-image: url('${withBase('/images/home1.jpg')}');`}
       aria-hidden="true"
     ></div>
     <div
       class="absolute inset-0"
-      style="background: linear-gradient(98deg, rgba(19, 41, 75, 0.95) 0%, rgba(19, 41, 75, 0.84) 55%, rgba(19, 41, 75, 0.68) 100%);"
+      style="background: linear-gradient(180deg, rgba(19, 41, 75, 0.90) 0%, rgba(19, 41, 75, 0.78) 46%, rgba(11, 27, 52, 0.96) 100%);"
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Left Column: Season Badge, Balanced Title, Mission & Aligned CTAs -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 rounded-full border border-[#C49A45]/60 bg-[#1E3A5F]/90 px-4 py-1.5 text-xs font-bold tracking-wide text-[#F5DEB3] shadow-sm">
-            <MarThomaCross size={16} class="text-[#C49A45]" />
-            <span>Liturgical Season: {initialLiturgyDay.season_name_en}</span>
-          </div>
+    <!-- Subtle Top Antique-Gold Liturgical Hairline -->
+    <div
+      class="relative h-px w-full bg-gradient-to-r from-transparent via-[#C49A45]/60 to-transparent"
+      aria-hidden="true"
+    ></div>
 
-          <h1 class="mt-5 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-            <span class="block">St. Mary&apos;s Syro-Malabar</span>
-            <span class="mt-1 block text-[#F5DEB3]">Catholic Church</span>
-          </h1>
-
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            Rooted in the Apostolic faith of St. Thomas the Apostle and the East Syriac liturgical tradition—welcoming families across Charlotte and the Carolinas in prayer, Holy Qurbana, and fellowship.
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={withBase('/worship')}
-              class="inline-flex min-h-11 items-center rounded-full bg-[#C49A45] px-5 py-2.5 text-sm font-extrabold text-[#13294B] shadow-md transition hover:bg-[#d6ad56]"
-            >
-              Worship Schedule
-            </a>
-            <a
-              href={withBase('/liturgy')}
-              class="inline-flex min-h-11 items-center rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
-            >
-              Liturgical Calendar
-            </a>
-            <a
-              href={withBase('/contact')}
-              class="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-slate-100 transition hover:bg-white/10"
-            >
-              Contact &amp; Directions
-            </a>
-          </div>
+    <!-- Upper Sanctuary Nave: Axial Emblem, Title, Mission & Actions -->
+    <div class="relative mx-auto max-w-5xl px-4 pt-11 pb-9 text-center sm:px-6 sm:pt-14 sm:pb-11 lg:px-8">
+      <!-- Mar Thoma Cross & Liturgical Season Overline -->
+      <div class="flex flex-col items-center">
+        <div class="flex items-center gap-3.5" aria-hidden="true">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#C49A45]/80 sm:w-14"></span>
+          <MarThomaCross size={24} class="text-[#C49A45]" />
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#C49A45]/80 sm:w-14"></span>
         </div>
 
-        <!-- Right Column: Structured Worship & Sanctuary Card -->
-        <div class="lg:col-span-5">
-          <aside
-            aria-label="Holy Qurbana timings and church address"
-            class="rounded-2xl border border-[#C49A45]/45 bg-[#0F2342]/80 p-6 shadow-xl backdrop-blur-sm sm:p-7"
-          >
-            <div class="flex items-center gap-2 border-b border-white/15 pb-3.5">
-              <MarThomaCross size={18} class="text-[#C49A45]" />
-              <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#F5DEB3]">
-                Sanctuary Worship At a Glance
-              </p>
+        <p class="mt-3 text-xs font-bold tracking-[0.2em] uppercase text-[#F5DEB3]">
+          Liturgical Season: {initialLiturgyDay.season_name_en}
+        </p>
+      </div>
+
+      <!-- Display Title (English Only) -->
+      <h1
+        id="hero-parish-title"
+        class="mx-auto mt-4 max-w-4xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]"
+      >
+        St. Mary&apos;s Syro-Malabar
+        <span class="mt-1 block text-[#F5DEB3]">Catholic Church</span>
+      </h1>
+
+      <!-- Sanctuary Welcome & Location Line -->
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-100 sm:text-lg">
+        Rooted in the Apostolic faith of St. Thomas and the East Syriac liturgical tradition—welcoming families across Charlotte and the Carolinas in Holy Qurbana, prayer, and fellowship.
+      </p>
+
+      <div class="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-medium text-slate-200">
+        <span>{VERIFIED_PARISH_INFO.address_line}</span>
+        <span class="text-[#C49A45]/75" aria-hidden="true">&bull;</span>
+        <a
+          href={VERIFIED_PARISH_INFO.maps_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[#F5DEB3] underline decoration-[#C49A45]/60 underline-offset-4 transition hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5DEB3]"
+        >
+          Directions &nearr;
+        </a>
+      </div>
+
+      <!-- Primary & Secondary Actions -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={withBase('/worship')}
+          class="inline-flex min-h-11 items-center rounded-full bg-[#C49A45] px-6 py-2.5 text-sm font-extrabold tracking-wide text-[#13294B] shadow-md transition hover:bg-[#d6ad56] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5DEB3]"
+        >
+          Full Worship Schedule
+        </a>
+        <a
+          href={withBase('/liturgy')}
+          class="inline-flex min-h-11 items-center rounded-full border border-white/35 bg-[#1E3A5F]/65 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition hover:border-[#F5DEB3]/70 hover:bg-[#1E3A5F]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5DEB3]"
+        >
+          Liturgical Calendar
+        </a>
+        <a
+          href={withBase('/contact')}
+          class="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5DEB3]"
+        >
+          Contact &amp; Directions
+        </a>
+      </div>
+    </div>
+
+    <!-- Lower Architectural Predella: Integrated Holy Qurbana Schedule Band -->
+    <div class="relative border-t border-[#C49A45]/35 bg-[#0B1B34]/82 backdrop-blur-xs">
+      <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        <div
+          aria-label="Holy Qurbana Schedule"
+          class="tabular-times grid gap-5 divide-y divide-white/12 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-y-0"
+        >
+          <!-- Sunday Holy Qurbana -->
+          <div class="lg:col-span-5 lg:pr-8">
+            <div class="flex items-center gap-2">
+              <MarThomaCross size={14} class="shrink-0 text-[#C49A45]" />
+              <h2 class="font-sans text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#F5DEB3]">
+                Sunday Holy Qurbana
+              </h2>
             </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm sm:text-[15px]">
+              <li class="flex flex-wrap items-baseline gap-x-2">
+                <span class="font-extrabold text-white">8:00 AM</span>
+                <span class="text-slate-200">&mdash; Holy Qurbana (Malayalam)</span>
+              </li>
+              <li class="flex flex-wrap items-baseline gap-x-2">
+                <span class="font-extrabold text-white">10:30 AM</span>
+                <span class="text-slate-200">&mdash; Holy Qurbana (Malayalam / English 1st &amp; 3rd Sun)</span>
+              </li>
+            </ul>
+          </div>
 
-            <dl class="tabular-times mt-4 space-y-4 text-sm">
-              <div>
-                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
-                  Sunday Holy Qurbana
-                </dt>
-                <dd class="mt-1 space-y-0.5 text-base font-bold text-white">
-                  <p>8:00 AM — Malayalam</p>
-                  <p>10:30 AM — Malayalam (English 1st &amp; 3rd Sun)</p>
-                </dd>
-              </div>
+          <!-- Tuesday - Friday Holy Qurbana -->
+          <div class="pt-4 lg:col-span-4 lg:px-8 lg:pt-0">
+            <h2 class="font-sans text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#F5DEB3]">
+              Tue &ndash; Fri Holy Qurbana
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-[15px]">
+              <span class="font-extrabold text-white">7:00 PM</span>
+              <span class="text-slate-200"> &mdash; Holy Qurbana &amp; Novenas</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300">
+              Friday Adoration following Holy Qurbana
+            </p>
+          </div>
 
-              <div class="border-t border-white/12 pt-3.5">
-                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
-                  Weekday &amp; Saturday Qurbana
-                </dt>
-                <dd class="mt-1 text-sm font-semibold text-slate-100">
-                  Tue – Fri: 7:00 PM (+ Novenas / Adoration) &nbsp;•&nbsp; Sat: 10:00 AM
-                </dd>
-              </div>
-
-              <div class="border-t border-white/12 pt-3.5">
-                <dt class="text-[11px] font-extrabold tracking-widest uppercase text-[#F5DEB3]/90">
-                  Sanctuary Address
-                </dt>
-                <dd class="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-slate-100">
-                  <span>{VERIFIED_PARISH_INFO.address_line}</span>
-                  <a
-                    href={VERIFIED_PARISH_INFO.maps_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs font-bold text-[#F3D382] underline-offset-4 hover:text-white hover:underline"
-                  >
-                    Directions ↗
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </aside>
+          <!-- Saturday Holy Qurbana -->
+          <div class="pt-4 lg:col-span-3 lg:pl-8 lg:pt-0">
+            <h2 class="font-sans text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#F5DEB3]">
+              Saturday Holy Qurbana
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-[15px]">
+              <span class="font-extrabold text-white">10:00 AM</span>
+              <span class="text-slate-200"> &mdash; Holy Qurbana</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300">
+              Followed by Mother Mary Novena
+            </p>
+          </div>
         </div>
       </div>
     </div>

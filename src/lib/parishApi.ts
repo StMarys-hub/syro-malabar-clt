@@ -175,8 +175,31 @@ export async function fetchLiveRegularSchedules(): Promise<{
     }));
 
     if (rows.length > 0) {
-      writeLocalCache(CACHE_KEYS.schedules, rows);
-      return { schedules: rows, source: 'live' };
+      // Ensure verified Sunday 8:00 AM Malayalam Holy Qurbana is never omitted if deactivated/missing in remote DB
+      const hasSunday8amQurbana = rows.some(
+        (r) =>
+          /sun/i.test(r.day_label) &&
+          /8:00/i.test(r.time_label) &&
+          /qurbana|mass/i.test(r.title)
+      );
+      const normalized = hasSunday8amQurbana
+        ? rows
+        : [
+            {
+              id: 'verified-sun-8am-qurbana',
+              sort_order: 1,
+              group_name: rows[0]?.group_name || 'Sunday Holy Qurbana',
+              day_label: 'Sundays',
+              time_label: '8:00 AM',
+              title: 'Holy Qurbana (Malayalam)',
+              location: 'Main Sanctuary — 715 E Arrowood Rd, Charlotte',
+              notes: null,
+              is_active: true,
+            },
+            ...rows,
+          ];
+      writeLocalCache(CACHE_KEYS.schedules, normalized);
+      return { schedules: normalized, source: 'live' };
     }
 
     return { schedules: FALLBACK_REGULAR_SCHEDULES, source: 'fallback' };

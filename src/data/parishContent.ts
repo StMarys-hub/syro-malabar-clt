@@ -700,7 +700,7 @@ export const WARD_REPRESENTATIVES = [
 export interface ParishGalleryItem {
   id: string;
   title: string;
-  category: 'Church & Sanctuary' | 'Feasts & Events';
+  category: 'Church & Sanctuary' | 'Feasts & Liturgies' | 'Parish Life & Youth';
   src: string;
   alt: string;
   caption: string;
@@ -719,6 +719,16 @@ export const PARISH_GALLERY_BASE: readonly ParishGalleryItem[] = [
     dateLabel: '715 E Arrowood Rd, Charlotte',
   },
   {
+    id: 'marian-grotto',
+    title: "Our Lady's Marian Grotto",
+    category: 'Church & Sanctuary',
+    src: '/images/gallery/marian-grotto.jpg',
+    alt: "Illuminated stone Marian Grotto of Our Lady adorned with flowers and candles at St. Mary's Parish",
+    caption:
+      'Outdoor stone Marian Grotto illuminated for evening Rosary, novenas, and quiet personal prayer.',
+    dateLabel: 'Parish Grounds',
+  },
+  {
     id: 'church-campus-exterior',
     title: "St. Mary's Church Campus & Sacred Heart Shrine",
     category: 'Church & Sanctuary',
@@ -729,9 +739,69 @@ export const PARISH_GALLERY_BASE: readonly ParishGalleryItem[] = [
     dateLabel: 'Charlotte, NC',
   },
   {
+    id: 'feast-procession',
+    title: 'Parish Feast (Thirunnal) Procession',
+    category: 'Feasts & Liturgies',
+    src: '/images/gallery/feast-procession.jpg',
+    alt: "St. Mary's parishioners walking in festive Thirunnal procession with ceremonial umbrellas (Muthukkuda) and golden crosses",
+    caption:
+      'Traditional Syro-Malabar Pradakshinam with ceremonial Muthukkuda umbrellas, golden processional crosses, and joyful parish families.',
+    dateLabel: 'Annual Parish Feast',
+  },
+  {
+    id: 'grotto-benediction',
+    title: 'Solemn Eucharistic Benediction at the Grotto',
+    category: 'Feasts & Liturgies',
+    src: '/images/gallery/grotto-benediction.jpg',
+    alt: 'Solemn Eucharistic Benediction beneath a ceremonial canopy in front of the illuminated Marian Grotto',
+    caption:
+      'Clergy and altar servers offering Solemn Eucharistic Benediction beneath the liturgical canopy at the Marian Grotto.',
+    dateLabel: 'Feast Evening Liturgy',
+  },
+  {
+    id: 'pesaha-washing-feet',
+    title: 'Pesaha Thursday — Washing of the Feet',
+    category: 'Feasts & Liturgies',
+    src: '/images/gallery/pesaha-washing-feet.jpg',
+    alt: "Pesaha Thursday Washing of the Feet liturgy inside St. Mary's Syro-Malabar Catholic Church sanctuary",
+    caption:
+      'Sacred Pesaha (Maundy Thursday) Washing of the Feet ceremony recalling Christ’s humility and institution of the Holy Qurbana.',
+    dateLabel: 'Holy Week',
+  },
+  {
+    id: 'way-of-the-cross',
+    title: 'Outdoor Passion Friday Way of the Cross',
+    category: 'Feasts & Liturgies',
+    src: '/images/gallery/way-of-the-cross.jpg',
+    alt: 'Parishioners walking prayerfully along the wooded outdoor Stations of the Cross behind the Crucifix on Good Friday',
+    caption:
+      'Parishioners meditating together along our wooded outdoor Stations of the Cross on Passion Friday.',
+    dateLabel: 'Good Friday',
+  },
+  {
+    id: 'parish-children-ccd',
+    title: 'Parish Children, Youth & CCD Family',
+    category: 'Parish Life & Youth',
+    src: '/images/gallery/parish-children-ccd.jpg',
+    alt: "St. Mary's parish children, youth, and Fr. Rajeev gathered joyfully in front of the sanctuary altar",
+    caption:
+      'Our vibrant next generation of CCD students, altar servers, and youth gathered with Fr. Rajeev before the Madbaha.',
+    dateLabel: 'Faith Formation & Youth',
+  },
+  {
+    id: 'campus-service-day',
+    title: 'Parish Campus Stewardship & Service Day',
+    category: 'Parish Life & Youth',
+    src: '/images/gallery/campus-service-day.jpg',
+    alt: "Parish volunteers working together outdoors in front of the Sacred Heart statue to care for the church grounds",
+    caption:
+      'Volunteers uniting in fellowship and hands-on stewardship to care for our church campus and wooded grounds.',
+    dateLabel: 'Community Stewardship',
+  },
+  {
     id: 'pontifical-qurbana',
     title: 'Solemn Pontifical Holy Qurbana',
-    category: 'Feasts & Events',
+    category: 'Feasts & Liturgies',
     src: '/images/home1.jpg',
     alt: "Bishops and concelebrating priests celebrating Solemn Holy Qurbana at St. Mary's sanctuary altar",
     caption:
@@ -741,7 +811,7 @@ export const PARISH_GALLERY_BASE: readonly ParishGalleryItem[] = [
   {
     id: 'parish-feast-thirunnal',
     title: 'Annual Parish Feast (Thirunnal) Celebration',
-    category: 'Feasts & Events',
+    category: 'Feasts & Liturgies',
     src: '/images/ParishFeast2026.jpeg',
     alt: "St. Mary's Syro-Malabar Catholic Church Parish Feast 2026 schedule and celebration poster",
     caption:

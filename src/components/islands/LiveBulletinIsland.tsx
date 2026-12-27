@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Bell, Calendar, ExternalLink, MapPin, Pin, Radio } from 'lucide-react';
 import { FALLBACK_WEEKLY_BULLETIN, SOCIAL_LINKS } from '../../data/parishContent';
 import { fetchLiveBulletins, fetchLiveSpecialNotices } from '../../lib/parishApi';
+import { sanitizeActionUrl } from '../../lib/sanitize';
 import type {
   AnnouncementCard,
   DataSourceStatus,
@@ -20,27 +21,136 @@ function priorityWeight(priority?: string | null): number {
   return 1;
 }
 
-function renderReadableParagraphs(text: string) {
-  const blocks = text
-    .split(/\n{2,}|\r\n\r\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+function renderInlineMarkdown(text: string): ReactNode[] {
+  // Safely tokenize **bold**, *italic*, and bare https:// URLs without innerHTML
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|https:\/\/[^\s),]+)/g;
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
 
-  if (blocks.length <= 1) {
-    return (
-      <p className="whitespace-pre-line text-[15.5px] leading-[1.75] text-[#1E293B] sm:text-base">
-        {text}
-      </p>
-    );
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push(
+        <strong key={`b-${keyIdx++}`} className="font-bold text-[#1E3A5F]">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      parts.push(
+        <em key={`i-${keyIdx++}`} className="italic">
+          {token.slice(1, -1)}
+        </em>
+      );
+    } else if (token.startsWith('https://')) {
+      const safeHref = sanitizeActionUrl(token);
+      if (safeHref) {
+        parts.push(
+          <a
+            key={`a-${keyIdx++}`}
+            href={safeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#235789] underline underline-offset-2 hover:text-[#1E3A5F] break-all"
+          >
+            {token}
+          </a>
+        );
+      } else {
+        parts.push(token);
+      }
+    }
+    lastIndex = match.index + token.length;
   }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function renderReadableParagraphs(text: string) {
+  const rawLines = text.split(/\r?\n/);
+  const blocks: Array<
+    | { type: 'paragraph'; lines: string[] }
+    | { type: 'ul'; items: string[] }
+    | { type: 'ol'; items: string[] }
+  > = [];
+
+  for (const rawLine of rawLines) {
+    const line = rawLine.trim();
+    if (!line) {
+      blocks.push({ type: 'paragraph', lines: [] });
+      continue;
+    }
+
+    const ulMatch = line.match(/^(?:[-•*])\s+(.+)$/);
+    const olMatch = line.match(/^\d+[.)]\s+(.+)$/);
+
+    if (ulMatch) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === 'ul') {
+        last.items.push(ulMatch[1]);
+      } else {
+        blocks.push({ type: 'ul', items: [ulMatch[1]] });
+      }
+    } else if (olMatch) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === 'ol') {
+        last.items.push(olMatch[1]);
+      } else {
+        blocks.push({ type: 'ol', items: [olMatch[1]] });
+      }
+    } else {
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === 'paragraph' && last.lines.length > 0) {
+        last.lines.push(line);
+      } else {
+        blocks.push({ type: 'paragraph', lines: [line] });
+      }
+    }
+  }
+
+  const nonEmpty = blocks.filter(
+    (b) => (b.type === 'paragraph' ? b.lines.length > 0 : b.items.length > 0)
+  );
 
   return (
     <div className="space-y-3 text-[15.5px] leading-[1.75] text-[#1E293B] sm:text-base">
-      {blocks.map((para, idx) => (
-        <p key={idx} className="whitespace-pre-line">
-          {para}
-        </p>
-      ))}
+      {nonEmpty.map((blk, idx) => {
+        if (blk.type === 'ul') {
+          return (
+            <ul key={idx} className="space-y-1.5 pl-5 list-disc marker:text-[#C49A45]">
+              {blk.items.map((item, j) => (
+                <li key={j}>{renderInlineMarkdown(item)}</li>
+              ))}
+            </ul>
+          );
+        }
+        if (blk.type === 'ol') {
+          return (
+            <ol key={idx} className="space-y-1.5 pl-5 list-decimal marker:font-bold marker:text-[#7A5616]">
+              {blk.items.map((item, j) => (
+                <li key={j}>{renderInlineMarkdown(item)}</li>
+              ))}
+            </ol>
+          );
+        }
+        return (
+          <p key={idx}>
+            {blk.lines.map((ln, j) => (
+              <span key={j}>
+                {j > 0 && <br />}
+                {renderInlineMarkdown(ln)}
+              </span>
+            ))}
+          </p>
+        );
+      })}
     </div>
   );
 }
