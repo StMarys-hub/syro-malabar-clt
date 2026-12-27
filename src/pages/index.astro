@@ -79,36 +79,36 @@ const homeGalleryHighlights = galleryItems.filter((item) =>
 
     <!-- Compact Upper Title Band -->
     <div class="relative mx-auto max-w-6xl px-4 pt-7 pb-6 text-center sm:px-6 sm:pt-9 sm:pb-7 lg:px-8">
-      <!-- Compact Liturgical Season & Location Hairline -->
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#F5DEB3]">
-        <span class="inline-flex items-center gap-1.5">
-          <MarThomaCross size={15} class="text-[#C49A45]" />
-          <span>{initialLiturgyDay.season_name_en}</span>
-        </span>
-        <span class="text-[#C49A45]/60" aria-hidden="true">&bull;</span>
-        <span class="font-semibold tracking-normal normal-case text-slate-200">
-          {VERIFIED_PARISH_INFO.address_line}
-        </span>
-        <a
-          href={VERIFIED_PARISH_INFO.maps_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold tracking-normal normal-case text-[#F5DEB3] underline decoration-[#C49A45]/60 underline-offset-4 hover:text-white"
-        >
-          Directions &nearr;
-        </a>
+      <!-- Compact Liturgical Season Eyebrow -->
+      <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#F5DEB3]">
+        <MarThomaCross size={15} class="text-[#C49A45]" />
+        <span>Liturgical Season: {initialLiturgyDay.season_name_en}</span>
       </div>
 
       <!-- Compact Single-Line Desktop Display Title -->
       <h1
         id="hero-parish-title"
-        class="mx-auto mt-2.5 font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.85rem]"
+        class="mx-auto mt-2 font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.85rem]"
       >
         St. Mary&apos;s Syro-Malabar <span class="text-[#F5DEB3]">Catholic Church</span>
       </h1>
 
+      <!-- Address Immediately Below Church Name -->
+      <div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-200 sm:text-sm">
+        <span>{VERIFIED_PARISH_INFO.address_line}</span>
+        <span class="text-[#C49A45]/75" aria-hidden="true">&bull;</span>
+        <a
+          href={VERIFIED_PARISH_INFO.maps_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-[#F5DEB3] underline decoration-[#C49A45]/60 underline-offset-4 transition hover:text-white"
+        >
+          Directions &nearr;
+        </a>
+      </div>
+
       <!-- Concise 1-Line Welcome + Inline CTAs -->
-      <p class="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+      <p class="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
         Apostolic East Syriac Catholic Parish welcoming families across Charlotte and the Carolinas in Holy Qurbana, prayer, and fellowship.
       </p>
 

@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Bell, Calendar, ExternalLink, MapPin, Pin, Radio } from 'lucide-react';
+import { Bell, Calendar, ChevronDown, ChevronUp, ExternalLink, MapPin, Pin, Radio } from 'lucide-react';
 import { FALLBACK_WEEKLY_BULLETIN, SOCIAL_LINKS } from '../../data/parishContent';
 import { fetchLiveBulletins, fetchLiveSpecialNotices } from '../../lib/parishApi';
 import { sanitizeActionUrl } from '../../lib/sanitize';
@@ -161,6 +161,11 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
   const [source, setSource] = useState<DataSourceStatus>('fallback');
   const [selectedBulletinIdx, setSelectedBulletinIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [expandedNoticeIds, setExpandedNoticeIds] = useState<Record<string, boolean>>({});
+
+  function toggleNoticeExpanded(id: string) {
+    setExpandedNoticeIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
 
   useEffect(() => {
     let active = true;
@@ -207,63 +212,119 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
     <div className="space-y-8">
       {/* Pinned / Special Vicar Notices */}
       {notices.length > 0 && (
-        <div className="space-y-4" aria-label="Special Parish Notices">
-          {notices.slice(0, mode === 'home' ? 2 : 4).map((notice) => (
-            <article
-              key={notice.id}
-              className="rounded-2xl border border-[#C49A45]/75 border-l-4 border-l-[#8C1D2C] bg-[#FEF9E7] p-6 shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8C1D2C] px-3 py-0.5 text-xs font-bold text-white">
-                  <Pin className="h-3 w-3" aria-hidden="true" />
-                  <span>{notice.category_badge}</span>
-                </span>
-                {notice.event_date_label && (
-                  <span className="text-xs font-bold text-[#7A5616]">
-                    {notice.event_date_label}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-2.5 font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
-                {notice.title}
-              </h3>
-              <div className="mt-2">
-                {renderReadableParagraphs(
-                  mode === 'home' && notice.summary_preview
-                    ? notice.summary_preview
-                    : notice.raw_message || notice.summary_preview
-                )}
-              </div>
+        <div className="space-y-4" aria-label="Special Messages from Our Parish Vicar">
+          {mode === 'home' && (
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+                Special Messages &amp; Updates from Our Parish Vicar
+              </p>
+              {bulletinsHref && (
+                <a
+                  href={bulletinsHref}
+                  className="text-xs font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+                >
+                  View All Notices &amp; Bulletins →
+                </a>
+              )}
+            </div>
+          )}
 
-              {(notice.external_links.length > 0 || notice.flyer_url) && (
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  {notice.flyer_url && (
+          {notices.slice(0, mode === 'home' ? 2 : 4).map((notice) => {
+            const isExpanded = mode === 'full' || Boolean(expandedNoticeIds[notice.id]);
+            const fullText = notice.raw_message || notice.summary_preview;
+            const previewText = notice.summary_preview || fullText;
+            const hasMoreText =
+              mode === 'home' &&
+              Boolean(fullText) &&
+              (fullText.length > previewText.length + 12 || previewText.endsWith('...'));
+
+            return (
+              <article
+                key={notice.id}
+                className="rounded-2xl border border-[#C49A45]/75 border-l-4 border-l-[#8C1D2C] bg-[#FEF9E7] p-5 shadow-xs sm:p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8C1D2C] px-3 py-0.5 text-xs font-bold text-white">
+                      <Pin className="h-3 w-3" aria-hidden="true" />
+                      <span>{notice.category_badge}</span>
+                    </span>
+                    <span className="text-xs font-semibold text-[#7A5616]">
+                      From {notice.sign_off || 'Fr. Rajeev Valiyaveettil'}
+                    </span>
+                  </div>
+                  {notice.event_date_label && (
+                    <span className="text-xs font-bold text-[#7A5616]">
+                      {notice.event_date_label}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-2.5 font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
+                  {notice.title}
+                </h3>
+
+                <div className="mt-2">
+                  {renderReadableParagraphs(isExpanded ? fullText : previewText)}
+                </div>
+
+                {/* Action Row: Expandable Full Message Toggle + Flyer / Links */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#C49A45]/30 pt-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {hasMoreText && (
+                      <button
+                        type="button"
+                        onClick={() => toggleNoticeExpanded(notice.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/25 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] transition hover:bg-[#EEF3F8]"
+                      >
+                        <span>{isExpanded ? 'Show Less' : 'Read Full Message'}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+
+                    {notice.flyer_url && (
+                      <a
+                        href={notice.flyer_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
+                      >
+                        <span>View Flyer</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {notice.external_links.map((lnk) => (
+                      <a
+                        key={lnk.url}
+                        href={lnk.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/20 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+                      >
+                        <span>{lnk.label}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+
+                  {mode === 'home' && bulletinsHref && (
                     <a
-                      href={notice.flyer_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
+                      href={bulletinsHref}
+                      className="text-xs font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
                     >
-                      <span>View Flyer</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      Open in Bulletins →
                     </a>
                   )}
-                  {notice.external_links.map((lnk) => (
-                    <a
-                      key={lnk.url}
-                      href={lnk.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
-                    >
-                      <span>{lnk.label}</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ))}
                 </div>
-              )}
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 
