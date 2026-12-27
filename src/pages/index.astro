@@ -43,17 +43,6 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
   ...item,
   src: withBase(item.src),
 }));
-
-// Curated 4-photo highlight strip on Home (Madbaha, Marian Grotto, Feast Procession, Parish Children/CCD)
-const homeGalleryHighlightIds = new Set([
-  'madbaha-sanctuary',
-  'marian-grotto',
-  'feast-procession',
-  'parish-children-ccd',
-]);
-const homeGalleryHighlights = galleryItems.filter((item) =>
-  homeGalleryHighlightIds.has(item.id)
-);
 ---
 
 <BaseLayout
@@ -217,11 +206,11 @@ const homeGalleryHighlights = galleryItems.filter((item) =>
     </div>
   </section>
 
-  <!-- Curated 4-Photo Highlight Strip on Home (Full 11-Photo Album on /gallery) -->
+  <!-- Scrollable Horizontal Carousel Strip on Home (All 11 Photos + Full Album on /gallery) -->
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" id="gallery">
     <ParishGalleryIsland
       client:visible
-      items={homeGalleryHighlights}
+      items={galleryItems}
       compact={true}
       galleryHref={withBase('/gallery')}
       totalCount={galleryItems.length}

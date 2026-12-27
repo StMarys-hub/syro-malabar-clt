@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import type { ParishGalleryItem } from '../../data/parishContent';
 
@@ -17,6 +17,9 @@ export default function ParishGalleryIsland({
 }: Props) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   const categories = useMemo(() => {
     const set = new Set<string>(['All']);
@@ -30,6 +33,28 @@ export default function ParishGalleryIsland({
     if (compact || activeCategory === 'All') return items;
     return items.filter((it) => it.category === activeCategory);
   }, [items, activeCategory, compact]);
+
+  function updateScrollButtons() {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  }
+
+  useEffect(() => {
+    if (!compact) return;
+    updateScrollButtons();
+    const onResize = () => updateScrollButtons();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [compact, filtered.length]);
+
+  function scrollCarousel(direction: -1 | 1) {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(300, Math.floor(el.clientWidth * 0.78));
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -68,12 +93,34 @@ export default function ParishGalleryIsland({
         </div>
 
         {compact && galleryHref ? (
-          <a
-            href={galleryHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#13294B]"
-          >
-            <span>View All {totalCount ?? items.length} Parish Photos →</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Scroll gallery">
+              <button
+                type="button"
+                onClick={() => scrollCarousel(-1)}
+                disabled={!canScrollLeft}
+                aria-label="Scroll gallery left"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E3DCD2] bg-white text-[#1E3A5F] shadow-xs transition hover:bg-[#EEF3F8] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel(1)}
+                disabled={!canScrollRight}
+                aria-label="Scroll gallery right"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E3DCD2] bg-white text-[#1E3A5F] shadow-xs transition hover:bg-[#EEF3F8] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <a
+              href={galleryHref}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1E3A5F] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#13294B]"
+            >
+              <span>View All {totalCount ?? items.length} Parish Photos →</span>
+            </a>
+          </div>
         ) : (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery photos">
             {categories.map((cat) => (
@@ -97,14 +144,24 @@ export default function ParishGalleryIsland({
         )}
       </div>
 
-      {/* Photo Grid */}
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Photo Strip (Horizontal Scroll Carousel on Home) OR Full Grid on /gallery */}
+      <div
+        ref={compact ? scrollerRef : undefined}
+        onScroll={compact ? updateScrollButtons : undefined}
+        className={
+          compact
+            ? 'mt-7 flex gap-5 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory [scrollbar-width:thin]'
+            : 'mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'
+        }
+      >
         {filtered.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="sanctuary-card group flex flex-col overflow-hidden text-left transition hover:-translate-y-0.5 hover:shadow-md"
+            className={`sanctuary-card group flex flex-col overflow-hidden text-left transition hover:-translate-y-0.5 hover:shadow-md ${
+              compact ? 'w-[285px] shrink-0 snap-start sm:w-[300px]' : ''
+            }`}
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#13294B]">
               <img
