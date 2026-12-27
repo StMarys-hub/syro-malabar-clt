@@ -79,7 +79,12 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await page.goto('/apps');
     await expect(page.getByText("St. Mary's Choir Team App")).toBeVisible();
     await expect(page.getByText('English & Malayalam Choirs')).toBeVisible();
-    await expect(page.getByText('Reserved Space • Launching Soon')).toBeVisible();
+    await expect(page.getByText('Launching Soon', { exact: true })).toBeVisible();
+
+    // Verify reading cards link directly to Ephphatha with ?ref= deep-link
+    await page.goto('/liturgy');
+    const ephphathaReadingLinks = page.locator('a[href*="stmarys-hub.github.io/Ephphatha/?ref="]');
+    await expect(ephphathaReadingLinks).toHaveCount(4);
 
     // Verify Curated Gallery on Home + Full 11-Photo Gallery on /gallery + Holy Matrimony on /worship
     await page.goto('/');

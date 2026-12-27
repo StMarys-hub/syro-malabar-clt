@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { buildEphphathaReadingUrl } from '../../lib/ephphathaLink';
 import {
   ALL_LITURGICAL_DAYS,
   getCharlotteDateIso,
@@ -387,11 +388,16 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
             </div>
           )}
 
-          {/* 4-Part Syro-Malabar Qurbana Bible Readings */}
+          {/* 4-Part Syro-Malabar Qurbana Bible Readings (Deep-linked to Ephphatha) */}
           <div className="mt-6">
-            <h4 className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
-              Holy Qurbana Lectionary Readings
-            </h4>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+                Holy Qurbana Lectionary Readings
+              </h4>
+              <span className="text-xs font-medium text-[#475569]">
+                Tap any reading to open verses in Ephphatha (EN &amp; ML)
+              </span>
+            </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {[
                 selectedDay.readings.old_testament_1,
@@ -401,22 +407,32 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
               ].map((r, idx) => {
                 const isGospel = idx === 3;
                 return (
-                  <div
+                  <a
                     key={r.label}
-                    className={`rounded-xl border p-4 ${
+                    href={buildEphphathaReadingUrl(r.reference, r.label)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Read ${r.label}: ${r.reference} in Ephphatha Bible app`}
+                    className={`group flex flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5 hover:border-[#1E3A5F] hover:shadow-sm ${
                       isGospel
                         ? 'border-[#C49A45] bg-[#FEF9E7]/80'
                         : 'border-[#E3DCD2] bg-[#FAF8F5]'
                     }`}
                   >
-                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A5616]">
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{r.label}</span>
+                    <div>
+                      <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A5616]">
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{r.label}</span>
+                      </p>
+                      <p className="mt-1.5 font-serif text-lg font-bold text-[#1E3A5F] group-hover:text-[#235789]">
+                        {r.reference}
+                      </p>
+                    </div>
+                    <p className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#235789] group-hover:text-[#1E3A5F]">
+                      <span>Read in Ephphatha</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </p>
-                    <p className="mt-1.5 font-serif text-lg font-bold text-[#1E3A5F]">
-                      {r.reference}
-                    </p>
-                  </div>
+                  </a>
                 );
               })}
             </div>

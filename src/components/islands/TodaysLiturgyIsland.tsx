@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Calendar } from 'lucide-react';
+import { BookOpen, Calendar, ExternalLink } from 'lucide-react';
+import { buildEphphathaReadingUrl } from '../../lib/ephphathaLink';
 import { getCharlotteDateIso, getSeasonMeta } from '../../lib/liturgySeasons';
 import type { LiturgicalDay } from '../../types/parish';
 import MarThomaCrossIcon from '../ui/MarThomaCrossIcon';
@@ -95,30 +96,40 @@ export default function TodaysLiturgyIsland({
           </span>
         </div>
 
-        {/* 4-Part Syro-Malabar Qurbana Readings */}
-        <dl className="mt-5 grid gap-2.5 border-t border-[#E3DCD2] pt-4 sm:grid-cols-2">
+        {/* 4-Part Syro-Malabar Qurbana Readings (Tap to Open in Ephphatha) */}
+        <div className="mt-5 grid gap-2.5 border-t border-[#E3DCD2] pt-4 sm:grid-cols-2">
           {readingRows.map((item, idx) => {
             const isGospel = idx === 3;
             return (
-              <div
+              <a
                 key={item.label}
-                className={`rounded-xl border p-3 ${
+                href={buildEphphathaReadingUrl(item.reference, item.label)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Read ${item.label}: ${item.reference} in Ephphatha Bible app`}
+                className={`group flex flex-col justify-between rounded-xl border p-3 transition hover:border-[#1E3A5F] hover:shadow-xs ${
                   isGospel
                     ? 'border-[#C49A45]/60 bg-[#FEF9E7]/70'
                     : 'border-[#E3DCD2] bg-[#FAF8F5]'
                 }`}
               >
-                <dt className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#7A5616]">
-                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </dt>
-                <dd className="mt-1 font-serif text-base font-bold text-[#1E3A5F]">
-                  {item.reference}
-                </dd>
-              </div>
+                <div>
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#7A5616]">
+                    <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </span>
+                  <span className="mt-1 block font-serif text-base font-bold text-[#1E3A5F] group-hover:text-[#235789]">
+                    {item.reference}
+                  </span>
+                </div>
+                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#235789] group-hover:text-[#1E3A5F]">
+                  <span>Read in Ephphatha</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </span>
+              </a>
             );
           })}
-        </dl>
+        </div>
       </div>
 
       <div className="mt-5 flex items-center justify-between border-t border-[#E3DCD2] pt-4">
