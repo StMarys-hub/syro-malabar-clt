@@ -1,7 +1,7 @@
 {
   "year": 2026,
   "tradition": "Syro-Malabar Catholic Church (East Syriac Rite)",
-  "generated_at": "2026-12-26T20:35:37Z",
+  "generated_at": "2026-12-27T02:06:31Z",
   "seasons": [
     {
       "id": "subara",
@@ -6307,7 +6307,7 @@
       "liturgical_title_en": "Sts. Peter and Paul, Apostles",
       "liturgical_title_ml": "വി. പത്രോസ്-പൗലോസ് ശ്ലീഹന്മാർ",
       "rank": "solemnity",
-      "is_day_of_obligation": false,
+      "is_day_of_obligation": true,
       "fasting_observance": "none",
       "fasting_label_en": "No Fast",
       "feasts": [
@@ -10055,32 +10055,37 @@
       "season_name_en": "Eliya–Sliba–Muse (Elijah–Cross–Moses)",
       "season_name_ml": "ഏലിയാ-സ്ലീവാ-മൂശ",
       "week_number": 7,
-      "liturgical_title_en": "Friday of the Seventh Week of Eliya–Sliba–Muse (Elijah–Cross–Moses)",
-      "liturgical_title_ml": "ഏലിയാ-സ്ലീവാ-മൂശ — ഏഴാം ആഴ്ചയിലെ വെള്ളി",
-      "rank": "feria",
+      "liturgical_title_en": "Bl. Augustine Thevarparampil (Kunjachan)",
+      "liturgical_title_ml": "വാഴ്ത്തപ്പെട്ട കുഞ്ഞച്ചൻ",
+      "rank": "memorial",
       "is_day_of_obligation": false,
       "fasting_observance": "friday_abstinence",
       "fasting_label_en": "Friday Abstinence",
-      "feasts": [],
+      "feasts": [
+        {
+          "name_en": "Bl. Augustine Thevarparampil (Kunjachan)",
+          "name_ml": "വാഴ്ത്തപ്പെട്ട കുഞ്ഞച്ചൻ"
+        }
+      ],
       "readings": {
         "old_testament_1": {
           "label": "Law / Old Testament I",
-          "reference": "Numbers 21:4–9"
+          "reference": "Leviticus 19:9–18"
         },
         "old_testament_2": {
           "label": "Prophets / Old Testament II",
-          "reference": "Zechariah 12:10"
+          "reference": "Isaiah 42:1–7"
         },
         "epistle": {
           "label": "Apostle (Shliha)",
-          "reference": "Colossians 1:15–20"
+          "reference": "1 Corinthians 1:26–31"
         },
         "gospel": {
           "label": "Holy Gospel (Ewangelion)",
-          "reference": "John 12:24–32"
+          "reference": "Luke 4:16–21"
         }
       },
-      "liturgical_notes": "Syro-Malabar Ferial Qurbana Lectionary — Eliya–Sliba–Muse (Elijah–Cross–Moses) (Week 7)."
+      "liturgical_notes": "Memorial of Bl. Augustine Thevarparampil (Kunjachan), Apostle of the Marginalized."
     },
     {
       "date": "2026-10-17",
@@ -12217,37 +12222,32 @@
       "season_name_en": "Subara (Annunciation)",
       "season_name_ml": "സുബാറ (മംഗളവാർത്താക്കാലം)",
       "week_number": 3,
-      "liturgical_title_en": "Bl. Augustine Thevarparampil (Kunjachan)",
-      "liturgical_title_ml": "വാഴ്ത്തപ്പെട്ട കുഞ്ഞച്ചൻ",
-      "rank": "memorial",
+      "liturgical_title_en": "Friday of the Third Week of Subara (Annunciation)",
+      "liturgical_title_ml": "സുബാറ (മംഗളവാർത്താക്കാലം) — മൂന്നാം ആഴ്ചയിലെ വെള്ളി",
+      "rank": "feria",
       "is_day_of_obligation": false,
       "fasting_observance": "advent_fast",
       "fasting_label_en": "25-Day Nativity Fast (Irupathianchu Nombu)",
-      "feasts": [
-        {
-          "name_en": "Bl. Augustine Thevarparampil (Kunjachan)",
-          "name_ml": "വാഴ്ത്തപ്പെട്ട കുഞ്ഞച്ചൻ"
-        }
-      ],
+      "feasts": [],
       "readings": {
         "old_testament_1": {
           "label": "Law / Old Testament I",
-          "reference": "Leviticus 19:9–18"
+          "reference": "Judges 13:2–7"
         },
         "old_testament_2": {
           "label": "Prophets / Old Testament II",
-          "reference": "Isaiah 42:1–7"
+          "reference": "Isaiah 45:8"
         },
         "epistle": {
           "label": "Apostle (Shliha)",
-          "reference": "1 Corinthians 1:26–31"
+          "reference": "Philippians 1:3–11"
         },
         "gospel": {
           "label": "Holy Gospel (Ewangelion)",
-          "reference": "Luke 4:16–21"
+          "reference": "Luke 1:46–56"
         }
       },
-      "liturgical_notes": "Memorial of Bl. Augustine Thevarparampil (Kunjachan), Apostle of the Marginalized."
+      "liturgical_notes": "Syro-Malabar Ferial Qurbana Lectionary — Subara (Annunciation) (Week 3)."
     },
     {
       "date": "2026-12-19",

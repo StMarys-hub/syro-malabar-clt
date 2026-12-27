@@ -324,7 +324,7 @@ export const LITURGICAL_BOOK_GROUPS = [
     ],
   },
   {
-    category: 'Novenas & Marian Devotions',
+    category: 'Novenas, Holy Week & Seasonal Booklets',
     items: [
       {
         title: 'St. Alphonsa Novena (Malayalam)',
@@ -337,84 +337,19 @@ export const LITURGICAL_BOOK_GROUPS = [
         url: 'https://syromalabarphila.org/wp-content/uploads/2020/08/VELANKANNI-MATHA-NOVENA_FINAL-2020.pdf',
       },
       {
-        title: 'Vanakkamasam (Month of May Marian Prayers)',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Parishudha-Deivamathavinte-Vanakkamaasam-full-pdf.pdf',
-      },
-    ],
-  },
-  {
-    category: 'Holy Week (Oshana, Pesaha, Passion Friday & Easter)',
-    items: [
-      {
-        title: 'Oshana (Palm Sunday) Prayers — Malayalam',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Osana-Prayers-in-Malayalam.pdf',
-      },
-      {
-        title: 'Palm Sunday Prayers — English',
-        lang: 'English',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Palm-Sunday-Prayers.pdf',
-      },
-      {
-        title: 'Pesaha (Holy Thursday) Prayers — Malayalam',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Pesaha-Prayers-in-Malayalam.pdf',
-      },
-      {
-        title: 'Holy Thursday Prayers — English',
+        title: 'Holy Thursday (Pesaha) Prayers — English',
         lang: 'English',
         url: 'https://syromalabarphila.org/wp-content/uploads/2020/03/Holy-Thursday-Prayers.pdf',
       },
       {
-        title: 'Passion Friday (Good Friday) Prayers — Malayalam',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Good-Friday-Prayers-in-Malayalam.pdf',
-      },
-      {
-        title: 'Good Friday Prayers — English',
-        lang: 'English',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Good-Friday-Prayers.pdf',
-      },
-      {
-        title: 'Great Saturday Prayers — Malayalam',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Holy-Saturday-Prayers-in-Malayalam.pdf',
-      },
-      {
-        title: 'Holy Saturday Prayers — English',
-        lang: 'English',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Holy-Saturday-Prayers.pdf',
-      },
-      {
-        title: 'Easter Vigil Prayers — Malayalam',
+        title: 'Easter Vigil (Qyamta) Prayers — Malayalam',
         lang: 'Malayalam',
         url: 'https://syromalabarphila.org/wp-content/uploads/2020/03/Easter-Prayers-in-Malayalam.pdf',
       },
       {
-        title: 'Easter Vigil Prayers — English',
-        lang: 'English',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Easter-Prayers.pdf',
-      },
-    ],
-  },
-  {
-    category: 'Seasonal & Year-End Prayer Booklets',
-    items: [
-      {
-        title: 'Christmas Prayer Booklet',
+        title: 'Christmas (Yalda) Prayer Booklet',
         lang: 'Bilingual',
         url: 'https://syromalabarphila.org/wp-content/uploads/2020/12/Christmas-Booklet-2014-Final.pdf',
-      },
-      {
-        title: 'Year-End Thanksgiving Prayer Book',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/Year-End-Prayer.pdf',
-      },
-      {
-        title: 'New Year Prayer Book',
-        lang: 'Malayalam',
-        url: 'https://stmarysyroclt.org/wp-content/uploads/2022/05/New-Year-Prayer2.pdf',
       },
     ],
   },
