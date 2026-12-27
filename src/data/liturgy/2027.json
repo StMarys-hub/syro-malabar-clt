@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "tradition": "Syro-Malabar Catholic Church (East Syriac Rite)",
-  "generated_at": "2026-12-27T23:16:15Z",
+  "generated_at": "2026-12-27T23:26:05Z",
   "source_summary": "Official Syro-Malabar Liturgical Calendar (First Set) — 365 direct Panchangam days, 0 official First-Set cycle days.",
   "seasons": [
     {
@@ -125,7 +125,7 @@
           "theme": "Insight on God's will"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:27–31",
           "theme": "Sight for the blind"
         }
@@ -155,7 +155,7 @@
               "full_reference": "Gal 5:1-6 + Phil 2:5-11"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 1:18–25; Luke 2:21",
               "theme": "He was named Jesus."
             }
@@ -182,7 +182,7 @@
               "full_reference": "16:1-27"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:39–45",
               "full_reference": "Lk 1:26-55 + Mt 1:1-16, 18-25"
             }
@@ -208,7 +208,7 @@
               "theme": "Be new creation."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 6:2",
               "theme": "5-34 Trust in God."
             }
@@ -242,7 +242,7 @@
           "theme": "Abide in Him."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:19–29",
           "theme": "There is someone among you whom you do not know."
         }
@@ -271,7 +271,7 @@
               "theme": "Live according to God’s will."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:1–12",
               "theme": "True happiness of the followers of Christ."
             }
@@ -315,7 +315,7 @@
           "theme": "The Lord knows those who are His."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:21–35",
           "theme": "Presentation of our Lord in the temple.",
           "full_reference": "2:21-52"
@@ -346,7 +346,7 @@
           "theme": "Charisms for the building up of the body of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:16–21",
           "theme": "Lay up treasures in heaven."
         }
@@ -376,7 +376,7 @@
           "theme": "Bear one another’s burdens."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:41–52",
           "theme": "The boy Jesus in the temple."
         }
@@ -424,7 +424,7 @@
           "full_reference": "2:11-3:7"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 3:13–17",
           "theme": "Baptism of Jesus.",
           "full_reference": "3:1-17"
@@ -455,7 +455,7 @@
           "theme": "Wisdom of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 7:11–17",
           "theme": "The rise of a great prophet among us."
         }
@@ -498,7 +498,7 @@
           "full_reference": "2:19-3:21"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 6:14–29",
           "theme": "Martyrdom of Saint John the Baptist."
         }
@@ -528,7 +528,7 @@
           "theme": "The gentiles obtained righteousness by faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 10:31–39",
           "theme": "The Son of God whom the Father sent into the world."
         }
@@ -569,7 +569,7 @@
           "full_reference": "3:1-4:7"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:14–18",
           "theme": "Grace and Truth came through Jesus Christ.",
           "full_reference": "1:1-28"
@@ -600,7 +600,7 @@
           "theme": "When you come together as a church, there should not be divisions among you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 17:20–26",
           "theme": "That all of them may be one."
         }
@@ -630,7 +630,7 @@
           "theme": "One body with many members."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 15:1–10",
           "theme": "Abide in my love."
         }
@@ -660,7 +660,7 @@
           "theme": "One in Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 21:15–19",
           "theme": "Feed my sheep."
         }
@@ -695,7 +695,7 @@
           "theme": "Entrust all the anxieties to God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:35–41",
           "theme": "Jesus has power over the wind and the sea."
         }
@@ -714,7 +714,7 @@
               "theme": "Whosoever believes in Him shall not be ashamed."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 10:31–39",
               "theme": "Jesus, the Son of God."
             }
@@ -756,7 +756,7 @@
           "full_reference": "2 Cor 10:1-7, 11:21-31"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 16:13–19",
           "full_reference": "Mt 16:13-19 + Jn 21:15-19"
         }
@@ -786,7 +786,7 @@
           "theme": "Faith and proclamation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 1:21–28",
           "theme": "Teaching with authority."
         }
@@ -827,7 +827,7 @@
           "full_reference": "3:14-4:10"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:29–34",
           "theme": "The Lamb of God, who takes away the sin of the world.",
           "full_reference": "1:29-42"
@@ -884,7 +884,7 @@
           "full_reference": "2:1-3:10"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:23–35",
           "theme": "Forgive your brother from your heart."
         }
@@ -903,7 +903,7 @@
               "theme": "Exhortation for unity."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 17:6–11",
               "theme": "Let they may be one."
             }
@@ -919,7 +919,7 @@
               "theme": "Overcome the world"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 12:4–12",
               "theme": "Bear witness to the Lord, without fear."
             }
@@ -969,7 +969,7 @@
           "full_reference": "12:1-21"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 18:9–14",
           "theme": "Pray with repentance.",
           "full_reference": "18:2-14"
@@ -989,7 +989,7 @@
               "theme": "Christ’s minister to the gentiles"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 17:6–11",
               "theme": "That they may be one, as We are."
             }
@@ -1044,7 +1044,7 @@
           "full_reference": "9:14-10:17"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:1–4",
           "theme": "God remunerates for the good deeds.",
           "full_reference": "6:1-18"
@@ -1064,7 +1064,7 @@
               "theme": "The faithful servants of the Messiah."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 12:27–33",
               "theme": "Father, may Your Name be glorified."
             }
@@ -1090,7 +1090,7 @@
               "theme": "Join with Jesus Christ in suffering, like a good soldier of Him."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:24–33",
               "theme": "Bear witness without fear."
             }
@@ -1134,7 +1134,7 @@
           "theme": "Joy of the apostle."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 15:1–10",
           "theme": "Joy in the heaven about the repentants."
         }
@@ -1153,7 +1153,7 @@
               "theme": "Run for the sake of the imperishable"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 10:17–22",
               "theme": "Sell everything you have and give to the poor"
             }
@@ -1193,7 +1193,7 @@
           "full_reference": "1 Cor 4:9-16 + 2 Cor 1:8-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:1–15",
           "theme": "Jesus sends out the Apostles.",
           "full_reference": "9:35-10:15"
@@ -1229,7 +1229,7 @@
           "theme": "Striving for the faith of the Gospel."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:21–28",
           "theme": "Faith of the Canaanite woman."
         }
@@ -1248,7 +1248,7 @@
               "theme": "Paul preached Christ to the Gentiles."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 15:9–17",
               "theme": "Remain in My love."
             }
@@ -1288,7 +1288,7 @@
           "full_reference": "7:18-28"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 2:1–11",
           "theme": "Jesus’ glory is revealed at Cana.",
           "full_reference": "1:43- 2:11"
@@ -1324,7 +1324,7 @@
           "theme": "Believe in Jesus Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 5:12–16",
           "theme": "I am willing, be cleansed."
         }
@@ -1353,7 +1353,7 @@
               "theme": "Jesus appears to one who is untimely born."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 20:1–16",
               "theme": "The workers in the vineyard."
             }
@@ -1387,7 +1387,7 @@
           "theme": "The rest that God promised."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 4:22–30",
           "theme": "The Rejection of prophet at hometown."
         }
@@ -1416,7 +1416,7 @@
               "theme": "Fight for faith."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 16:24–27",
               "theme": "Disciple of Christ should suffer."
             }
@@ -1445,7 +1445,7 @@
           "theme": "0 There is only the gospel of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 10:1–6",
           "theme": "He calls his own sheep by name."
         }
@@ -1485,7 +1485,7 @@
           "theme": "Those who pray will get wisdom."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "1 Corinthians 1:18–25",
           "theme": "Folly of the Cross."
         }
@@ -1538,7 +1538,7 @@
           "full_reference": "3:18-4:18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 23:34–39",
           "full_reference": "11: 20-30 + 23:29-39"
         }
@@ -1568,7 +1568,7 @@
               "full_reference": "2:8-19 + 4:1-8, 14-18"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:1–12",
               "theme": "Blessed are those who are persecuted for righteousness.",
               "full_reference": "4:23-5:19"
@@ -1597,7 +1597,7 @@
               "full_reference": "13:1-9, 16-21"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 16:24–28",
               "full_reference": "16:24-17:9"
             }
@@ -1624,7 +1624,7 @@
               "full_reference": "10:3-18"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 25:14–23",
               "full_reference": "24:45-47 + 25:14-23"
             }
@@ -1662,7 +1662,7 @@
           "theme": "Those who are born of God do not sin."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:39–47",
           "theme": "One who is from God listens to the Word of God."
         }
@@ -1681,7 +1681,7 @@
               "theme": "Jesus is our peace."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:27–31",
               "theme": "The peace given by Jesus."
             }
@@ -1697,7 +1697,7 @@
               "theme": "Do whatever you have heard from me."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 18:1–5",
               "theme": "Welcome children in My Name."
             }
@@ -1738,7 +1738,7 @@
           "full_reference": "6:9-7:3"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 3:14–21",
           "theme": "The Light has come to the world that the world might be saved through Him.",
           "full_reference": "3:1-21"
@@ -1769,7 +1769,7 @@
           "theme": "Law and Faith"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:41–47",
           "theme": "Love and Faith"
         }
@@ -1808,7 +1808,7 @@
           "theme": "Love one another."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 3:7–12",
           "theme": "Jesus healed many."
         }
@@ -1837,7 +1837,7 @@
               "theme": "Christ, the fulfillment of law."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 2:22–38",
               "theme": "Presentation of our Lord in the temple."
             }
@@ -1866,7 +1866,7 @@
           "theme": "In Christ, the whole fullness of deity dwells bodily."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 12:15",
           "theme": "b -21 Christ, God’s chosen servant."
         }
@@ -1901,7 +1901,7 @@
           "theme": "Fight against the evil"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 9:33–37",
           "theme": "First one, the servant of all."
         }
@@ -1920,7 +1920,7 @@
               "theme": "I became all things to all men."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 15:18–25",
               "theme": "The world will hate you because of me."
             }
@@ -1961,7 +1961,7 @@
           "full_reference": "15:34-57"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 25:31–40",
           "theme": "Crown of justice to those who do good.",
           "full_reference": "25:31-46"
@@ -1992,7 +1992,7 @@
           "theme": "The fire will test what sort of work each has done."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:14–23",
           "theme": "Actions by the Spirit of God."
         }
@@ -2040,7 +2040,7 @@
           "full_reference": "4:17-5:4, 15-21"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 4:1–11",
           "theme": "Jesus overcomes temptation through fasting.",
           "full_reference": "3:16-4:11"
@@ -2087,7 +2087,7 @@
           "full_reference": "1:1-25"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:17–26",
           "theme": "Reconciliation with brothers and sisters.",
           "full_reference": "5:17-37"
@@ -2130,7 +2130,7 @@
           "full_reference": "1:28-2: 6"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:38–42",
           "theme": "Love generously.",
           "full_reference": "5:38-48"
@@ -2172,7 +2172,7 @@
           "full_reference": "2:7-27"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:5–8",
           "theme": "Power of the secret prayer.",
           "full_reference": "6:1-18"
@@ -2220,7 +2220,7 @@
           "full_reference": "2:28-3:26"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:25–34",
           "theme": "Depend on the divine providence.",
           "full_reference": "6:19-34"
@@ -2240,7 +2240,7 @@
               "theme": "The woman clothed with the sun."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 2:1–11",
               "theme": "Do whatever He tells you."
             }
@@ -2281,7 +2281,7 @@
           "full_reference": "3:31-4:25"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:1–6",
           "theme": "Do not judge.",
           "full_reference": "7:1-14"
@@ -2312,7 +2312,7 @@
           "theme": "Those who believed are justified."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:9–15",
           "theme": "The prayer taught by Christ.",
           "full_reference": "6: 5-15"
@@ -2354,7 +2354,7 @@
           "full_reference": "6:1-23"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:21–27",
           "theme": "The true disciple.",
           "full_reference": "7:15-27"
@@ -2385,7 +2385,7 @@
           "theme": "Laws of Christian life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 7:14–23",
           "theme": "Internal and external holiness."
         }
@@ -2415,7 +2415,7 @@
           "theme": "Glory that is to be revealed."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:7–12",
           "theme": "The power of prayer."
         }
@@ -2445,7 +2445,7 @@
           "theme": "Eternal life is the gift of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:1–8",
           "theme": "Jesus heals the paralyzed."
         }
@@ -2475,7 +2475,7 @@
           "theme": "Justice and fidelity of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:33–37",
           "theme": "Do not swear."
         }
@@ -2517,7 +2517,7 @@
           "full_reference": "7:1-13"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 11:27–33",
           "theme": "Authority of Jesus.",
           "full_reference": "11:27-33 + 12:1-12"
@@ -2548,7 +2548,7 @@
           "theme": "Keep away from immorality."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 11:16–19",
           "theme": "Unrepentant attitude."
         }
@@ -2589,7 +2589,7 @@
           "theme": "Who will rescue me from evil?"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 20:17–28",
           "theme": "Call to discipleship is to participate in the sufferings."
         }
@@ -2619,7 +2619,7 @@
           "theme": "Serve in the novelty of the spirit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:28–34",
           "theme": "Commandment of love."
         }
@@ -2654,7 +2654,7 @@
           "theme": "Those who stand may not fall."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:29–36",
           "theme": "Always be watchful."
         }
@@ -2683,7 +2683,7 @@
               "theme": "We are servants of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 11:43–52",
               "theme": "Prophets will be persecuted."
             }
@@ -2712,7 +2712,7 @@
           "theme": "Do not repay evil for evil, but repay with  a blessing."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:43–48",
           "theme": "Love your enemies."
         }
@@ -2751,7 +2751,7 @@
           "theme": "Reward from the Lord according to the deed."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:35–40",
           "theme": "Jesus criticizes the scribes."
         }
@@ -2780,7 +2780,7 @@
               "theme": "Afflicted and persecuted for Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–25",
               "theme": "Bear witness to the Gospel."
             }
@@ -2821,7 +2821,7 @@
           "full_reference": "7:25-8:11"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:18–27",
           "theme": "God, the Lord of the living.",
           "full_reference": "12:13-44"
@@ -2852,7 +2852,7 @@
           "theme": "The evils that are to be renounced."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:28–32",
           "theme": "The Kingdom of God is for the one who repents."
         }
@@ -2895,7 +2895,7 @@
           "full_reference": "8:12-21"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:33–44",
           "theme": "Those who reject the Son of Man.",
           "full_reference": "21:23-46"
@@ -2936,7 +2936,7 @@
           "theme": "Election of Israel."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:1–18",
           "theme": "Miracle at Beth-zatha"
         }
@@ -2979,7 +2979,7 @@
           "full_reference": "9:14-29"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:19–23",
           "theme": "All may honour the Son.",
           "full_reference": "5:19-47"
@@ -3020,7 +3020,7 @@
           "full_reference": "9: 30-10: 17"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:60–69",
           "theme": "Words of eternal life are with you.",
           "full_reference": "6: 51-69"
@@ -3063,7 +3063,7 @@
           "full_reference": "10:17- 11:12"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:1–13",
           "theme": "Feast of Tents."
         }
@@ -3104,7 +3104,7 @@
           "theme": "Renovation of Israel."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:25–31",
           "theme": "Christ sent by God.",
           "full_reference": "7: 14-36"
@@ -3135,7 +3135,7 @@
           "theme": "All authorities are from God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:45–53",
           "theme": "Unbelief of the authorities."
         }
@@ -3177,7 +3177,7 @@
           "full_reference": "12:1-21"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:37–39, 8:12–20",
           "theme": "Jesus, the living water and light of the world.",
           "full_reference": "7:37-52 + 8:12-20"
@@ -3208,7 +3208,7 @@
           "theme": "Substance belongs to Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 18:18–25",
           "theme": "Sell and give to the poor."
         }
@@ -3238,7 +3238,7 @@
           "theme": "Service of the ministry."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:33–37",
           "theme": "Be good neighbor."
         }
@@ -3268,7 +3268,7 @@
           "theme": "The end of those who walk away from God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:1–11",
           "theme": "Do not sin again."
         }
@@ -3298,7 +3298,7 @@
           "theme": "Duties of a real minister."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 18:31–34",
           "theme": "Glory through passion."
         }
@@ -3341,7 +3341,7 @@
           "full_reference": "13: 1-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:49–59",
           "theme": "I am before Abraham.",
           "full_reference": "8: 31-59"
@@ -3372,7 +3372,7 @@
           "theme": "Love is great of all."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 10:1–12",
           "theme": "What God has joined together, let no one separate."
         }
@@ -3414,7 +3414,7 @@
           "theme": "Do not be a scandal to your brother."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 10:11–18",
           "theme": "Shepherd lays down his for the sheep.",
           "full_reference": "9:39-10:21"
@@ -3445,7 +3445,7 @@
           "theme": "Foster faith and unity."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:44–50",
           "theme": "Those who believe do not dwell in darkness."
         }
@@ -3475,7 +3475,7 @@
           "theme": "Warning to those who live without God’s fear."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 13:31–35",
           "theme": "Lamentation over Jerusalem"
         }
@@ -3505,7 +3505,7 @@
           "theme": "Those who hate the brother dwell in darkness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:15–20",
           "theme": "Correct each other."
         }
@@ -3540,7 +3540,7 @@
           "theme": "May your behavior be good."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 3:8–11",
           "theme": "Produce the fruits of repentance."
         }
@@ -3569,7 +3569,7 @@
               "theme": "Get away from idol worship."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:23–28",
               "theme": "Bear witness without fear."
             }
@@ -3622,7 +3622,7 @@
           "full_reference": "15:1-13"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 11:38–45",
           "theme": "Lord raises Lazarus to life.",
           "full_reference": "11:1-45"
@@ -3654,7 +3654,7 @@
               "full_reference": "10:3-18"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 1:18–25",
               "theme": "Joseph, the Just."
             }
@@ -3683,7 +3683,7 @@
           "theme": "Endure the persecutions with perseverance."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:1–8",
           "theme": "Mary anoints Jesus at Bethania."
         }
@@ -3729,7 +3729,7 @@
           "theme": "You have been grafted into a cultivated olive tree."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:1–17",
           "theme": "Jesus’ triumphal entry into Jerusalem.",
           "full_reference": "20:29-21:22"
@@ -3759,7 +3759,7 @@
               "theme": "You have received me as Christ Jesus"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 19:28–40",
               "theme": "Jesus’ Triumphal entry into Jerusalem"
             }
@@ -3800,7 +3800,7 @@
           "full_reference": "1: 1-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 11:47–57",
           "theme": "Plot to kill Jesus.",
           "full_reference": "11: 47-12:11"
@@ -3842,7 +3842,7 @@
           "full_reference": "4:14-6: 8"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:20–26",
           "theme": "Wheat should fall down and decay.",
           "full_reference": "12:12-43"
@@ -3885,7 +3885,7 @@
           "full_reference": "9:11-28"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:27–33",
           "theme": "Son of man should be lifted up."
         }
@@ -3934,7 +3934,7 @@
           "theme": "The Institution of the Lord’s Supper."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 13:1–14; Matthew 26:26–30",
           "theme": "Washing of the feet and Institution of Holy Qurbana."
         }
@@ -3979,7 +3979,7 @@
           "theme": "Christ died for the sinners."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 22:63–23:12; Matthew 27:19; Luke 23:13–23; Matthew 27:24–25"
         }
       },
@@ -4018,7 +4018,7 @@
           "theme": "Jonah in the belly of fish for three days and three nights."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Romans 6:3–11",
           "theme": "We are united with Christ in His death and resurrection."
         }
@@ -4047,7 +4047,7 @@
               "theme": "Jonah in the belly of the fish."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Hebrews 6:1–8",
               "theme": "Baptism, Imposition of hands, Resurrection and Eternal Judgement."
             }
@@ -4096,7 +4096,7 @@
           "full_reference": "5:20-6:23"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 28:1–6",
           "theme": "Resurrection of Christ."
         }
@@ -4125,7 +4125,7 @@
               "theme": "God raised him up"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 20:1–10",
               "theme": "The empty tomb"
             }
@@ -4152,7 +4152,7 @@
               "full_reference": "5:20-6:23"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 20:1–18",
               "theme": "The empty tomb"
             }
@@ -4193,7 +4193,7 @@
           "theme": "Justification through faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 14:18–28",
           "theme": "Jesus promises the Holy Spirit.",
           "full_reference": "14:18-15:5"
@@ -4235,7 +4235,7 @@
           "full_reference": "15:1-19"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 24:13–27",
           "theme": "The walk to Emmaus.",
           "full_reference": "24:13-35"
@@ -4277,7 +4277,7 @@
           "full_reference": "4:1-16"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 15:1–10",
           "theme": "Abide in Christ.",
           "full_reference": "15:1-25"
@@ -4319,7 +4319,7 @@
           "full_reference": "2:8-3:4"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:1–15",
           "theme": "Jesus sends His twelve disciples"
         }
@@ -4362,7 +4362,7 @@
           "full_reference": "11:3-10, 32-12:2"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:26–33",
           "full_reference": "10:16-33"
         }
@@ -4392,7 +4392,7 @@
           "theme": "Glory to us along with Him."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 16:1–8",
           "theme": "Resurrection of Christ."
         }
@@ -4439,7 +4439,7 @@
           "full_reference": "1:1-20"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 20:19–29",
           "theme": "Thomas, the apostle professes his faith in Jesus.",
           "full_reference": "20:19-31"
@@ -4475,7 +4475,7 @@
           "theme": "Live in harmony."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 24:28–35",
           "theme": "Disciples recognize the risen Christ"
         }
@@ -4505,7 +4505,7 @@
               "full_reference": "1:1-13 + 2:16-18"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:26–38",
               "theme": "The birth of Jesus foretold."
             }
@@ -4534,7 +4534,7 @@
           "theme": "Saul preaches the risen Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:41–47",
           "theme": "Writings of Moses about Christ."
         }
@@ -4564,7 +4564,7 @@
           "theme": "Love activated through faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 7:31–37",
           "theme": "Jesus cures a deaf man."
         }
@@ -4594,7 +4594,7 @@
           "theme": "Privilege of believing in Christ and suffering for Him."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:21–28",
           "theme": "Faith of the Canaanite woman."
         }
@@ -4624,7 +4624,7 @@
           "theme": "Folly of the Cross."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:1–9",
           "theme": "Parable of the sower."
         }
@@ -4654,7 +4654,7 @@
           "theme": "Let the peace of Christ rule in your hearts."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 24:36–43",
           "theme": "Jesus appears to His disciples."
         }
@@ -4695,7 +4695,7 @@
           "full_reference": "1:1-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 14:1–14",
           "theme": "Jesus, the Way to the Father."
         }
@@ -4725,7 +4725,7 @@
           "theme": "Wait for the coming of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 25:1–13",
           "theme": "Be prepared to receive the Bridegroom."
         }
@@ -4755,7 +4755,7 @@
           "theme": "Do good always."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:13–20",
           "theme": "Produce good fruits."
         }
@@ -4785,7 +4785,7 @@
           "theme": "Life is Christ and death is profit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 8:1–4",
           "theme": "Jesus cleanses a leper."
         }
@@ -4814,7 +4814,7 @@
           "reference": "2 Corinthians 8:1–11"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:35–41",
           "theme": "Jesus calms the sea."
         }
@@ -4844,7 +4844,7 @@
           "theme": "Make happy others."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:6–11",
           "theme": "Do good on Sabbath."
         }
@@ -4873,7 +4873,7 @@
           "reference": "James 2:14–17"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:46–49"
         }
       },
@@ -4918,7 +4918,7 @@
           "full_reference": "1:15-2:7"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 16:16–24",
           "theme": "Your sadness will turn into gladness.",
           "full_reference": "16:16-33"
@@ -4948,7 +4948,7 @@
               "theme": "Jesus Christ is within you."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 28:16–20",
               "theme": "I will be with you till the end of the world."
             }
@@ -4977,7 +4977,7 @@
           "theme": "Obey the commandments."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 20:9–16",
           "theme": "The parable of the wicked tenants."
         }
@@ -5007,7 +5007,7 @@
           "theme": "Secure the future life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 19:23–30",
           "theme": "Everything is possible to God."
         }
@@ -5037,7 +5037,7 @@
           "theme": "Priest in the order of Melchizedek."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:30–38",
           "theme": "Those who fulfill the will of God."
         }
@@ -5067,7 +5067,7 @@
           "theme": "Beware of false prophets."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:1–9",
           "theme": "Dedication of heart is important."
         }
@@ -5102,7 +5102,7 @@
           "theme": "Christ will shine upon you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 6:35–44",
           "theme": "Five loaves and two fishes."
         }
@@ -5141,7 +5141,7 @@
           "theme": "Behave with maturity."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 6:1–6",
           "theme": "Jesus is rejected in the home town."
         }
@@ -5172,7 +5172,7 @@
               "full_reference": "12:1-14"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:37–42",
               "theme": "Give up life for the sake of Christ.",
               "full_reference": "10:37-42 + 16:24-27 + 19:29-30"
@@ -5199,7 +5199,7 @@
               "theme": "Mark helps Paul in the mission journey."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 16:15–20",
               "theme": "Go and preach the Gospel."
             }
@@ -5240,7 +5240,7 @@
           "full_reference": "10:19-36"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 21:1–14",
           "theme": "The Lord who gives banquet."
         }
@@ -5270,7 +5270,7 @@
           "theme": "Do not be surprised at the fiery ordeal."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:29–32",
           "theme": "Sign of Jona."
         }
@@ -5300,7 +5300,7 @@
           "theme": "Live according to the Word of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:18–22",
           "theme": "Bear fruits according to the given grace."
         }
@@ -5330,7 +5330,7 @@
           "theme": "Put on the new man."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 3:1–8",
           "theme": "Reborn through water and spirit."
         }
@@ -5360,7 +5360,7 @@
           "theme": "Do not go away from the living God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:24–29",
           "theme": "Life giver of all."
         }
@@ -5390,7 +5390,7 @@
           "theme": "Message about the crucified."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:10–20",
           "theme": "Internal and external holiness."
         }
@@ -5429,7 +5429,7 @@
           "theme": "Jesus, the eternal priest."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 15:26–16:4",
           "theme": "Holy Spirit witnesses about Christ."
         }
@@ -5458,7 +5458,7 @@
               "theme": "Do everything in the Name of the Lord."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 13:53–58",
               "theme": "Jesus, son of a carpenter."
             }
@@ -5484,7 +5484,7 @@
               "theme": "Treasure in earthen vessels."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:23–28",
               "theme": "Suffering for Jesus."
             }
@@ -5526,7 +5526,7 @@
           "full_reference": "2:4-22"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 17:20–26",
           "theme": "Let they may all be one.",
           "full_reference": "17:1-26"
@@ -5562,7 +5562,7 @@
           "theme": "Living stones and chosen people."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 23:23–28",
           "theme": "Hypocrisy of Pharisees."
         }
@@ -5591,7 +5591,7 @@
               "theme": "To preach the Good News is the duty of a Christian."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:1–6",
               "theme": "Jesus the Way, the Truth and the Life.",
               "full_reference": "14:1-14"
@@ -5621,7 +5621,7 @@
           "theme": "New heaven and new earth."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 13:32–37",
           "theme": "Keep awake."
         }
@@ -5651,7 +5651,7 @@
           "theme": "Behave like saints."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 15:11–17",
           "theme": "Love each other."
         }
@@ -5703,7 +5703,7 @@
           "full_reference": "1:18-2:15"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 24:44–53",
           "theme": "Ascension of Jesus.",
           "full_reference": "24:36-53"
@@ -5723,7 +5723,7 @@
               "theme": "Word of God abides in you."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 10:13–16",
               "theme": "Kingdom of heaven belongs to children."
             }
@@ -5752,7 +5752,7 @@
           "theme": "Run, aiming what is in front of us."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 3:31–36",
           "theme": "The one who comes from above is above all."
         }
@@ -5782,7 +5782,7 @@
           "theme": "Chance to serve the Lord."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 3:7–12",
           "theme": "Produce the fruit of repentance."
         }
@@ -5823,7 +5823,7 @@
           "full_reference": "1:27-2:11"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 16:14–20",
           "theme": "Go into all the world and preach the Gospel.",
           "full_reference": "16:9-20"
@@ -5854,7 +5854,7 @@
           "theme": "You are the first fruits of salvation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 4:3–15",
           "theme": "Jesus gives the water of life."
         }
@@ -5884,7 +5884,7 @@
           "theme": "Do not be a scandal to the weak."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:13–21",
           "theme": "The parable of the rich fool."
         }
@@ -5914,7 +5914,7 @@
           "theme": "God gives His spirit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 17:1–5",
           "theme": "Knowledge of Christ provides eternal life."
         }
@@ -5944,7 +5944,7 @@
           "theme": "Testimony to the word of life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 14:25–35",
           "theme": "Cost of discipleship."
         }
@@ -5979,7 +5979,7 @@
           "theme": "Eternal life is the promise of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 24:7–14",
           "theme": "Those who endures to the end will be saved."
         }
@@ -6009,7 +6009,7 @@
               "theme": "God who chooses the foolish."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 11:25–30",
               "theme": "Jesus the comfort of the poor and the afflicted."
             }
@@ -6043,7 +6043,7 @@
           "theme": "Woe to me if I do not proclaim the Gospel."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:23–35",
           "theme": "Forgive without any limit."
         }
@@ -6072,7 +6072,7 @@
               "theme": "God does not withdraw His gifts and vocation."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 18:10–14",
               "theme": "The One who came to save the lost and ruined."
             }
@@ -6118,7 +6118,7 @@
           "full_reference": "12:1-27"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 16:5–15",
           "full_reference": "14:15-16, 25-26, 15:26-16:15"
         }
@@ -6148,7 +6148,7 @@
           "theme": "Use of spiritual gifts."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 11:25–30",
           "theme": "Jesus is the comfort for the weary."
         }
@@ -6178,7 +6178,7 @@
           "theme": "Accept the sufferings for the Kingdom of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 20:29–34",
           "theme": "Jesus heals two blind men."
         }
@@ -6208,7 +6208,7 @@
           "theme": "Wait for one other."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:31–35",
           "theme": "Parable of mustard seed and yeast."
         }
@@ -6238,7 +6238,7 @@
           "theme": "The new covenant inscribed in the heart."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 2:13–25",
           "theme": "Jesus is the true temple."
         }
@@ -6284,7 +6284,7 @@
           "full_reference": "12:28-13:13"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 7:11–23",
           "theme": "The blind see and the lame walk.",
           "full_reference": "7:1-23"
@@ -6315,7 +6315,7 @@
           "theme": "We are one body in spirit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:25–29",
           "theme": "Believe in whom He has sent."
         }
@@ -6363,7 +6363,7 @@
           "full_reference": "5:6-6:11"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 7:36–50",
           "theme": "Forgiveness to the sinful women.",
           "full_reference": "7:31-50"
@@ -6393,7 +6393,7 @@
               "theme": "God’s love has been poured through Holy Spirit."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 16:12–15",
               "theme": "Perfection through the Spirit of truth."
             }
@@ -6422,7 +6422,7 @@
           "theme": "Hold true to what you have attained."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 11:17–27",
           "theme": "Jesus, the Life and Resurrection."
         }
@@ -6452,7 +6452,7 @@
           "theme": "The right of the apostle."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:64–71",
           "theme": "Words of eternal life are with You."
         }
@@ -6482,7 +6482,7 @@
           "theme": "Our body is the temple of Holy spirit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:37–44",
           "theme": "Eternal life to those who believe in the Son."
         }
@@ -6524,7 +6524,7 @@
           "full_reference": "10:15-17 + 11:23-30"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:51–59",
           "theme": "This is the life-giving bread from heaven.",
           "full_reference": "6:51-64"
@@ -6555,7 +6555,7 @@
           "theme": "Wisdom of the world is folly to God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:45–50",
           "theme": "Eternal life to those who believe."
         }
@@ -6585,7 +6585,7 @@
           "theme": "Sharing in the Body of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:1–15",
           "theme": "Multiplication of the bread."
         }
@@ -6626,7 +6626,7 @@
           "theme": "Love and faithfulness in marriage."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:25–37",
           "theme": "The love of good Samaritan.",
           "full_reference": "10:23-42"
@@ -6662,7 +6662,7 @@
           "theme": "We are one body in Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:30–36",
           "theme": "Jesus is the everlasting bread of life."
         }
@@ -6681,7 +6681,7 @@
               "theme": "Share your blessings."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:39–45",
               "theme": "The Blessed Virgin Mary visits Elizabeth."
             }
@@ -6715,7 +6715,7 @@
           "theme": "Kingdom of God is not in words but in power."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:6–9",
           "theme": "Do not give scandals."
         }
@@ -6744,7 +6744,7 @@
               "theme": "Cross is the power of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 12:2–8",
               "theme": "Acknowledge God without fear."
             }
@@ -6773,7 +6773,7 @@
           "theme": "Become impeccable sons of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 4:39–42",
           "theme": "Jesus is the redeemer of the world."
         }
@@ -6803,7 +6803,7 @@
           "theme": "You are the field and house of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:4–15",
           "theme": "The Word which is sown."
         }
@@ -6844,7 +6844,7 @@
           "full_reference": "9:30-10:17"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 19:30–37",
           "full_reference": "Mt 11:25-30 + Jn.19:30-37"
         }
@@ -6884,7 +6884,7 @@
           "theme": "We have been chosen in Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:41–51",
           "theme": "Mary treasured everything in her heart."
         }
@@ -6926,7 +6926,7 @@
           "full_reference": "9:13-27"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:27–36",
           "theme": "Love for the enemies",
           "full_reference": "6:12-46"
@@ -6957,7 +6957,7 @@
           "theme": "God comforts in the afflictions."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 5:25–34",
           "theme": "Christ rewards for the faith."
         }
@@ -6996,7 +6996,7 @@
           "theme": "Proclaim the Gospel without fear."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:38–42",
           "theme": "Mary has selected the good part."
         }
@@ -7025,7 +7025,7 @@
               "theme": "Crucified with Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 25:31–40",
               "theme": "Express your love of God through good deeds."
             }
@@ -7059,7 +7059,7 @@
           "theme": "Resurrection gives meaning to the earthly life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 14:22–33",
           "theme": "Jesus walks on the water."
         }
@@ -7088,7 +7088,7 @@
               "theme": "Rewards of righteousness."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:13–20",
               "theme": "You are the salt of the earth and light of the world."
             }
@@ -7117,7 +7117,7 @@
           "theme": "There is only one God and one Lord."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 7:24–30",
           "theme": "Faith of the Syro-Phoenician woman"
         }
@@ -7152,7 +7152,7 @@
           "theme": "Justification through faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 5:21–24, 35–43",
           "theme": "Jairus’ daughter restored to life."
         }
@@ -7182,7 +7182,7 @@
               "theme": "Barnabas with Paul."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–22",
               "theme": "Persecutions to those who witness Christ."
             }
@@ -7216,7 +7216,7 @@
           "theme": "Give testimony to Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 1:40–45",
           "theme": "Jesus heals the leper."
         }
@@ -7235,7 +7235,7 @@
               "theme": "Wisdom is the power of God’s Spirit."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 10:1–9",
               "theme": "Proclaim the Gospel of the Kingdom of God."
             }
@@ -7276,7 +7276,7 @@
           "full_reference": "14:1-19"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:22–34",
           "theme": "Trust in the providence of God.",
           "full_reference": "12:16-34"
@@ -7307,7 +7307,7 @@
           "theme": "Suffering was to make us rely on God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 16:25–33",
           "theme": "I have overcome the world."
         }
@@ -7337,7 +7337,7 @@
           "theme": "New life in Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 11:1–6",
           "theme": "Blessed are those who are not scandalized in Christ."
         }
@@ -7367,7 +7367,7 @@
           "theme": "Justification through Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:1–12",
           "theme": "Servants of the vineyard."
         }
@@ -7397,7 +7397,7 @@
           "theme": "Christian is called to the glory of Jesus."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:60–63",
           "theme": "Spirit gives life."
         }
@@ -7427,7 +7427,7 @@
           "theme": "Put to death in the flesh but make alive in the spirit."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:24–30, 36–43",
           "theme": "The Parable of the weeds among the wheat."
         }
@@ -7457,7 +7457,7 @@
           "theme": "Sin produces death."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:38–44",
           "theme": "The poor widow’s offering."
         }
@@ -7500,7 +7500,7 @@
           "full_reference": "10:14-32"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:57–13:5",
           "theme": "Unless you repent you will perish.",
           "full_reference": "12:57-13:17"
@@ -7531,7 +7531,7 @@
           "theme": "The ways of God are mysterious."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 12:33–37",
           "theme": "Discern the tree from the fruits."
         }
@@ -7566,7 +7566,7 @@
           "theme": "We have eternal house in heaven."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:21–25",
           "theme": "Do not cover the lamp."
         }
@@ -7585,7 +7585,7 @@
               "theme": "Suffer with Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–22",
               "theme": "Those who suffer till the end will be saved."
             }
@@ -7614,7 +7614,7 @@
           "theme": "Boasting of the apostle."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 15:8–10",
           "theme": "Parable of the lost coin."
         }
@@ -7653,7 +7653,7 @@
           "theme": "Salvation through the grace of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 10:46–52",
           "theme": "Jesus heals Bartimaeus."
         }
@@ -7682,7 +7682,7 @@
               "theme": "You are no longer a slave but a son."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:57–66",
               "theme": "The birth of John the Baptist."
             }
@@ -7711,7 +7711,7 @@
           "theme": "All powers are from God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 22:15–22",
           "theme": "Give to Caesar what is to him"
         }
@@ -7741,7 +7741,7 @@
           "theme": "You are betrothed to Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:14–24",
           "theme": "Do not judge by appearances."
         }
@@ -7784,7 +7784,7 @@
           "full_reference": "15:58-16:24"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 13:22–30",
           "theme": "Enter through the narrow door.",
           "full_reference": "13:22-35"
@@ -7820,7 +7820,7 @@
           "theme": "Forgiveness for the offender."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 12:38–42",
           "theme": "Sign of Jonah."
         }
@@ -7849,7 +7849,7 @@
               "theme": "All Scripture is profitable for teaching and correction."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:26–30",
               "theme": "Holy Spirit teaches us everything."
             }
@@ -7887,7 +7887,7 @@
           "theme": "Those who loves the neighbor fulfills the law."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 1:29–34",
           "theme": "Jesus heals the mother-in-law of Peter."
         }
@@ -7918,7 +7918,7 @@
               "full_reference": "10:1-7, 11:21b-33"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 21:15–19",
               "theme": "Lead my sheep.",
               "full_reference": "Mt 16:13-19 + Jn 21:15-19"
@@ -7948,7 +7948,7 @@
           "theme": "The life according to the call."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 16:9–17",
           "theme": "You cannot serve two masters."
         }
@@ -7978,7 +7978,7 @@
           "theme": "Treasure in clay jars."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 23:13–22",
           "theme": "Hypocrisy of the Pharisees and Scribes."
         }
@@ -8021,7 +8021,7 @@
           "full_reference": "8:28-9:5"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:37–42",
           "theme": "The cost of discipleship and reward.",
           "full_reference": "10:37-11:15"
@@ -8071,7 +8071,7 @@
           "theme": "The household of God, built upon the foundation of the Apostles and Prophets."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 20:24–29",
           "theme": "My Lord and my God."
         }
@@ -8090,9 +8090,9 @@
               "theme": "Wife should not separate from the husband."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 19:1–12",
-              "theme": "God created them as man and women."
+              "theme": "God created them as man and woman."
             }
           }
         }
@@ -8130,7 +8130,7 @@
           "full_reference": "1 Cor 1:9-16 + 2 Cor 1:8-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 14:7–14",
           "theme": "The mentality of the disciple.",
           "full_reference": "14:1-14"
@@ -8161,7 +8161,7 @@
           "theme": "There should not be divisions among you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:28–32",
           "theme": "Do the will of the Father."
         }
@@ -8191,7 +8191,7 @@
           "theme": "Be infants in evil, but in thinking be mature."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 19:11–27",
           "theme": "Be faithful in a very little."
         }
@@ -8221,7 +8221,7 @@
           "theme": "Fight of the faithful."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 10:22–28",
           "theme": "My deeds give witness to me."
         }
@@ -8251,7 +8251,7 @@
           "theme": "The gift of the Spirit for the growth of the Church."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:48–59",
           "theme": "Before Abraham was, I am."
         }
@@ -8293,7 +8293,7 @@
           "full_reference": "10:3-18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:4–12",
           "theme": "Bear witness fearlessly.",
           "full_reference": "12:1-12"
@@ -8329,7 +8329,7 @@
           "theme": "The Temple of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 2:1–12",
           "theme": "Jesus heals the paralytic."
         }
@@ -8358,7 +8358,7 @@
               "theme": "You will die if you live according to the flesh."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:1–12",
               "theme": "The Beatitudes."
             }
@@ -8399,7 +8399,7 @@
           "full_reference": "3:4-18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 15:11–32",
           "theme": "Parable of prodigal son.",
           "full_reference": "15:4-32"
@@ -8430,7 +8430,7 @@
           "theme": "The crown of life for those who endures the trial."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:21–28",
           "theme": "Those who do the will of God enters the Kingdom."
         }
@@ -8460,7 +8460,7 @@
           "theme": "A friend of the world becomes an enemy of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:20–26",
           "theme": "Beatitudes."
         }
@@ -8490,7 +8490,7 @@
           "theme": "Eternal building from God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:23–28",
           "theme": "Grain of wheat should fall into the earth and die."
         }
@@ -8525,7 +8525,7 @@
           "theme": "The testing of the faith produces steadfastness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 11:12–14, 20–26",
           "theme": "Faith makes everything possible."
         }
@@ -8555,7 +8555,7 @@
               "full_reference": "11:3-10, 32-40 + 12:1-2"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–33",
               "theme": "Bear witness to the Lord in front of the people."
             }
@@ -8602,7 +8602,7 @@
           "full_reference": "15:1-19"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 20:19–29",
           "theme": "Risen Christ appears to the Apostles.",
           "full_reference": "20:19-31"
@@ -8632,7 +8632,7 @@
               "theme": "Participation in the sufferings of Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 11:24–28",
               "theme": "The blessedness of Mary."
             }
@@ -8661,7 +8661,7 @@
           "theme": "God selected the poor as the heirs of heaven."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 14:15–24",
           "theme": "Those who eat the bread of heaven are blessed."
         }
@@ -8702,7 +8702,7 @@
           "theme": "I rejoice because you felt a godly grief."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 9:1–12, 35–38",
           "theme": "A man born blind receives sight.",
           "full_reference": "9:1-38"
@@ -8733,7 +8733,7 @@
           "theme": "Faith accomplished through the deeds."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 23:34–39",
           "theme": "Jesus mourns over Jerusalem."
         }
@@ -8763,7 +8763,7 @@
           "theme": "True wisdom is humble."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 4:25–30",
           "theme": "Prophet is neglected in his hometown."
         }
@@ -8793,7 +8793,7 @@
           "theme": "In Christ, God reconciled the world to himself."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 1:16–20",
           "theme": "Jesus calls the first disciples."
         }
@@ -8828,7 +8828,7 @@
           "theme": "The prayer offered in faith will make the sick person well."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:5–15",
           "theme": "Jesus sends out the twelve disciples"
         }
@@ -8847,7 +8847,7 @@
               "theme": "Who can separate us from the love of Christ?"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 20:1–18",
               "theme": "Mary Magdalene proclaims the risen Christ."
             }
@@ -8876,7 +8876,7 @@
           "theme": "Christ is in your heart through faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 8:22–26",
           "theme": "Jesus heals the blind."
         }
@@ -8911,7 +8911,7 @@
           "theme": "Boasting is evil."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:49–56",
           "theme": "He that is not against you is for you."
         }
@@ -8940,7 +8940,7 @@
               "theme": "Apostles of Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 20:20–28",
               "theme": "Not to be served but to serve.",
               "full_reference": "20:20-34"
@@ -8983,7 +8983,7 @@
           "full_reference": "10:1-18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 7:1–13",
           "theme": "Do not reject the word of God to keep your tradition.",
           "full_reference": "7:1-23"
@@ -9019,7 +9019,7 @@
           "theme": "Warning to the wealthy."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 18:25–30",
           "theme": "Eternal life for those who renounce everything."
         }
@@ -9049,7 +9049,7 @@
               "theme": "Faith of Abraham."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 1:1–16",
               "theme": "The genealogy of Jesus Christ."
             }
@@ -9078,7 +9078,7 @@
           "theme": "Be patient until the coming of the Lord."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 13:24–31",
           "theme": "The Coming of the Son of Man"
         }
@@ -9117,7 +9117,7 @@
           "theme": "Warning to the sinners."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:35–10:1",
           "theme": "Jesus’ compassion towards the people."
         }
@@ -9146,7 +9146,7 @@
               "theme": "Be crucified with Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 12:20–26",
               "theme": "Be like grain of wheat that is dropped into the ground and dies."
             }
@@ -9180,7 +9180,7 @@
           "theme": "Humble yourselves before the God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:49–53",
           "theme": "I came to bring fire to the earth."
         }
@@ -9199,7 +9199,7 @@
               "theme": "He who lives in love lives in God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 11:17–26",
               "theme": "Jesus the Life and Resurrection.",
               "full_reference": "11:3-26"
@@ -9229,7 +9229,7 @@
           "theme": "Let the lowly brother boast in his exaltation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 22:34–40",
           "theme": "The most important commandments."
         }
@@ -9268,7 +9268,7 @@
           "theme": "Those who have delighted in wickedness will be condemned."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 11:20–24",
           "theme": "Woe on unrepentant people."
         }
@@ -9287,7 +9287,7 @@
               "theme": "Everything for the glory of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 14:25–33",
               "theme": "A disciple of Jesus must give up everything."
             }
@@ -9303,7 +9303,7 @@
               "theme": "Life in the Spirit."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 12:28–33",
               "theme": "You are not far away from God’s Kingdom."
             }
@@ -9342,7 +9342,7 @@
           "theme": "Concern of Paul for others."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 16:19–31",
           "theme": "The Rich man and Lazarus.",
           "full_reference": "16:19-17:10"
@@ -9373,7 +9373,7 @@
           "theme": "All who desire to live a godly life in Jesus Christ will be persecuted."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 4:26–34",
           "theme": "Parables of the Kingdom of God."
         }
@@ -9403,7 +9403,7 @@
           "theme": "Preach the Word."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 4:27–38",
           "theme": "I have food which you do not know."
         }
@@ -9438,7 +9438,7 @@
           "theme": "Let the rich not be haughty."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:15–20",
           "theme": "Beware of the false prophets."
         }
@@ -9467,7 +9467,7 @@
               "theme": "Sharing in the suffering of Jesus."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 9:35–10:1",
               "theme": "Jesus feels pity on the people."
             }
@@ -9496,7 +9496,7 @@
           "theme": "Be established in the truth."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 10:35–45",
           "theme": "Whoever be first among you must be slave of all."
         }
@@ -9545,7 +9545,7 @@
           "theme": "We are in the city of the living God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 17:1–9",
           "theme": "Transfiguration of our Lord."
         }
@@ -9576,7 +9576,7 @@
               "full_reference": "11:3-10, 32-12:2"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–25",
               "theme": "Suffering for the sake of Christ.",
               "full_reference": "10:16-33"
@@ -9611,7 +9611,7 @@
           "theme": "The power of evil will appear."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 13:3–13",
           "theme": "False prophets."
         }
@@ -9630,7 +9630,7 @@
               "theme": "Hidden wisdom of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 9:57–62",
               "theme": "Go and proclaim the Kingdom of God."
             }
@@ -9670,7 +9670,7 @@
           "theme": "Paul’s innocent behavior."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 17:11–19",
           "theme": "Jesus cleanses ten lepers and one of them give praise to God."
         }
@@ -9700,7 +9700,7 @@
           "theme": "Everyone who loves has been born of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:43–45",
           "theme": "Each tree is recognized by its own fruit."
         }
@@ -9730,7 +9730,7 @@
           "theme": "Advices to establish them in their faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:18–26",
           "theme": "Your faith has saved you."
         }
@@ -9765,7 +9765,7 @@
           "theme": "You are all sons of light and sons of the day."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 24:37–44",
           "theme": "The Son of Man will come unexpectedly."
         }
@@ -9794,7 +9794,7 @@
               "theme": "Renounce everything for Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 19:27–29",
               "theme": "A hundred fold reward."
             }
@@ -9823,7 +9823,7 @@
           "theme": "The ministry of Paul."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 12:46–50",
           "theme": "Mother and brothers of Jesus."
         }
@@ -9866,7 +9866,7 @@
           "full_reference": "4:1-16"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 15:18–25",
           "theme": "The world will hate you because of me.",
           "full_reference": "15:1-25"
@@ -9902,7 +9902,7 @@
           "theme": "Jesus Christ, our advocate with the Father."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:5–6, 20–24",
           "theme": "The destruction of the Jerusalem Temple."
         }
@@ -9921,7 +9921,7 @@
               "theme": "Suffer for justice."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 9:23–26",
               "theme": "Renounce life for the sake of Christ."
             }
@@ -9970,7 +9970,7 @@
           "full_reference": "16:1-27"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 2:1–12",
           "theme": "(Jn 2:1-12 + Mt 12:46-50 + 13:53-57 + Lk 11:27-28) Do whatever He tells you."
         }
@@ -10001,7 +10001,7 @@
               "full_reference": "2:14-3:13"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 18:1–8",
               "theme": "The judge and the widow.",
               "full_reference": "18:1-14"
@@ -10031,7 +10031,7 @@
           "theme": "Discern the Spirit of God"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 13:14–23",
           "theme": "The time of great calamities"
         }
@@ -10061,7 +10061,7 @@
           "theme": "If you show partiality, you commit sin."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 14:1–6",
           "theme": "Do good on Sabbath."
         }
@@ -10091,7 +10091,7 @@
           "theme": "Whether we live or die, we are the Lord’s."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 5:1–13",
           "theme": "Jesus heals the demoniac."
         }
@@ -10121,7 +10121,7 @@
           "theme": "Do the work quietly and earn one’s living."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:10–17",
           "theme": "Relevance of parables."
         }
@@ -10151,7 +10151,7 @@
           "theme": "Spirit helps us in our weakness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 10:13–16",
           "theme": "Kingdom of heaven is for those like children."
         }
@@ -10186,7 +10186,7 @@
           "theme": "Do good to brothers"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 2:13–17",
           "theme": "Physician is for the sick"
         }
@@ -10215,7 +10215,7 @@
               "theme": "We have been entrusted with the Gospel."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 21:15–19",
               "theme": "Take care of my sheep."
             }
@@ -10257,7 +10257,7 @@
           "full_reference": "1:1-10"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 18:35–43",
           "theme": "From the darkness to the light who is Christ.",
           "full_reference": "18:35-19:10"
@@ -10288,7 +10288,7 @@
           "theme": "I will not boast except of my weakness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:35–40",
           "theme": "Ever vigilant servants."
         }
@@ -10323,7 +10323,7 @@
           "theme": "The Law and the promise."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:23–27",
           "theme": "My disciple must deny himself."
         }
@@ -10352,7 +10352,7 @@
               "theme": "We are the body of Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 6:12–19",
               "theme": "Jesus chooses the Apostles."
             }
@@ -10381,7 +10381,7 @@
           "theme": "Do not be the ministers of the powers of nature."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:41–48",
           "theme": "Be faithful and wise steward."
         }
@@ -10411,7 +10411,7 @@
           "theme": "The Word of the Lord abides forever."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 17:20–37",
           "theme": "The coming of the Son of Man."
         }
@@ -10441,7 +10441,7 @@
           "theme": "Wait for the glory which is to be revealed."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 12:54–59",
           "theme": "The signs of the end."
         }
@@ -10480,7 +10480,7 @@
           "theme": "The day of the Lord will come unexpectedly."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:44–51",
           "theme": "Those who find the Kingdom of heaven."
         }
@@ -10509,7 +10509,7 @@
               "theme": "Reconcile with God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:13–19",
               "theme": "You are the light of the world and salt of the earth."
             }
@@ -10535,7 +10535,7 @@
               "theme": "A life pleasing to God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 10:35–45",
               "theme": "The first among you must be the servant of all."
             }
@@ -10581,7 +10581,7 @@
           "full_reference": "2:14-3:18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:1–9, 18–23",
           "theme": "Bear fruit, hearing the Word of God.",
           "full_reference": "13:1-23"
@@ -10612,7 +10612,7 @@
           "theme": "Reward of the saints."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 19:27–30",
           "theme": "Hundred fold reward for those who left everything."
         }
@@ -10642,7 +10642,7 @@
           "theme": "Come before God with worthiness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 16:20–24",
           "theme": "Your sorrow will become happiness."
         }
@@ -10672,7 +10672,7 @@
           "theme": "Preserve faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:1–6",
           "theme": "The measure you give will be the measure you get."
         }
@@ -10702,7 +10702,7 @@
           "theme": "The Lord knows how to rescue the Godly from trail."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 8:11–21",
           "theme": "Beware of the yeast of the Pharisees and the yeast of Herod."
         }
@@ -10732,7 +10732,7 @@
           "theme": "Endure during suffering."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 13:6–9",
           "theme": "The tree that does not bear fruit."
         }
@@ -10767,7 +10767,7 @@
           "theme": "Get rid of the tendencies of the flesh."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 8:5–13",
           "theme": "Be worthy for the heavenly banquet."
         }
@@ -10786,7 +10786,7 @@
               "theme": "The faith that has no works, is dead."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 25:31–40",
               "theme": "See Christ in the needy."
             }
@@ -10827,7 +10827,7 @@
           "theme": "To me living is Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 13:24–30",
           "theme": "The parable of weeds among the wheat.",
           "full_reference": "13:24-43"
@@ -10858,7 +10858,7 @@
           "theme": "You are called to freedom."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:22–25",
           "theme": "Jesus calms the storm."
         }
@@ -10888,7 +10888,7 @@
           "theme": "Those who do the will of God will remain forever."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:27–36",
           "theme": "Your reward will be great in heaven."
         }
@@ -10927,7 +10927,7 @@
           "theme": "Salvation is the gift of God"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:25–33",
           "theme": "Your redemption is near."
         }
@@ -10958,7 +10958,7 @@
               "theme": "A woman clothed with the sun."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 1:1–16",
               "theme": "The genealogy of Jesus."
             }
@@ -10987,7 +10987,7 @@
           "theme": "This is the last hour."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:34–36",
           "theme": "Always be watchful."
         }
@@ -11017,7 +11017,7 @@
           "theme": "May you remain pure and blameless."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:14–17",
           "theme": "About fasting."
         }
@@ -11047,7 +11047,7 @@
           "theme": "The one who calls you is faithfull."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 24:45–51",
           "theme": "Faithful and wise servant."
         }
@@ -11088,7 +11088,7 @@
           "full_reference": "1:27-2:11"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 4:12–17",
           "theme": "Repent, the Kingdom of God.",
           "full_reference": "4:12-5:16"
@@ -11124,7 +11124,7 @@
           "theme": "I can do all things through Christ, who strengthens me."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:43–48",
           "theme": "Love your enemies."
         }
@@ -11143,7 +11143,7 @@
               "theme": "Service is to build up the Church."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 4:1–9",
               "theme": "The sowed seed."
             }
@@ -11189,7 +11189,7 @@
           "full_reference": "1:18-31"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 24:13–27",
           "theme": "Christ suffered and entered glory.",
           "full_reference": "24:13-35"
@@ -11220,7 +11220,7 @@
           "theme": "God will raise those who have fallen asleep."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 24:29–36",
           "theme": "The coming of the Son of Man."
         }
@@ -11250,7 +11250,7 @@
           "theme": "Thanks for the grace of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 25:31–40",
           "theme": "Last Judgment."
         }
@@ -11280,7 +11280,7 @@
           "theme": "Good soldier of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 4:31–37",
           "theme": "Jesus expels demon."
         }
@@ -11310,7 +11310,7 @@
           "theme": "I complete in my flesh what is lacking in Christ’s afflictions."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 15:1–7",
           "theme": "The lost sheep."
         }
@@ -11352,7 +11352,7 @@
           "full_reference": "3:1-14"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 17:14–21",
           "theme": "Everything possible for those who believe.",
           "full_reference": "17:14-27"
@@ -11383,7 +11383,7 @@
           "theme": "One who was born of God does not sin."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:39–47",
           "theme": "He who is of God hears the words of God."
         }
@@ -11418,7 +11418,7 @@
           "theme": "The justice and faithfulness of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 10:26–33",
           "theme": "Give witness fearlessly."
         }
@@ -11447,7 +11447,7 @@
               "theme": "Suffer for Christ’s sake."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 9:9–13",
               "theme": "Jesus choses Levi as disciple."
             }
@@ -11476,7 +11476,7 @@
           "theme": "Hold on to your faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 21:18–22",
           "theme": "Pray with faith, you will receive."
         }
@@ -11506,7 +11506,7 @@
           "theme": "Those who are entangled in the defilements even after knowing Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 11:11–19",
           "theme": "The kingdom of heaven has suffered violence."
         }
@@ -11536,7 +11536,7 @@
           "theme": "False prophets."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:1–9",
           "theme": "The tradition of the elders."
         }
@@ -11566,7 +11566,7 @@
           "theme": "He has chosen you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:16–21",
           "theme": "The lamp shall not be hidden."
         }
@@ -11608,7 +11608,7 @@
           "full_reference": "4:4-23"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 15:21–28",
           "theme": "The faith of a Canaanite woman.",
           "full_reference": "15:21-38"
@@ -11644,7 +11644,7 @@
           "theme": "For to me, living is Christ and dying is gain."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 8:31–38",
           "theme": "Jesus foretells His death and resurrection."
         }
@@ -11673,7 +11673,7 @@
               "theme": "God chooses us."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 9:35–38",
               "theme": "Jesus went about doing good."
             }
@@ -11702,7 +11702,7 @@
           "theme": "Await with hope."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 9:42–48",
           "theme": "Do not cause one to sin."
         }
@@ -11737,7 +11737,7 @@
           "theme": "Be vigilant in doing good."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:1–6",
           "theme": "Jesus sends the apostles."
         }
@@ -11766,7 +11766,7 @@
               "theme": "Michael and angels."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 1:43–51",
               "theme": "The angels ascending and descending."
             }
@@ -11800,7 +11800,7 @@
           "theme": "Days of the wicked."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 8:1–4",
           "theme": "Jesus heals the leper."
         }
@@ -11830,7 +11830,7 @@
               "theme": "Holy life is God-inspired."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 13:44–52",
               "theme": "Parables about the Kingdom of God."
             }
@@ -11868,7 +11868,7 @@
           "theme": "Be a model for good deeds."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:5–13",
           "theme": "The power of prayer."
         }
@@ -11898,7 +11898,7 @@
               "theme": "Christ’s love is our strength."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 18:1–5",
               "theme": "Be like a child."
             }
@@ -11932,7 +11932,7 @@
           "theme": "The crown of justice."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 26:6–13",
           "theme": "Pouring of oil at Bethany."
         }
@@ -11951,7 +11951,7 @@
               "theme": "God saved me by sending his angel."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 18:10–14",
               "theme": "Their angels continually see the face of God."
             }
@@ -11992,7 +11992,7 @@
           "full_reference": "14:1,3,20-21,26-33a"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:1–9",
           "theme": "Woe to the one by whom the stumbling block comes!",
           "full_reference": "18:1-18"
@@ -12028,7 +12028,7 @@
           "theme": "God is always faithful."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 6:18–29",
           "theme": "Beheading of John the Baptist."
         }
@@ -12057,7 +12057,7 @@
               "theme": "Crucified to the world for Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 11:25–30",
               "theme": "Jesus the comforter of the afflicted."
             }
@@ -12086,7 +12086,7 @@
           "theme": "Invoke God with a pure heart."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:13–16",
           "theme": "You are the salt of the earth and the light of the world."
         }
@@ -12116,7 +12116,7 @@
           "theme": "Punishment for those who avoid salvation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 20:20–26",
           "theme": "What is Ceaser’s is for Ceaser and what is God’s is for God."
         }
@@ -12151,7 +12151,7 @@
           "theme": "Be faithful to the teachings of the Messiah."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:39–47",
           "theme": "Words of eternal life are in the Messiah."
         }
@@ -12170,7 +12170,7 @@
               "theme": "Devoting themselves to prayer including Mary the mother of Jesus."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:26–31",
               "theme": "Hail Mary, full of grace."
             }
@@ -12199,7 +12199,7 @@
           "theme": "The spirit which God has given is not of cowardice."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:7–19",
           "theme": "Eternal life for those who withstand the persecution."
         }
@@ -12229,7 +12229,7 @@
           "theme": "Don’t be ashamed in proclaiming the Lord."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:17–21",
           "theme": "Be happy that your names are written in heaven."
         }
@@ -12272,7 +12272,7 @@
           "full_reference": "1:23-2:17"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 20:1–16",
           "theme": "God’s righteousness surpasses man’s justice."
         }
@@ -12302,7 +12302,7 @@
           "theme": "Practise the Christian lifestyle."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:38–42",
           "theme": "Mary has chosen better part."
         }
@@ -12332,7 +12332,7 @@
           "theme": "Disobedience prevents from entering the rest."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:14–23",
           "theme": "Whoever is not with me is against me."
         }
@@ -12362,7 +12362,7 @@
           "theme": "Foolishness of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:24–26",
           "theme": "The return of the evil spirit."
         }
@@ -12392,7 +12392,7 @@
           "theme": "Law, the shadow of good things to come."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:28–36",
           "theme": "They saw His glory."
         }
@@ -12427,7 +12427,7 @@
           "theme": "Responsibilities of wives and husbands."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 20:27–40",
           "theme": "God of the living."
         }
@@ -12456,7 +12456,7 @@
               "theme": "I will be raised with Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:18–24",
               "theme": "Love and unity with God."
             }
@@ -12498,7 +12498,7 @@
           "theme": "Workout your own salvation with fear and trembling."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 4:46–54",
           "theme": "Jesus heals an official’s son."
         }
@@ -12527,7 +12527,7 @@
               "theme": "Live according to the will of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 10:1–15",
               "theme": "I am the good shepherd."
             }
@@ -12553,7 +12553,7 @@
               "theme": "Nothing should separate us from the love of Jesus."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 12:20–26",
               "theme": "Fall and die as a grain of wheat."
             }
@@ -12595,7 +12595,7 @@
           "full_reference": "5:1-26"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:41b–56",
           "theme": "Your faith has made you well."
         }
@@ -12630,7 +12630,7 @@
           "theme": "The new way opened through the veil, the Body of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 18:10–14",
           "theme": "No one shall be lost."
         }
@@ -12660,7 +12660,7 @@
               "full_reference": "4:10-15 + 2 Cor 8:16-24"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 10:1–9",
               "theme": "Seventy disciples are sent."
             }
@@ -12689,7 +12689,7 @@
           "theme": "I never boast of anything except the cross of our Lord Jesus Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 4:38–44",
           "theme": "Healings at Simon’s house."
         }
@@ -12719,7 +12719,7 @@
           "theme": "The faith of the Fathers."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:37–42",
           "theme": "The hypocrisy of the Scribes and Pharisees."
         }
@@ -12749,7 +12749,7 @@
           "theme": "Shall not judge your brother."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 25:1–13",
           "theme": "The parable of the ten bridesmaids."
         }
@@ -12784,7 +12784,7 @@
           "theme": "He crowned man with glory and honor."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 16:1–8",
           "theme": "Unjust but wise steward."
         }
@@ -12803,7 +12803,7 @@
               "theme": "God dwells among the people."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 21:4–14",
               "theme": "Cast the net to the right side of the boat.",
               "full_reference": "21:4-17"
@@ -12833,7 +12833,7 @@
           "theme": "We are disciplined by God to take part in His holiness."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:18–20",
           "theme": "The proclamation of faith by Peter."
         }
@@ -12879,7 +12879,7 @@
           "full_reference": "6:1-18"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 8:23–34",
           "theme": "Jesus stills the storm and heals the demoniacs.",
           "full_reference": "8:23-9:9"
@@ -12909,7 +12909,7 @@
               "theme": "Woe to me if I do not proclaim the Gospel."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:1–15",
               "theme": "Jesus sends twelve apostles."
             }
@@ -12938,7 +12938,7 @@
           "theme": "Jesus was made perfect by suffering."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 24:3–14",
           "theme": "The beginning of trials."
         }
@@ -12968,7 +12968,7 @@
           "theme": "Grow in loving one another."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 11:1–16",
           "theme": "Let us go and die with him."
         }
@@ -12998,7 +12998,7 @@
           "theme": "Body of the risen ones."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 25:14–30",
           "theme": "Good and faithful servant."
         }
@@ -13033,7 +13033,7 @@
           "theme": "Word of God is living and active."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:46–48",
           "theme": "Who is the greatest?"
         }
@@ -13062,7 +13062,7 @@
               "theme": "Gird your loins with truth and stand firm."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 15:18–25",
               "theme": "Jesus has chosen us."
             }
@@ -13091,7 +13091,7 @@
           "theme": "The single sacrifice for the sins."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 16:5–12",
           "theme": "The leaven of the Pharisees and Sadducees."
         }
@@ -13121,7 +13121,7 @@
           "theme": "Lord destroyed those who did not believe."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 9:17–23",
           "theme": "The Pharisees question the parents of blind man."
         }
@@ -13164,7 +13164,7 @@
           "full_reference": "12: 27-13:13"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 16:13–19",
           "theme": "I will build my Church on this rock."
         }
@@ -13203,7 +13203,7 @@
           "theme": "Control your tongue."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 20:1–8",
           "theme": "The authority of Jesus."
         }
@@ -13222,7 +13222,7 @@
               "theme": "When Christ appears we shall see Him."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 5:1–12",
               "theme": "The Beatitudes."
             }
@@ -13260,7 +13260,7 @@
           "theme": "Grow to maturity."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 21:1–4",
           "theme": "The offering of the widow."
         }
@@ -13289,7 +13289,7 @@
               "theme": "The dead will be raised imperishable."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 11:17–27",
               "theme": "Jesus is Resurrection and Life."
             }
@@ -13318,7 +13318,7 @@
           "theme": "Keep the word."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:26–39",
           "theme": "Jesus heals the evil-spirited man."
         }
@@ -13348,7 +13348,7 @@
           "theme": "Those who endure trials will get the crown."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 9:35–38",
           "theme": "Ask the Lord of the harvest to send out laborers."
         }
@@ -13383,7 +13383,7 @@
           "theme": "Be holy as the one who called you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 19:1–10",
           "theme": "Conversion of Zacchaeus."
         }
@@ -13402,7 +13402,7 @@
               "theme": "Stability of Faith."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:5–25",
               "theme": "Lord’s mercy on Zachariah and Elizabeth."
             }
@@ -13431,7 +13431,7 @@
           "theme": "Peter’s vision of the church."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 5:1–11",
           "theme": "From now on you will be catching people."
         }
@@ -13474,7 +13474,7 @@
           "full_reference": "8:1-9:10"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 12:1–13",
           "theme": "Christ is the Lord of the Sabbath.",
           "full_reference": "12:1-21"
@@ -13505,7 +13505,7 @@
           "theme": "We are always being given up to death for Jesus sake."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 19:16–22",
           "theme": "If you wish to enter Into life, keep the commandments"
         }
@@ -13535,7 +13535,7 @@
           "theme": "We are the servants of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 6:47–53",
           "theme": "Eternal life for the one who believes."
         }
@@ -13565,7 +13565,7 @@
           "theme": "False Apostles."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 10:28–30",
           "theme": "Remuneration of following Jesus."
         }
@@ -13595,7 +13595,7 @@
           "theme": "Paul’s sufferings as an apostle."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 10:8–16",
           "theme": "Whoever rejects me rejects the one who sent me."
         }
@@ -13625,7 +13625,7 @@
           "theme": "I am in the pain of childbirth until Christ is formed in you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 14:1–7",
           "theme": "Jesus is the way to the Father."
         }
@@ -13655,7 +13655,7 @@
           "theme": "Whoever does good is from God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 22:24–30",
           "theme": "The dispute about greatness."
         }
@@ -13698,7 +13698,7 @@
           "full_reference": "9:1-15"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 2:13–22",
           "theme": "The Body of Christ is the temple.",
           "full_reference": "2:12-22"
@@ -13729,7 +13729,7 @@
           "theme": "Here we have no lasting city."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 11:1–4",
           "theme": "The prayer that Jesus taught."
         }
@@ -13759,7 +13759,7 @@
           "theme": "Keep yourself in the love of God for eternal life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 8:1–3",
           "theme": "Women followers of Jesus Christ."
         }
@@ -13789,7 +13789,7 @@
           "theme": "Obey your earthly masters."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 16:21–28",
           "theme": "When the Son of Man comes in the glory, he will repay."
         }
@@ -13819,7 +13819,7 @@
           "theme": "Blessed are those who are invited to the marriage supper of the Lamb."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 22:1–14",
           "theme": "Many are called, but few are chosen."
         }
@@ -13849,7 +13849,7 @@
           "theme": "Christ, the King of kings."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 18:28–37",
           "theme": "My Kingdom does not belong to this world."
         }
@@ -13879,7 +13879,7 @@
           "theme": "Vision of the New Jerusalem."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 9:10–17",
           "theme": "Jesus feeds five thousand people."
         }
@@ -13930,7 +13930,7 @@
           "theme": "Christ entered heaven to appear in the presence of God on our behalf."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 22:41–46",
           "theme": "Christ sits at the right side of God.",
           "full_reference": "22:41-23:22"
@@ -13960,7 +13960,7 @@
               "theme": "Access to the Father is through Christ."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:1–14",
               "theme": "Jesus is the Way, Life and Truth Presentation of the Virgin Mary"
             }
@@ -13989,7 +13989,7 @@
           "theme": "The heavenly worship."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 6:19–21",
           "theme": "Your heart will be there where your treasure is."
         }
@@ -14019,7 +14019,7 @@
           "theme": "God wishes your sanctification."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 5:25–34",
           "theme": "Your faith has saved you."
         }
@@ -14049,7 +14049,7 @@
           "theme": "In these last days God has spoken to us by his Son."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 12:18–27",
           "theme": "They will be like angels in heaven."
         }
@@ -14079,7 +14079,7 @@
           "theme": "Living hope."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 17:12–19",
           "theme": "Jesus prays for His disciples."
         }
@@ -14109,7 +14109,7 @@
           "theme": "The canticle of victorious."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 19:45–48",
           "theme": "Cleansing of the Temple."
         }
@@ -14139,7 +14139,7 @@
           "theme": "Steward of God’s grace."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 12:37–43",
           "theme": "Unbelieving Jews."
         }
@@ -14179,7 +14179,7 @@
           "theme": "Those who are blessed by faith."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:5–20",
           "theme": "Announcement about the birth of John the Baptist."
         }
@@ -14208,7 +14208,7 @@
           "reference": "Romans 4:1–12"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 7:21–27",
           "theme": "The true disciple."
         }
@@ -14243,7 +14243,7 @@
           "theme": "Grace to the descendant of Abraham."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:1–8",
           "theme": "John, the man sent by God."
         }
@@ -14272,7 +14272,7 @@
               "theme": "How great are the feet of the messengers of the Gospel."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 4:18–22",
               "theme": "Jesus calls Andrew."
             }
@@ -14301,7 +14301,7 @@
           "theme": "Christ, the hope of glory, is in you."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 5:31–36",
           "theme": "John gave witness to the Truth."
         }
@@ -14331,7 +14331,7 @@
           "theme": "Whosoever believes on Him shall not be ashamed."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:21–25",
           "theme": "The Lord removes the disgrace of Elizabeth."
         }
@@ -14366,7 +14366,7 @@
           "theme": "Act according to the Word of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 5:1–12",
           "theme": "The Beatitudes."
         }
@@ -14395,7 +14395,7 @@
               "theme": "We are God’s servants."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Mark 6:7–13",
               "theme": "Jesus sends out His disciples."
             }
@@ -14424,7 +14424,7 @@
           "theme": "Manifestation of the love of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 3:16–21",
           "theme": "The goal of Incarnation."
         }
@@ -14464,7 +14464,7 @@
           "theme": "The Lion of the tribe of Judah, the root of David."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:26–38",
           "theme": "The Annunciation to the"
         }
@@ -14494,7 +14494,7 @@
           "theme": "The Christ is the Son of David and the Son of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 22:41–46",
           "theme": "The Christ is the Son of David and the Lord."
         }
@@ -14529,7 +14529,7 @@
           "theme": "Minister of the Gospel."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:39–45",
           "theme": "Mary visits Elizabeth."
         }
@@ -14558,7 +14558,7 @@
               "theme": "The crown of righteousness"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 14:25–33",
               "theme": "The cost of discipleship"
             }
@@ -14596,7 +14596,7 @@
           "theme": "The depth of the love of Christ."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:46–56",
           "theme": "Canticle of Mary."
         }
@@ -14626,7 +14626,7 @@
               "theme": "Son of God."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 1:46–55",
               "theme": "The Magnificat.",
               "full_reference": "Mt 1:1-17 + Lk 1:46-55"
@@ -14656,7 +14656,7 @@
           "theme": "The Christ is the true God and Eternal life."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:67–75",
           "theme": "The horn of salvation in the house of David."
         }
@@ -14686,7 +14686,7 @@
           "theme": "Conquer evil with good."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:27–36",
           "theme": "Do good to those who hate you."
         }
@@ -14716,7 +14716,7 @@
           "theme": "The Christ is the firstborn before all creation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 8:48–58",
           "theme": "The Christ was there before Abraham."
         }
@@ -14756,7 +14756,7 @@
           "theme": "God’s choice."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:57–66",
           "theme": "Announcement about the birth of John the Baptist."
         }
@@ -14786,7 +14786,7 @@
           "theme": "Canticle on the plan of salvation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 1:67, 76–80",
           "theme": "Canticle of Zechariah."
         }
@@ -14821,7 +14821,7 @@
           "theme": "Ministers of the Covenant."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 11:7–15",
           "theme": "The greatest of those born of women."
         }
@@ -14840,7 +14840,7 @@
               "theme": "Hidden and mysterious wisdom."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 14:25–33",
               "theme": "Discipleship demands sacrifice."
             }
@@ -14869,7 +14869,7 @@
           "theme": "You are the chosen ones."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 3:31–35",
           "theme": "Jesus’ mother and brothers."
         }
@@ -14899,7 +14899,7 @@
           "theme": "Do everything for the glory of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 7:30–35",
           "theme": "Wisdom is justified by its actions."
         }
@@ -14929,7 +14929,7 @@
           "theme": "God’s Judgment."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:37–42",
           "theme": "Do not judge others."
         }
@@ -14964,7 +14964,7 @@
           "theme": "The apostle is in the pain of child birth until Christ is formed in us."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 3:22–30",
           "theme": "He must increase, but I must decrease."
         }
@@ -14994,7 +14994,7 @@
               "theme": "Peace is through the Cross."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 14:1–6",
               "theme": "Jesus the Way, the Truth and the Life."
             }
@@ -15033,7 +15033,7 @@
           "theme": "The sanctuary of God is with the people."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 1:18–25",
           "theme": "Announcement about Emmanuel."
         }
@@ -15063,7 +15063,7 @@
           "theme": "Christ, the fulfilment of the promise."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 7:37–42",
           "theme": "Messiah comes from Bethlehem."
         }
@@ -15093,7 +15093,7 @@
           "theme": "Our responsibilities to rulers and authorities."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:1–5",
           "theme": "Joseph went to be registered with Mary to Bethlehem."
         }
@@ -15123,7 +15123,7 @@
           "theme": "From the patriarchs comes the Messiah."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Mark 6:1–6",
           "theme": "Messiah, the son of Mary."
         }
@@ -15153,7 +15153,7 @@
           "theme": "The word of life"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:9–18",
           "theme": "The Word become flesh."
         }
@@ -15183,7 +15183,7 @@
           "theme": "Jesus, the foundation."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 6:43–49",
           "theme": "Firm foundation."
         }
@@ -15228,7 +15228,7 @@
           "theme": "In Christ you are all children of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:1–20",
           "theme": "The Birth of Jesus Christ."
         }
@@ -15273,7 +15273,7 @@
           "theme": "Hope in the Lord for all the nations."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 2:1–12",
           "theme": "Visit of the magi."
         }
@@ -15316,7 +15316,7 @@
           "theme": "By faith, Moses was protected."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 2:13–18",
           "theme": "The escape to Egypt and the massacre of the infants."
         }
@@ -15335,7 +15335,7 @@
               "theme": "The martyrdom of Saint Stephen."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 10:16–22",
               "theme": "One who endures to the end will be saved."
             }
@@ -15354,7 +15354,7 @@
             "old_testament_2": {
               "label": "Prophets / Old Testament II",
               "reference": "Sirach 15:1–6",
-              "theme": "The God’s servant will receive the rewards."
+              "theme": "God’s servant will receive the rewards."
             },
             "epistle": {
               "label": "Apostle (Shliha)",
@@ -15362,7 +15362,7 @@
               "theme": "Who can separate us from the love of Christ?"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "John 21:20–24",
               "theme": "Jesus and the beloved disciple."
             }
@@ -15400,7 +15400,7 @@
           "theme": "Those who are guided by the Spirit of God."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Matthew 2:19–23",
           "theme": "Jesus returns from Egypt to Nazareth."
         }
@@ -15430,7 +15430,7 @@
               "full_reference": "11:3-10 + 11:32-12:2"
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Matthew 2:13–18",
               "theme": "The massacre of the infants."
             }
@@ -15459,7 +15459,7 @@
           "theme": "Who will separate us from the love of Christ?"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "Luke 2:25–35",
           "theme": "A sword will pierce your own soul."
         }
@@ -15488,7 +15488,7 @@
           "reference": "1 John 4:12–16"
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 10:31–38",
           "theme": "Jesus- the son of God who became man"
         }
@@ -15523,7 +15523,7 @@
           "theme": "He is the reflection of God’s glory and the exact imprint of God’s very being."
         },
         "gospel": {
-          "label": "Holy Gospel (Ewangelion)",
+          "label": "Holy Gospel (Evangelion)",
           "reference": "John 1:14–18",
           "theme": "Jesus Christ, God the only Son, who is close to the Father’s heart."
         }
@@ -15552,7 +15552,7 @@
               "theme": "Fight the good fight of the faith."
             },
             "gospel": {
-              "label": "Holy Gospel (Ewangelion)",
+              "label": "Holy Gospel (Evangelion)",
               "reference": "Luke 13:6–9",
               "theme": "Be the bearers of good fruits."
             }

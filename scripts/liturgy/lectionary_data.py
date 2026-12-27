@@ -6,7 +6,7 @@ ferial cycles (Monday–Saturday) to the 4-part Syro-Malabar Qurbana Lectionary:
   1. old_testament_1 (Law / Pentateuch or Historical Books — Oraytha)
   2. old_testament_2 (Prophets — Nebiye)
   3. epistle         (Apostle — Shliha)
-  4. gospel          (Holy Gospel — Ewangelion)
+  4. gospel          (Holy Gospel — Evangelion)
 """
 
 from __future__ import annotations

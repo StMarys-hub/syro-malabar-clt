@@ -421,6 +421,14 @@ def parse_reading_line(line: str) -> Optional[Dict[str, str]]:
     if ref == "1 Thessalonians 3:13–18" and "do good" in theme.lower():
         book = "2 Thessalonians"
         ref = "2 Thessalonians 3:13–18"
+    # Clean obvious English grammar typos from printed PDF themes while preserving meaning
+    theme_fixes = {
+        "Everyone is a children of God in Jesus Christ.": "Everyone is a child of God in Jesus Christ.",
+        "God created them as man and women.": "God created them as man and woman.",
+        "The God’s servant will receive the rewards.": "God’s servant will receive the rewards.",
+        "Zechariah did not believe the words of angel.": "Zechariah did not believe the words of the angel.",
+    }
+    theme = theme_fixes.get(theme, theme)
     return {
         "book": book,
         "reference": ref,
@@ -449,23 +457,23 @@ def classify_reading_block(items: List[Dict[str, str]]) -> Dict[str, Any]:
             ("old_testament_1", "Law / Old Testament I", items[0]),
             ("old_testament_2", "Prophets / Old Testament II", items[1]),
             ("epistle", "Apostle (Shliha)", items[2]),
-            ("gospel", "Holy Gospel (Ewangelion)", items[3]),
+            ("gospel", "Holy Gospel (Evangelion)", items[3]),
         ]
     elif n == 3:
         slot_specs = [
             ("old_testament_1", "Old Testament", items[0]),
             ("epistle", "Apostle (Shliha)", items[1]),
-            ("gospel", "Holy Gospel (Ewangelion)", items[2]),
+            ("gospel", "Holy Gospel (Evangelion)", items[2]),
         ]
     elif n == 2:
         # Standard Syro-Malabar ferial weekday (Epistle + Gospel)
         slot_specs = [
             ("epistle", "Apostle (Shliha)", items[0]),
-            ("gospel", "Holy Gospel (Ewangelion)", items[1]),
+            ("gospel", "Holy Gospel (Evangelion)", items[1]),
         ]
     elif n == 1:
         key = "gospel" if items[0]["book"] in GOSPEL_BOOKS else "epistle"
-        label = "Holy Gospel (Ewangelion)" if key == "gospel" else "Apostle (Shliha)"
+        label = "Holy Gospel (Evangelion)" if key == "gospel" else "Apostle (Shliha)"
         slot_specs = [(key, label, items[0])]
     else:
         return {}
