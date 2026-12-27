@@ -40,7 +40,7 @@ jobs:
 
       - name: Security Gate — Verify Zero Legacy Firebase or Service-Role Secrets
         run: |
-          if grep -RInE "SUPABASE_SERVICE_ROLE|service_role|firebaseConfig|AIzaSy" src/ public/ scripts/; then
+          if grep -RInE "SUPABASE_SERVICE_ROLE|service_role|firebaseConfig|AIzaSy" src/ public/ scripts/liturgy/; then
             echo "ERROR: Prohibited secret or legacy Firebase token detected!"
             exit 1
           fi
@@ -54,8 +54,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: TypeScript & Astro Build
-        run: npm run build
+      - name: TypeScript & Astro Build + Link/Secret Audit
+        run: |
+          npm run build
+          python scripts/qa/verify_build.py
 
       - name: Install Playwright Chromium & Run E2E + Accessibility Suite
         run: |

@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+const rawBase = (process.env.PUBLIC_BASE_PATH || '/').trim();
+const BASE_PREFIX = rawBase === '/' ? '' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
+const routeUrl = (p: string) => (p === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${p}`);
+
 const CORE_ROUTES = [
   { path: '/', heading: "St. Mary's Syro-Malabar Catholic Church" },
   { path: '/worship', heading: 'Holy Qurbana & Sacramental Life' },
@@ -20,7 +24,7 @@ test.describe('Core Parish Pages, English Titles & WCAG Landmarks', () => {
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(err.message));
 
-      const response = await page.goto(route.path);
+      const response = await page.goto(routeUrl(route.path));
       expect(response?.status()).toBe(200);
 
       await expect(page.locator('main h1')).toContainText(route.heading);
@@ -51,11 +55,11 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
   test('displays Today Readings on Homepage and interactive date navigation on /liturgy', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     await expect(page.getByText("Today's Syro-Malabar Liturgy & Readings")).toBeVisible();
     await expect(page.getByText('Holy Gospel (Ewangelion)')).toBeVisible();
 
-    await page.goto('/liturgy');
+    await page.goto(routeUrl('/liturgy'));
     await expect(
       page.getByText('Nine Liturgical Seasons of the Syro-Malabar Church', { exact: true })
     ).toBeVisible();
@@ -72,33 +76,33 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
   test('renders upcoming Choir Team app space on Home and /apps', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     await expect(page.getByText("St. Mary's Choir Team App")).toBeVisible();
     await expect(page.getByText('Coming Soon').first()).toBeVisible();
 
-    await page.goto('/apps');
+    await page.goto(routeUrl('/apps'));
     await expect(page.getByText("St. Mary's Choir Team App")).toBeVisible();
     await expect(page.getByText('English & Malayalam Choirs')).toBeVisible();
     await expect(page.getByText('Launching Soon', { exact: true })).toBeVisible();
 
     // Verify reading cards link directly to Ephphatha with ?ref= deep-link
-    await page.goto('/liturgy');
+    await page.goto(routeUrl('/liturgy'));
     const ephphathaReadingLinks = page.locator('a[href*="stmarys-hub.github.io/Ephphatha/?ref="]');
     await expect(ephphathaReadingLinks).toHaveCount(4);
 
     // Verify Curated Gallery on Home + Full 11-Photo Gallery on /gallery + Holy Matrimony on /worship
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     await expect(page.getByText('View All 11 Parish Photos →')).toBeVisible();
-    await page.goto('/gallery');
+    await page.goto(routeUrl('/gallery'));
     await expect(page.locator('#main-content img')).toHaveCount(11);
-    await page.goto('/worship');
+    await page.goto(routeUrl('/worship'));
     await expect(page.getByRole('heading', { name: 'Holy Matrimony', exact: true })).toBeVisible();
   });
 
   test('renders one-line Parish Notice ribbon when posted and auto-hides when cleared', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     const noticeBar = page.locator('#parish-notice-bar');
     await expect(noticeBar).toBeVisible();
     await expect(noticeBar).toContainText('PARISH NOTICE');
@@ -111,7 +115,7 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await page.route('**/rest/v1/special_notices**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
     );
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
   });
 });
@@ -122,13 +126,13 @@ test.describe('Supabase Outage Resilience & Security Boundary', () => {
   }) => {
     await page.route('**/*.supabase.co/**', (route) => route.abort('failed'));
 
-    await page.goto('/');
+    await page.goto(routeUrl('/'));
     const main = page.locator('main');
     await expect(main.getByText('Holy Qurbana & Novena Schedule')).toBeVisible();
     await expect(main.getByText('8:00 AM').first()).toBeVisible();
     await expect(main.getByText('10:30 AM').first()).toBeVisible();
 
-    await page.goto('/bulletins');
+    await page.goto(routeUrl('/bulletins'));
     await expect(page.locator('main h1')).toContainText('Weekly Bulletins');
     await expect(page.getByText('Fr. Rajeev Valiyaveettil').first()).toBeVisible();
   });
@@ -136,7 +140,7 @@ test.describe('Supabase Outage Resilience & Security Boundary', () => {
   test('legacy /admin route is retired (returns 404, zero Firebase scripts)', async ({
     page,
   }) => {
-    const res = await page.goto('/admin');
+    const res = await page.goto(routeUrl('/admin'));
     expect(res?.status()).toBe(404);
     const html = await page.content();
     expect(html).not.toContain('firebase');

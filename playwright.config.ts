@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const rawBase = (process.env.PUBLIC_BASE_PATH || '/').trim();
+const basePrefix = rawBase === '/' ? '' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -12,7 +15,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npx astro preview --host 127.0.0.1 --port 4321',
-    url: 'http://127.0.0.1:4321',
+    url: `http://127.0.0.1:4321${basePrefix || '/'}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60000,
   },
