@@ -33,10 +33,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run Python Liturgical Engine Unit Tests & Schema Validation
+      - name: Run Python Liturgical Engine Unit Tests, Schema Validation & 3-Layer Fact-Check
         run: |
           python -m unittest discover -s scripts/liturgy/tests -p "test_*.py" -v
           python scripts/liturgy/validate_liturgy.py
+          python scripts/liturgy/fact_check_liturgy.py
 
       - name: Security Gate — Verify Zero Legacy Firebase or Service-Role Secrets
         run: |

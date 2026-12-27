@@ -22,6 +22,21 @@ export interface LiturgicalSeasonMeta {
 export interface ReadingReference {
   label: string;
   reference: string;
+  theme?: string;
+  full_reference?: string;
+}
+
+export interface ReadingSet {
+  old_testament_1?: ReadingReference;
+  old_testament_2?: ReadingReference;
+  epistle: ReadingReference;
+  gospel: ReadingReference;
+}
+
+export interface AlternateReadingSet {
+  title: string;
+  notes?: string;
+  readings: ReadingSet;
 }
 
 export interface LiturgicalFeast {
@@ -43,19 +58,18 @@ export interface LiturgicalDay {
   fasting_observance: string;
   fasting_label_en: string;
   feasts: LiturgicalFeast[];
-  readings: {
-    old_testament_1: ReadingReference;
-    old_testament_2: ReadingReference;
-    epistle: ReadingReference;
-    gospel: ReadingReference;
-  };
+  readings: ReadingSet;
+  alternate_reading_sets?: AlternateReadingSet[];
   liturgical_notes: string;
+  source_attribution: string;
+  verification_status: 'official_panchangam' | 'official_cycle_projection';
 }
 
 export interface LiturgicalYearDataset {
   year: number;
   tradition: string;
   generated_at: string;
+  source_summary?: string;
   seasons: LiturgicalSeasonMeta[];
   days: LiturgicalDay[];
 }

@@ -47,7 +47,11 @@ export default function TodaysLiturgyIsland({
     day.readings.old_testament_2,
     day.readings.epistle,
     day.readings.gospel,
-  ];
+  ].filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+  const primaryFeastAlt = day.alternate_reading_sets?.find(
+    (a) => !a.title.endsWith('(Alternate)')
+  );
 
   return (
     <article
@@ -96,13 +100,13 @@ export default function TodaysLiturgyIsland({
           </span>
         </div>
 
-        {/* 4-Part Syro-Malabar Qurbana Readings (Tap to Open in Ephphatha) */}
+        {/* Syro-Malabar Qurbana Readings (Tap to Open in Ephphatha) */}
         <div className="mt-5 grid gap-2.5 border-t border-[#E3DCD2] pt-4 sm:grid-cols-2">
-          {readingRows.map((item, idx) => {
-            const isGospel = idx === 3;
+          {readingRows.map((item) => {
+            const isGospel = item.label.toLowerCase().includes('gospel');
             return (
               <a
-                key={item.label}
+                key={`${item.label}-${item.reference}`}
                 href={buildEphphathaReadingUrl(item.reference, item.label)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -130,10 +134,33 @@ export default function TodaysLiturgyIsland({
             );
           })}
         </div>
+
+        {/* Co-occurring Feast Proper Highlight (e.g., Feast of the Holy Family) */}
+        {primaryFeastAlt && (
+          <div className="mt-3 rounded-xl border border-[#C49A45]/45 bg-[#FEF9E7]/50 px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#1E3A5F]">
+                Also Today: {primaryFeastAlt.title}
+              </span>
+              <a
+                href={buildEphphathaReadingUrl(
+                  primaryFeastAlt.readings.gospel.reference,
+                  `${primaryFeastAlt.title} — Holy Gospel`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+              >
+                <span>Gospel: {primaryFeastAlt.readings.gospel.reference}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-5 flex items-center justify-between border-t border-[#E3DCD2] pt-4">
-        <span className="text-xs text-[#475569]">East Syriac Qurbana Lectionary</span>
+        <span className="text-xs text-[#475569]">Official Syro-Malabar Lectionary</span>
         <a
           href={liturgyHref}
           className="inline-flex items-center gap-1.5 text-sm font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"

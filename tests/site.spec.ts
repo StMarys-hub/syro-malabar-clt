@@ -85,10 +85,12 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(page.getByText('English & Malayalam Choirs')).toBeVisible();
     await expect(page.getByText('Launching Soon', { exact: true })).toBeVisible();
 
-    // Verify reading cards link directly to Ephphatha with ?ref= deep-link
+    // Verify reading cards link directly to Ephphatha with ?ref= deep-link (2 on weekdays, 4 on Sundays, 6-8+ with co-occurring feasts)
     await page.goto(routeUrl('/liturgy'));
     const ephphathaReadingLinks = page.locator('a[href*="stmarys-hub.github.io/Ephphatha/?ref="]');
-    await expect(ephphathaReadingLinks).toHaveCount(4);
+    const linkCount = await ephphathaReadingLinks.count();
+    expect(linkCount).toBeGreaterThanOrEqual(2);
+    await expect(page.getByText('Official Source:', { exact: false })).toBeVisible();
 
     // Verify Curated Gallery on Home + Full 11-Photo Gallery on /gallery + Holy Matrimony on /worship
     await page.goto(routeUrl('/'));

@@ -1,5 +1,6 @@
 import liturgy2026Raw from '../data/liturgy/2026.json';
 import liturgy2027Raw from '../data/liturgy/2027.json';
+import liturgy2028Raw from '../data/liturgy/2028.json';
 import seasonsRaw from '../data/liturgy/seasons.json';
 import type {
   LiturgicalDay,
@@ -13,11 +14,13 @@ export const LITURGICAL_SEASONS = seasonsRaw as LiturgicalSeasonMeta[];
 const DATASETS: Record<number, LiturgicalYearDataset> = {
   2026: liturgy2026Raw as LiturgicalYearDataset,
   2027: liturgy2027Raw as LiturgicalYearDataset,
+  2028: liturgy2028Raw as LiturgicalYearDataset,
 };
 
 export const ALL_LITURGICAL_DAYS: LiturgicalDay[] = [
   ...DATASETS[2026].days,
   ...DATASETS[2027].days,
+  ...DATASETS[2028].days,
 ];
 
 const DAY_MAP = new Map<string, LiturgicalDay>(

@@ -84,10 +84,19 @@ def validate_dataset(data: Dict[str, Any], schema: Dict[str, Any], source_name: 
             errors.append(f"{source_name}[{d_str}]: missing bilingual liturgical titles")
 
         readings = day.get("readings", {})
-        for r_key in ("old_testament_1", "old_testament_2", "epistle", "gospel"):
+        for r_key in ("epistle", "gospel"):
             item = readings.get(r_key, {})
             if not item.get("label") or not item.get("reference") or len(item["reference"].strip()) < 4:
-                errors.append(f"{source_name}[{d_str}]: missing or invalid reading '{r_key}'")
+                errors.append(f"{source_name}[{d_str}]: missing or invalid required reading '{r_key}'")
+        for opt_key in ("old_testament_1", "old_testament_2"):
+            if opt_key in readings:
+                item = readings[opt_key]
+                if not item.get("label") or not item.get("reference") or len(item["reference"].strip()) < 4:
+                    errors.append(f"{source_name}[{d_str}]: invalid optional reading '{opt_key}'")
+        if day.get("verification_status") not in ("official_panchangam", "official_cycle_projection"):
+            errors.append(f"{source_name}[{d_str}]: missing/invalid verification_status")
+        if not day.get("source_attribution"):
+            errors.append(f"{source_name}[{d_str}]: missing source_attribution")
 
     return errors
 
@@ -105,7 +114,7 @@ def main() -> int:
         errs = validate_dataset(data, schema, yf.name)
         all_errors.extend(errs)
         if not errs:
-            print(f"[validate] PASS: {yf.name} ({len(data['days'])} days, 9 seasons, all 4-part Qurbana readings verified)")
+            print(f"[validate] PASS: {yf.name} ({len(data['days'])} days, 9 seasons, official Qurbana readings & provenance verified)")
 
     if all_errors:
         for e in all_errors:

@@ -238,7 +238,7 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
               id="liturgy-date-input"
               type="date"
               min="2026-01-01"
-              max="2027-12-31"
+              max="2028-12-31"
               value={selectedIso}
               onChange={(e) => {
                 if (e.target.value) {
@@ -378,17 +378,22 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
               <ul className="mt-1.5 space-y-1">
                 {selectedDay.feasts.map((f) => (
                   <li key={f.name_en} className="text-sm font-bold text-[#1E3A5F]">
-                    {f.name_en}{' '}
-                    <span className="lang-ml font-normal text-[#475569]" lang="ml">
-                      ({f.name_ml})
-                    </span>
+                    {f.name_en}
+                    {f.name_ml && (
+                      <>
+                        {' '}
+                        <span className="lang-ml font-normal text-[#475569]" lang="ml">
+                          ({f.name_ml})
+                        </span>
+                      </>
+                    )}
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          {/* 4-Part Syro-Malabar Qurbana Bible Readings (Deep-linked to Ephphatha) */}
+          {/* Syro-Malabar Qurbana Bible Readings (Deep-linked to Ephphatha) */}
           <div className="mt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h4 className="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
@@ -404,44 +409,130 @@ export default function LiturgicalExplorerIsland({ initialDateIso }: Props) {
                 selectedDay.readings.old_testament_2,
                 selectedDay.readings.epistle,
                 selectedDay.readings.gospel,
-              ].map((r, idx) => {
-                const isGospel = idx === 3;
-                return (
-                  <a
-                    key={r.label}
-                    href={buildEphphathaReadingUrl(r.reference, r.label)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Read ${r.label}: ${r.reference} in Ephphatha Bible app`}
-                    className={`group flex flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5 hover:border-[#1E3A5F] hover:shadow-sm ${
-                      isGospel
-                        ? 'border-[#C49A45] bg-[#FEF9E7]/80'
-                        : 'border-[#E3DCD2] bg-[#FAF8F5]'
-                    }`}
-                  >
-                    <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A5616]">
-                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{r.label}</span>
+              ]
+                .filter((r): r is NonNullable<typeof r> => Boolean(r))
+                .map((r) => {
+                  const isGospel = r.label.toLowerCase().includes('gospel');
+                  return (
+                    <a
+                      key={`${r.label}-${r.reference}`}
+                      href={buildEphphathaReadingUrl(r.reference, r.label)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Read ${r.label}: ${r.reference} in Ephphatha Bible app`}
+                      className={`group flex flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5 hover:border-[#1E3A5F] hover:shadow-sm ${
+                        isGospel
+                          ? 'border-[#C49A45] bg-[#FEF9E7]/80'
+                          : 'border-[#E3DCD2] bg-[#FAF8F5]'
+                      }`}
+                    >
+                      <div>
+                        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A5616]">
+                          <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{r.label}</span>
+                        </p>
+                        <p className="mt-1.5 font-serif text-lg font-bold text-[#1E3A5F] group-hover:text-[#235789]">
+                          {r.reference}
+                        </p>
+                        {r.theme && (
+                          <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                            {r.theme}
+                          </p>
+                        )}
+                      </div>
+                      <p className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#235789] group-hover:text-[#1E3A5F]">
+                        <span>Read in Ephphatha</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </p>
-                      <p className="mt-1.5 font-serif text-lg font-bold text-[#1E3A5F] group-hover:text-[#235789]">
-                        {r.reference}
-                      </p>
-                    </div>
-                    <p className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#235789] group-hover:text-[#1E3A5F]">
-                      <span>Read in Ephphatha</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </p>
-                  </a>
-                );
-              })}
+                    </a>
+                  );
+                })}
             </div>
           </div>
 
-          {/* Season Context & Liturgical Note */}
+          {/* Co-Occurring Feast / Proper Reading Sets (e.g., Feast of the Holy Family) */}
+          {selectedDay.alternate_reading_sets &&
+            selectedDay.alternate_reading_sets.length > 0 && (
+              <div className="mt-6 space-y-4">
+                {selectedDay.alternate_reading_sets.map((altSet) => {
+                  const altItems = [
+                    altSet.readings.old_testament_1,
+                    altSet.readings.old_testament_2,
+                    altSet.readings.epistle,
+                    altSet.readings.gospel,
+                  ].filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+                  return (
+                    <div
+                      key={altSet.title}
+                      className="rounded-xl border border-[#C49A45]/45 bg-[#FEF9E7]/40 p-4 sm:p-5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="font-serif text-lg font-bold text-[#1E3A5F]">
+                          {altSet.title}
+                        </h4>
+                        <span className="text-[11px] font-bold tracking-wider uppercase text-[#7A5616]">
+                          Feast Proper Readings
+                        </span>
+                      </div>
+                      {altSet.notes && (
+                        <p className="mt-1 text-xs text-[#475569]">{altSet.notes}</p>
+                      )}
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {altItems.map((r) => {
+                          const isGospel = r.label.toLowerCase().includes('gospel');
+                          return (
+                            <a
+                              key={`${altSet.title}-${r.label}-${r.reference}`}
+                              href={buildEphphathaReadingUrl(
+                                r.reference,
+                                `${altSet.title} — ${r.label}`
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Read ${altSet.title} ${r.label}: ${r.reference} in Ephphatha Bible app`}
+                              className={`group flex flex-col justify-between rounded-xl border p-3.5 transition hover:-translate-y-0.5 hover:border-[#1E3A5F] hover:shadow-xs ${
+                                isGospel
+                                  ? 'border-[#C49A45] bg-white'
+                                  : 'border-[#E3DCD2] bg-white/85'
+                              }`}
+                            >
+                              <div>
+                                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#7A5616]">
+                                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                  <span>{r.label}</span>
+                                </p>
+                                <p className="mt-1 font-serif text-base font-bold text-[#1E3A5F] group-hover:text-[#235789]">
+                                  {r.reference}
+                                </p>
+                                {r.theme && (
+                                  <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                                    {r.theme}
+                                  </p>
+                                )}
+                              </div>
+                              <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#235789] group-hover:text-[#1E3A5F]">
+                                <span>Read in Ephphatha</span>
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                              </p>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+          {/* Season Context & Official Source Provenance */}
           <div className="mt-6 rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4 text-sm text-[#475569]">
             <p className="font-semibold text-[#1E3A5F]">{selectedDay.liturgical_notes}</p>
             <p className="mt-1">{selectedSeason.description}</p>
+            <p className="mt-3 border-t border-[#E3DCD2] pt-2.5 text-xs text-[#64748B]">
+              <span className="font-bold text-[#1E3A5F]">Official Source:</span>{' '}
+              {selectedDay.source_attribution}
+            </p>
           </div>
         </div>
       </div>

@@ -7,7 +7,7 @@ from pathlib import Path
 LITURGY_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(LITURGY_DIR))
 
-from generate_liturgy import generate_year_dataset  # noqa: E402
+from generate_liturgy import generate_year_dataset, load_official_sources  # noqa: E402
 from syro_malabar_calendar import (  # noqa: E402
     build_year_anchors,
     compute_easter,
@@ -35,7 +35,8 @@ class TestSyroMalabarLiturgyEngine(unittest.TestCase):
         self.assertEqual(anchors.passion_friday, date(2026, 4, 3))
         self.assertEqual(anchors.pentecost_sunday, date(2026, 5, 24))
 
-        dataset = generate_year_dataset(2026)
+        official_days, cycle_index = load_official_sources()
+        dataset = generate_year_dataset(2026, official_days, cycle_index)
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         errors = validate_dataset(dataset, schema, "2026.json")
         self.assertEqual(errors, [])
@@ -49,9 +50,17 @@ class TestSyroMalabarLiturgyEngine(unittest.TestCase):
         self.assertTrue(by_date["2026-08-15"]["is_day_of_obligation"])
         self.assertEqual(by_date["2026-12-25"]["season_id"], "yalda")
         self.assertEqual(by_date["2026-12-26"]["season_id"], "yalda")
+        # Verify official Synod Panchangam Dec 27, 2026 readings (First Sunday of Nativity + Holy Family)
+        dec27 = by_date["2026-12-27"]
+        self.assertEqual(dec27["verification_status"], "official_panchangam")
+        self.assertEqual(dec27["readings"]["gospel"]["reference"], "Matthew 2:1–12")
+        hf_sets = [a for a in dec27.get("alternate_reading_sets", []) if "Holy Family" in a["title"]]
+        self.assertTrue(hf_sets)
+        self.assertEqual(hf_sets[0]["readings"]["gospel"]["reference"], "Matthew 2:13–14, 19–23")
 
     def test_leap_year_2028_validation(self) -> None:
-        dataset = generate_year_dataset(2028)
+        official_days, cycle_index = load_official_sources()
+        dataset = generate_year_dataset(2028, official_days, cycle_index)
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         errors = validate_dataset(dataset, schema, "2028.json")
         self.assertEqual(errors, [])
