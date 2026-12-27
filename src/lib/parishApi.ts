@@ -175,20 +175,31 @@ export async function fetchLiveRegularSchedules(): Promise<{
     }));
 
     if (rows.length > 0) {
-      // Ensure verified Sunday 8:00 AM Malayalam Holy Qurbana is never omitted if deactivated/missing in remote DB
-      const hasSunday8amQurbana = rows.some(
+      // Sunday 8:00 AM is strictly Holy Qurbana (Malayalam); filter out any stale "8:00 AM Adoration & Rosary" row from remote DB
+      const filteredRows = rows.filter(
+        (r) =>
+          !(
+            /sun/i.test(r.day_label) &&
+            /8:00/i.test(r.time_label) &&
+            /adoration|rosary/i.test(r.title) &&
+            !/qurbana|mass/i.test(r.title)
+          )
+      );
+
+      const hasSunday8amQurbana = filteredRows.some(
         (r) =>
           /sun/i.test(r.day_label) &&
           /8:00/i.test(r.time_label) &&
           /qurbana|mass/i.test(r.title)
       );
+
       const normalized = hasSunday8amQurbana
-        ? rows
+        ? filteredRows
         : [
             {
               id: 'verified-sun-8am-qurbana',
               sort_order: 1,
-              group_name: rows[0]?.group_name || 'Sunday Holy Qurbana',
+              group_name: filteredRows[0]?.group_name || 'Sunday Holy Qurbana',
               day_label: 'Sundays',
               time_label: '8:00 AM',
               title: 'Holy Qurbana (Malayalam)',
@@ -196,7 +207,7 @@ export async function fetchLiveRegularSchedules(): Promise<{
               notes: null,
               is_active: true,
             },
-            ...rows,
+            ...filteredRows,
           ];
       writeLocalCache(CACHE_KEYS.schedules, normalized);
       return { schedules: normalized, source: 'live' };

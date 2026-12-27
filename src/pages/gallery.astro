@@ -1,0 +1,28 @@
+---
+import ParishGalleryIsland from '../components/islands/ParishGalleryIsland';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { PARISH_GALLERY_BASE } from '../data/parishContent';
+import { withBase } from '../lib/paths';
+
+const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
+  ...item,
+  src: withBase(item.src),
+}));
+---
+
+<BaseLayout
+  title="Photo Gallery — Church, Sanctuary & Parish Events"
+  description="Browse photos of St. Mary's Syro-Malabar Catholic Church in Charlotte—our consecrated Madbaha sanctuary, Marian Grotto, Parish Feast (Thirunnal) processions, Holy Week liturgies, and CCD family."
+  currentPath="/gallery"
+>
+  <PageHero
+    eyebrow="Parish Moments"
+    title="Church & Events Photo Gallery"
+    subtitle="Explore moments of worship, faith formation, annual Thirunnal processions, Holy Week liturgies, and community fellowship at St. Mary's Charlotte."
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <ParishGalleryIsland client:load items={galleryItems} />
+  </section>
+</BaseLayout>

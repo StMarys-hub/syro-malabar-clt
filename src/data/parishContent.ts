@@ -600,15 +600,19 @@ export const PARISH_APPS: readonly ParishAppCardItem[] = [
     secondaryLinks: [],
   },
   {
-    id: 'choir-hymnal',
+    id: 'choir-scheduler',
     status: 'coming_soon',
-    badge: 'Upcoming Ministry App',
-    name: "St. Mary's Choir & Liturgical Hymnal",
-    tagline: 'Qurbana Hymns, Setlists & Rehearsal Companion',
+    badge: 'For Choir Team & Members',
+    name: "St. Mary's Choir Team App",
+    tagline: 'Choir Scheduling, Song Lists & English / Malayalam Teams',
     url: '',
     description:
-      'Upcoming digital hymnal and choir workspace featuring Holy Qurbana songs, seasonal feast hymns, Malayalam & Manglish lyrics, scales/chords, and weekly choir setlists.',
-    highlights: ['Qurbana & Feast Hymns', 'Weekly Choir Setlists', 'Low-Glare Choir Reader'],
+      'Built specifically for parish choir members and coordinators to schedule choir teams for Sundays, weekdays, and special feast days—organizing song lists, rehearsals, and both English and Malayalam Choir rosters.',
+    highlights: [
+      'Member & Day Scheduling',
+      'English & Malayalam Choirs',
+      'Songs & Special Feast Days',
+    ],
     secondaryLinks: [],
   },
 ];

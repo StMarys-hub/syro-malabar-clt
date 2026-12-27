@@ -4,9 +4,17 @@ import type { ParishGalleryItem } from '../../data/parishContent';
 
 interface Props {
   items: readonly ParishGalleryItem[];
+  compact?: boolean;
+  galleryHref?: string;
+  totalCount?: number;
 }
 
-export default function ParishGalleryIsland({ items }: Props) {
+export default function ParishGalleryIsland({
+  items,
+  compact = false,
+  galleryHref,
+  totalCount,
+}: Props) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -19,9 +27,9 @@ export default function ParishGalleryIsland({ items }: Props) {
   }, [items]);
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'All') return items;
+    if (compact || activeCategory === 'All') return items;
     return items.filter((it) => it.category === activeCategory);
-  }, [items, activeCategory]);
+  }, [items, activeCategory, compact]);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -59,25 +67,34 @@ export default function ParishGalleryIsland({ items }: Props) {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery photos">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setActiveCategory(cat);
-                setLightboxIdx(null);
-              }}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                activeCategory === cat
-                  ? 'bg-[#1E3A5F] text-white'
-                  : 'border border-[#E3DCD2] bg-white text-[#1E293B] hover:bg-[#EEF3F8]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        {compact && galleryHref ? (
+          <a
+            href={galleryHref}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#13294B]"
+          >
+            <span>View All {totalCount ?? items.length} Parish Photos →</span>
+          </a>
+        ) : (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery photos">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setLightboxIdx(null);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  activeCategory === cat
+                    ? 'bg-[#1E3A5F] text-white'
+                    : 'border border-[#E3DCD2] bg-white text-[#1E293B] hover:bg-[#EEF3F8]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Photo Grid */}

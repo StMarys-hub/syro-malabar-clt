@@ -7,6 +7,7 @@ const CORE_ROUTES = [
   { path: '/bulletins', heading: 'Weekly Bulletins & Parish Notices' },
   { path: '/ministries', heading: 'Ministries & Family Units' },
   { path: '/apps', heading: "St. Mary's Parish Apps" },
+  { path: '/gallery', heading: 'Church & Events Photo Gallery' },
   { path: '/about', heading: "About St. Mary's Parish" },
   { path: '/contact', heading: 'Contact & Visit Us' },
 ];
@@ -68,20 +69,23 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(page.getByText('Holy Day of Obligation')).toBeVisible();
   });
 
-  test('renders upcoming Choir & Liturgical Hymnal app space on Home and /apps', async ({
+  test('renders upcoming Choir Team app space on Home and /apps', async ({
     page,
   }) => {
     await page.goto('/');
-    await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
+    await expect(page.getByText("St. Mary's Choir Team App")).toBeVisible();
     await expect(page.getByText('Coming Soon').first()).toBeVisible();
 
     await page.goto('/apps');
-    await expect(page.getByText("St. Mary's Choir & Liturgical Hymnal")).toBeVisible();
+    await expect(page.getByText("St. Mary's Choir Team App")).toBeVisible();
+    await expect(page.getByText('English & Malayalam Choirs')).toBeVisible();
     await expect(page.getByText('Reserved Space • Launching Soon')).toBeVisible();
 
-    // Verify Church & Events Gallery on Home + Holy Matrimony label on /worship
+    // Verify Curated Gallery on Home + Full 11-Photo Gallery on /gallery + Holy Matrimony on /worship
     await page.goto('/');
-    await expect(page.getByText('Our Church & Events Gallery')).toBeVisible();
+    await expect(page.getByText('View All 11 Parish Photos →')).toBeVisible();
+    await page.goto('/gallery');
+    await expect(page.locator('#main-content img')).toHaveCount(11);
     await page.goto('/worship');
     await expect(page.getByRole('heading', { name: 'Holy Matrimony', exact: true })).toBeVisible();
   });
