@@ -153,6 +153,34 @@ export interface SpecialNoticeLink {
   url: string;
 }
 
+export type WebsiteDisplayMode = 'ticker_only' | 'poster_spotlight' | 'banner_and_poster';
+
+export interface WebsiteSpotlightConfig {
+  enabled: boolean;
+  displayMode: WebsiteDisplayMode;
+  tickerText?: string | null;
+  startsAt?: string | null;
+  expiresAt?: string | null;
+}
+
+export interface WebsiteSpotlightNotice {
+  id: string;
+  title: string;
+  category_badge: string;
+  summary_preview: string;
+  description: string;
+  event_date_label?: string | null;
+  location_label?: string | null;
+  flyer_url?: string | null;
+  flyer_mime_type?: string | null;
+  display_mode: WebsiteDisplayMode;
+  ticker_text: string;
+  starts_at?: string | null;
+  expires_at: string;
+  is_pinned: boolean;
+  published_at: string;
+}
+
 export interface SpecialNotice {
   id: string;
   title: string;
@@ -162,6 +190,7 @@ export interface SpecialNotice {
   event_date_label?: string | null;
   location_label?: string | null;
   flyer_url?: string | null;
+  flyer_mime_type?: string | null;
   external_links: SpecialNoticeLink[];
   sign_off: string;
   is_pinned: boolean;

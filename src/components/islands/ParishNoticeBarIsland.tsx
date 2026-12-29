@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getCharlotteDateIso } from '../../lib/liturgySeasons';
-import { fetchLiveSpecialNotices } from '../../lib/parishApi';
+import {
+  fetchActiveWebsiteSpotlights,
+  fetchLiveSpecialNotices,
+} from '../../lib/parishApi';
 import {
   type ParsedParishNotice,
   parseParishNoticeText,
@@ -25,6 +28,26 @@ export default function ParishNoticeBarIsland({
     let active = true;
 
     async function syncNotice() {
+      // 1. Prioritize active time-bounded Website Spotlight ticker from the Parish App
+      try {
+        const spotlights = await fetchActiveWebsiteSpotlights();
+        if (!active) return;
+        const tickerSpotlight = spotlights.find(
+          (s) => s.display_mode === 'ticker_only' || s.display_mode === 'banner_and_poster'
+        );
+        if (tickerSpotlight && tickerSpotlight.ticker_text) {
+          setNotice({
+            badge: (tickerSpotlight.category_badge || 'SPECIAL NOTICE').toUpperCase(),
+            message: tickerSpotlight.ticker_text,
+            href: bulletinsHref,
+            linkLabel: 'Details →',
+          });
+          return;
+        }
+      } catch {
+        // Continue to parish-notice.txt fallback
+      }
+
       const todayIso = getCharlotteDateIso();
       let fromFile: ParsedParishNotice | null = null;
 

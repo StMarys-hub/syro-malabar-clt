@@ -6,6 +6,7 @@ import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
 import ParishGalleryIsland from '../components/islands/ParishGalleryIsland';
 import ParishNoticeBarIsland from '../components/islands/ParishNoticeBarIsland';
 import TodaysLiturgyIsland from '../components/islands/TodaysLiturgyIsland';
+import WebsiteSpotlightIsland from '../components/islands/WebsiteSpotlightIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import MarThomaCross from '../components/ui/MarThomaCross.astro';
 import {
@@ -171,6 +172,12 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
     client:load
     initialRawText={initialNoticeRaw}
     noticeTxtUrl={withBase('/parish-notice.txt')}
+    bulletinsHref={withBase('/bulletins')}
+  />
+
+  <!-- Featured Time-Bounded Parish Event Poster Spotlight (auto-hides when none active or expired on reload) -->
+  <WebsiteSpotlightIsland
+    client:load
     bulletinsHref={withBase('/bulletins')}
   />
 

@@ -9,6 +9,8 @@ import type {
   RegularScheduleItem,
   SpecialNotice,
   SpecialNoticeLink,
+  WebsiteDisplayMode,
+  WebsiteSpotlightNotice,
   WeeklyBulletin,
 } from '../types/parish';
 import { sanitizeActionUrl, sanitizePlainText } from './sanitize';
@@ -290,6 +292,142 @@ export async function fetchLiveSpecialNotices(limit = 4): Promise<{
       return { notices: cached.slice(0, limit), source: 'cache' };
     }
     return { notices: [], source: 'fallback' };
+  }
+}
+
+function normalizeDisplayMode(raw: unknown): WebsiteDisplayMode {
+  if (raw === 'ticker_only' || raw === 'poster_spotlight' || raw === 'banner_and_poster') {
+    return raw;
+  }
+  return 'banner_and_poster';
+}
+
+function isSpotlightActiveNow(startsAt: string | null | undefined, expiresAt: string | null | undefined, nowMs: number): boolean {
+  const endMs = expiresAt ? Date.parse(expiresAt) : Number.NaN;
+  if (!Number.isFinite(endMs) || nowMs >= endMs) return false;
+  if (startsAt) {
+    const startMs = Date.parse(startsAt);
+    if (Number.isFinite(startMs) && nowMs < startMs) return false;
+  }
+  return true;
+}
+
+/**
+ * Fetches currently active, time-bounded Website Spotlight notices (ticker & featured poster).
+ * Prefers the least-privilege `public_website_notices` view and gracefully falls back to
+ * `special_notices.structured_blocks.websiteSpotlight` when the SQL migration is not yet applied.
+ * Always enforces [startsAt, expiresAt) on page load/reload.
+ */
+export async function fetchActiveWebsiteSpotlights(): Promise<WebsiteSpotlightNotice[]> {
+  if (!isSupabaseConfigured) {
+    return [];
+  }
+
+  const nowMs = Date.now();
+
+  // 1. Try dedicated server-filtered view `public_website_notices` first
+  try {
+    const viewRows = await supabaseRestGet<Record<string, unknown>>('public_website_notices', {
+      select: '*',
+      limit: '6',
+    });
+
+    const mapped = (viewRows ?? [])
+      .map((raw): WebsiteSpotlightNotice | null => {
+        const startsAt = raw.website_starts_at ? String(raw.website_starts_at) : null;
+        const expiresAt = raw.website_expires_at ? String(raw.website_expires_at) : null;
+        if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) return null;
+
+        const title = sanitizePlainText(raw.title, 200);
+        const eventDate = raw.event_date_label ? sanitizePlainText(raw.event_date_label, 140) : null;
+        const rawTicker = sanitizePlainText(raw.ticker_text, 220);
+        const tickerText =
+          rawTicker || (eventDate ? `${title} — ${eventDate}` : title);
+
+        return {
+          id: sanitizePlainText(raw.id, 80),
+          title,
+          category_badge: sanitizePlainText(raw.category_badge, 60) || 'Special Notice',
+          summary_preview: sanitizePlainText(raw.summary_preview, 400),
+          description: sanitizePlainText(raw.description ?? raw.summary_preview, 1200),
+          event_date_label: eventDate,
+          location_label: raw.location_label ? sanitizePlainText(raw.location_label, 160) : null,
+          flyer_url: sanitizeActionUrl(raw.flyer_url),
+          flyer_mime_type: raw.flyer_mime_type ? sanitizePlainText(raw.flyer_mime_type, 80) : null,
+          display_mode: normalizeDisplayMode(raw.website_display_mode),
+          ticker_text: tickerText,
+          starts_at: startsAt,
+          expires_at: expiresAt,
+          is_pinned: Boolean(raw.is_pinned),
+          published_at: sanitizePlainText(raw.published_at, 40),
+        };
+      })
+      .filter((x): x is WebsiteSpotlightNotice => x !== null);
+
+    return mapped;
+  } catch {
+    // Fall through to structured_blocks.websiteSpotlight compatibility path
+  }
+
+  // 2. Fallback: read `special_notices` and extract `structured_blocks.websiteSpotlight`
+  try {
+    const rows = await supabaseRestGet<Record<string, unknown>>('special_notices', {
+      select:
+        'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,flyer_mime_type,is_pinned,published_at',
+      status: 'eq.published',
+      order: 'is_pinned.desc,created_at.desc',
+      limit: '12',
+    });
+
+    const activeList: WebsiteSpotlightNotice[] = [];
+    for (const raw of rows ?? []) {
+      const blocks =
+        raw.structured_blocks && typeof raw.structured_blocks === 'object'
+          ? (raw.structured_blocks as Record<string, unknown>)
+          : {};
+      const cfg =
+        blocks.websiteSpotlight && typeof blocks.websiteSpotlight === 'object'
+          ? (blocks.websiteSpotlight as Record<string, unknown>)
+          : null;
+      if (!cfg || !cfg.enabled) continue;
+
+      const startsAt = cfg.startsAt ? String(cfg.startsAt) : null;
+      const expiresAt = cfg.expiresAt ? String(cfg.expiresAt) : null;
+      if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) continue;
+
+      const title = sanitizePlainText(raw.title, 200);
+      const eventDate = blocks.eventDateLabel
+        ? sanitizePlainText(blocks.eventDateLabel, 140)
+        : null;
+      const customTicker = cfg.tickerText ? sanitizePlainText(cfg.tickerText, 220) : '';
+      const tickerText =
+        customTicker || (eventDate ? `${title} — ${eventDate}` : title);
+
+      activeList.push({
+        id: sanitizePlainText(raw.id, 80),
+        title,
+        category_badge: sanitizePlainText(raw.category_badge, 60) || 'Special Notice',
+        summary_preview: sanitizePlainText(raw.summary_preview, 400),
+        description: sanitizePlainText(raw.raw_message || raw.summary_preview, 1200),
+        event_date_label: eventDate,
+        location_label: blocks.locationLabel ? sanitizePlainText(blocks.locationLabel, 160) : null,
+        flyer_url: sanitizeActionUrl(raw.flyer_url),
+        flyer_mime_type: raw.flyer_mime_type ? sanitizePlainText(raw.flyer_mime_type, 80) : null,
+        display_mode: normalizeDisplayMode(cfg.displayMode),
+        ticker_text: tickerText,
+        starts_at: startsAt,
+        expires_at: expiresAt,
+        is_pinned: Boolean(raw.is_pinned),
+        published_at: sanitizePlainText(raw.published_at, 40),
+      });
+    }
+
+    return activeList.sort((a, b) => {
+      if (a.is_pinned !== b.is_pinned) return a.is_pinned ? -1 : 1;
+      return Date.parse(a.expires_at) - Date.parse(b.expires_at);
+    });
+  } catch {
+    return [];
   }
 }
 

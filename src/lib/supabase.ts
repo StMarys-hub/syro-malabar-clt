@@ -16,7 +16,12 @@ export const isSupabaseConfigured = Boolean(
  * - Enforces a 6-second AbortController timeout so slow networks fall back cleanly.
  */
 export async function supabaseRestGet<T>(
-  table: 'weekly_bulletins' | 'regular_schedules' | 'special_notices' | 'ministry_updates',
+  table:
+    | 'weekly_bulletins'
+    | 'regular_schedules'
+    | 'special_notices'
+    | 'ministry_updates'
+    | 'public_website_notices',
   params: Record<string, string>,
   timeoutMs = 6000
 ): Promise<T[]> {
