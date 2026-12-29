@@ -9,9 +9,9 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 
-// Streamlined 6-item primary navigation (Bulletins, Apps & Gallery linked via Homepage, Mobile Drawer & Footer)
+// Option 1 UX Navigation: Home on left, About & Contact on right, single Parish Apps CTA pill
 const navItems = [
-  { label: 'Visit', href: '/visit' },
+  { label: 'Home', href: '/' },
   { label: 'Worship', href: '/worship' },
   { label: 'Liturgy', href: '/liturgy' },
   { label: 'Ministries', href: '/ministries' },
@@ -20,6 +20,7 @@ const navItems = [
 ];
 
 const mobileExtraLinks = [
+  { label: 'Plan Your First Visit', href: '/visit' },
   { label: 'Weekly Bulletins', href: '/bulletins' },
   { label: 'Parish Apps', href: '/apps' },
   { label: 'Photo Gallery', href: '/gallery' },
@@ -169,13 +170,12 @@ function isActive(href: string): boolean {
           })
         }
         <a
-          href={SOCIAL_LINKS.parishApp}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={withBase('/apps')}
+          aria-current={isActive('/apps') ? 'page' : undefined}
           class="ml-2 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C49A45]/45 bg-gradient-to-b from-[#1E3A5F] to-[#13294B] px-4 py-2 text-sm font-bold text-white shadow-xs transition hover:from-[#23456f] hover:to-[#1E3A5F]"
         >
           <MarThomaCross size={16} class="text-[#C49A45]" />
-          <span>Parish App</span>
+          <span>Parish Apps</span>
         </a>
       </nav>
 
@@ -190,13 +190,11 @@ function isActive(href: string): boolean {
           മലയാളം
         </button>
         <a
-          href={SOCIAL_LINKS.parishApp}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={withBase('/apps')}
           class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#C49A45]/45 bg-[#1E3A5F] px-3.5 py-2 text-xs font-bold text-white sm:text-sm"
         >
           <MarThomaCross size={14} class="text-[#C49A45]" />
-          <span>App</span>
+          <span>Apps</span>
         </a>
         <button
           id="mobile-nav-toggle"
@@ -225,7 +223,7 @@ function isActive(href: string): boolean {
   >
     <ul class="grid gap-1">
       {
-        [{ label: 'Home', href: '/' }, ...navItems, ...mobileExtraLinks].map((item) => {
+        [...navItems, ...mobileExtraLinks].map((item) => {
           const active = isActive(item.href);
           return (
             <li>

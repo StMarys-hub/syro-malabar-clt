@@ -4,7 +4,7 @@ import RevealPhoneIsland from '../components/islands/RevealPhoneIsland';
 import SiteOverrideTextIsland from '../components/islands/SiteOverrideTextIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import PageHero from '../components/ui/PageHero.astro';
-import { SACRAMENTS_LIST, SOCIAL_LINKS, VERIFIED_PARISH_INFO } from '../data/parishContent';
+import { SACRAMENTS_LIST, VERIFIED_PARISH_INFO } from '../data/parishContent';
 import { withBase } from '../lib/paths';
 ---
 
@@ -40,14 +40,6 @@ import { withBase } from '../lib/paths';
           />
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <a
-            href={SOCIAL_LINKS.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-4 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
-          >
-            Watch Sunday Livestream ↗
-          </a>
           <a
             href={withBase('/visiting-priests')}
             class="inline-flex rounded-full border border-[#C49A45]/50 bg-[#FEF9E7]/70 px-4 py-1.5 text-xs font-bold text-[#7A5616] hover:bg-[#FEF9E7]"
