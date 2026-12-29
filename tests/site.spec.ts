@@ -57,7 +57,7 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
   }) => {
     await page.goto(routeUrl('/'));
     await expect(page.getByText("Today's Syro-Malabar Liturgy & Readings")).toBeVisible();
-    await expect(page.getByText('Holy Gospel (Ewangelion)')).toBeVisible();
+    await expect(page.getByText('Holy Gospel (Evangelion)')).toBeVisible();
 
     await page.goto(routeUrl('/liturgy'));
     await expect(
@@ -104,18 +104,23 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
   test('renders one-line Parish Notice ribbon when posted and auto-hides when cleared', async ({
     page,
   }) => {
+    // Isolate parish-notice.txt behavior from any live Supabase spotlight/special notices
+    await page.route('**/rest/v1/public_website_notices**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+    );
+    await page.route('**/rest/v1/special_notices**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+    );
+
     await page.goto(routeUrl('/'));
     const noticeBar = page.locator('#parish-notice-bar');
     await expect(noticeBar).toBeVisible();
     await expect(noticeBar).toContainText('PARISH NOTICE');
     await expect(noticeBar).toContainText('Christmas Eve Qurbana');
 
-    // Simulate clearing parish-notice.txt and no pinned Supabase notice -> bar hides cleanly
+    // Simulate clearing parish-notice.txt -> bar hides cleanly
     await page.route('**/parish-notice.txt', (route) =>
       route.fulfill({ status: 200, contentType: 'text/plain', body: '# No active notice\n' })
-    );
-    await page.route('**/rest/v1/special_notices**', (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
     );
     await page.goto(routeUrl('/'));
     await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
