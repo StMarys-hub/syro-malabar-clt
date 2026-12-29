@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import type { ParishGalleryItem } from '../../data/parishContent';
+import MediaLightbox, { type LightboxMediaItem } from './MediaLightbox';
 
 interface Props {
   items: readonly ParishGalleryItem[];
@@ -56,26 +57,18 @@ export default function ParishGalleryIsland({
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        setLightboxIdx(null);
-      } else if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) =>
-          prev === null ? null : (prev + 1) % filtered.length
-        );
-      } else if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) =>
-          prev === null ? null : (prev - 1 + filtered.length) % filtered.length
-        );
-      }
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx, filtered.length]);
-
-  const activePhoto = lightboxIdx !== null ? filtered[lightboxIdx] : null;
+  const lightboxItems: LightboxMediaItem[] = useMemo(
+    () =>
+      filtered.map((item) => ({
+        src: item.src,
+        alt: item.alt,
+        title: item.title,
+        category: item.category,
+        caption: item.caption,
+        metaPrimary: item.dateLabel,
+      })),
+    [filtered]
+  );
 
   return (
     <div>
@@ -199,85 +192,13 @@ export default function ParishGalleryIsland({
         ))}
       </div>
 
-      {/* Accessible Full-Screen Lightbox Modal */}
-      {activePhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.title}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-[#0B192F]/90 p-4 backdrop-blur-xs"
-          onClick={() => setLightboxIdx(null)}
-        >
-          <div
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#13294B] text-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div>
-                <span className="text-[11px] font-extrabold tracking-wider uppercase text-[#F5DEB3]">
-                  {activePhoto.category}
-                </span>
-                <h3 className="font-serif text-xl font-bold text-white">
-                  {activePhoto.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(null)}
-                aria-label="Close photo viewer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="relative flex max-h-[68vh] items-center justify-center bg-black/50 p-2 sm:p-4">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                className="max-h-[64vh] w-auto rounded-lg object-contain"
-              />
-              {filtered.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIdx((prev) =>
-                        prev === null ? 0 : (prev - 1 + filtered.length) % filtered.length
-                      )
-                    }
-                    aria-label="Previous photo"
-                    className="absolute left-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#13294B]/85 text-white ring-1 ring-white/20 hover:bg-[#1E3A5F]"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIdx((prev) =>
-                        prev === null ? 0 : (prev + 1) % filtered.length
-                      )
-                    }
-                    aria-label="Next photo"
-                    className="absolute right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#13294B]/85 text-white ring-1 ring-white/20 hover:bg-[#1E3A5F]"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-sm text-slate-200">
-              <p>{activePhoto.caption}</p>
-              {activePhoto.dateLabel && (
-                <span className="text-xs font-bold text-[#F5DEB3]">
-                  {activePhoto.dateLabel}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Accessible Unified Sanctuary Lightbox Modal */}
+      <MediaLightbox
+        items={lightboxItems}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onNavigate={(nextIdx) => setLightboxIdx(nextIdx)}
+      />
     </div>
   );
 }

@@ -236,7 +236,7 @@ export async function fetchLiveSpecialNotices(limit = 4): Promise<{
   try {
     const data = await supabaseRestGet<Record<string, unknown>>('special_notices', {
       select:
-        'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,sign_off,is_pinned,published_at',
+        'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,flyer_mime_type,sign_off,is_pinned,published_at',
       status: 'eq.published',
       order: 'is_pinned.desc,created_at.desc',
       limit: String(limit),
@@ -277,6 +277,7 @@ export async function fetchLiveSpecialNotices(limit = 4): Promise<{
           ? sanitizePlainText(blocks.locationLabel, 160)
           : null,
         flyer_url: sanitizeActionUrl(raw.flyer_url),
+        flyer_mime_type: raw.flyer_mime_type ? sanitizePlainText(raw.flyer_mime_type, 80) : null,
         external_links: externalLinks,
         sign_off: sanitizePlainText(raw.sign_off, 100) || 'Fr. Rajeev Valiyaveettil',
         is_pinned: Boolean(raw.is_pinned),

@@ -1,5 +1,16 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Bell, Calendar, ChevronDown, ChevronUp, ExternalLink, MapPin, Pin, Radio } from 'lucide-react';
+import {
+  Bell,
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  Expand,
+  ExternalLink,
+  FileText,
+  MapPin,
+  Pin,
+  Radio,
+} from 'lucide-react';
 import { FALLBACK_WEEKLY_BULLETIN, SOCIAL_LINKS } from '../../data/parishContent';
 import { fetchLiveBulletins, fetchLiveSpecialNotices } from '../../lib/parishApi';
 import { sanitizeActionUrl } from '../../lib/sanitize';
@@ -9,6 +20,7 @@ import type {
   SpecialNotice,
   WeeklyBulletin,
 } from '../../types/parish';
+import MediaLightbox, { isImageFlyer, type LightboxMediaItem } from './MediaLightbox';
 
 interface Props {
   mode: 'home' | 'full';
@@ -162,9 +174,26 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
   const [selectedBulletinIdx, setSelectedBulletinIdx] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [expandedNoticeIds, setExpandedNoticeIds] = useState<Record<string, boolean>>({});
+  const [lightboxFlyer, setLightboxFlyer] = useState<LightboxMediaItem | null>(null);
 
   function toggleNoticeExpanded(id: string) {
     setExpandedNoticeIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  function openNoticeFlyerLightbox(notice: SpecialNotice) {
+    if (!notice.flyer_url) return;
+    setLightboxFlyer({
+      src: notice.flyer_url,
+      alt: `${notice.title} flyer`,
+      title: notice.title,
+      category: notice.category_badge || 'Parish Notice',
+      caption: notice.summary_preview && notice.summary_preview !== notice.title
+        ? notice.summary_preview
+        : undefined,
+      metaPrimary: notice.event_date_label || undefined,
+      metaSecondary: notice.location_label || undefined,
+      openOriginalUrl: notice.flyer_url,
+    });
   }
 
   useEffect(() => {
@@ -237,11 +266,12 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
               mode === 'home' &&
               Boolean(fullText) &&
               (fullText.length > previewText.length + 12 || previewText.endsWith('...'));
+            const hasImageFlyer = isImageFlyer(notice.flyer_url, notice.flyer_mime_type);
 
             return (
               <article
                 key={notice.id}
-                className="rounded-2xl border border-[#C49A45]/75 border-l-4 border-l-[#8C1D2C] bg-[#FEF9E7] p-5 shadow-xs sm:p-6"
+                className="rounded-2xl border border-[#C49A45]/55 border-l-4 border-l-[#8C1D2C] bg-gradient-to-br from-[#FFFDF7] via-[#FFFBF0] to-[#FEF9E7]/85 p-5 shadow-[0_8px_24px_-12px_rgba(19,41,75,0.10)] sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -260,12 +290,47 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                   )}
                 </div>
 
-                <h3 className="mt-2.5 font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
-                  {notice.title}
-                </h3>
+                <div
+                  className={
+                    hasImageFlyer
+                      ? 'mt-2.5 grid grid-cols-1 gap-5 md:grid-cols-[1fr_188px] md:items-start lg:grid-cols-[1fr_210px]'
+                      : 'mt-2.5'
+                  }
+                >
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#1E3A5F] sm:text-2xl">
+                      {notice.title}
+                    </h3>
 
-                <div className="mt-2">
-                  {renderReadableParagraphs(isExpanded ? fullText : previewText)}
+                    <div className="mt-2">
+                      {renderReadableParagraphs(isExpanded ? fullText : previewText)}
+                    </div>
+                  </div>
+
+                  {hasImageFlyer && notice.flyer_url && (
+                    <button
+                      type="button"
+                      onClick={() => openNoticeFlyerLightbox(notice)}
+                      aria-label={`View ${notice.title} flyer`}
+                      className="group relative mx-auto w-full max-w-[230px] cursor-zoom-in overflow-hidden rounded-xl border border-[#E3DCD2] bg-white p-1.5 text-left shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#C49A45] hover:shadow-md md:mx-0 md:max-w-none"
+                    >
+                      <div className="relative overflow-hidden rounded-lg bg-[#F2ECE3]">
+                        <img
+                          src={notice.flyer_url}
+                          alt={`${notice.title} flyer preview`}
+                          loading="lazy"
+                          className="aspect-[4/5] max-h-[250px] w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                        />
+                        <span
+                          className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-[#13294B]/88 px-2.5 py-1 text-[11px] font-bold text-[#F5DEB3] backdrop-blur-xs transition group-hover:bg-[#13294B] group-hover:text-white"
+                          aria-hidden="true"
+                        >
+                          <Expand className="h-3 w-3" />
+                          <span>Enlarge</span>
+                        </span>
+                      </div>
+                    </button>
+                  )}
                 </div>
 
                 {/* Action Row: Expandable Full Message Toggle + Flyer / Links */}
@@ -287,17 +352,28 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
                       </button>
                     )}
 
-                    {notice.flyer_url && (
-                      <a
-                        href={notice.flyer_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#13294B]"
-                      >
-                        <span>View Flyer</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
+                    {notice.flyer_url &&
+                      (hasImageFlyer ? (
+                        <button
+                          type="button"
+                          onClick={() => openNoticeFlyerLightbox(notice)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#13294B]"
+                        >
+                          <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>View Flyer</span>
+                        </button>
+                      ) : (
+                        <a
+                          href={notice.flyer_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#13294B]"
+                        >
+                          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Open PDF Flyer</span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      ))}
 
                     {notice.external_links.map((lnk) => (
                       <a
@@ -567,6 +643,12 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
           </a>
         </div>
       )}
+      {/* Gallery-Style Lightbox for Announcement Flyer Images */}
+      <MediaLightbox
+        items={lightboxFlyer ? [lightboxFlyer] : []}
+        activeIndex={lightboxFlyer ? 0 : null}
+        onClose={() => setLightboxFlyer(null)}
+      />
     </div>
   );
 }

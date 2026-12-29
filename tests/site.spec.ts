@@ -154,6 +154,14 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(spotlight).toBeVisible();
     await expect(spotlight).toContainText("New Year's Eve Vigil");
     await expect(spotlight).not.toContainText('Active until');
+
+    // Clicking the spotlight poster opens the gallery-style lightbox modal and Escape closes it
+    await spotlight.getByRole('button', { name: /Enlarge New Year's Eve Vigil poster/i }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("New Year's Eve Vigil");
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
   });
 });
 
