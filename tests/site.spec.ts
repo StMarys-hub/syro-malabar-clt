@@ -118,8 +118,10 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
     await expect(page.locator('#parish-website-spotlight')).toHaveCount(0);
 
-    // 2. When a Website Spotlight notice is active, ribbon and poster appear without showing expiration date
+    // 2. When a Website Spotlight notice is active, ribbon and poster appear without showing expiration date,
+    // and the same notice is NOT duplicated in the Home Special Messages section
     await page.unroute('**/rest/v1/public_website_notices**');
+    await page.unroute('**/rest/v1/special_notices**');
     await page.route('**/rest/v1/public_website_notices**', (route) =>
       route.fulfill({
         status: 200,
@@ -145,6 +147,40 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
         ]),
       })
     );
+    await page.route('**/rest/v1/special_notices**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            id: 'spotlight-test-1',
+            title: "New Year's Eve Vigil",
+            category_badge: 'Feast Day',
+            summary_preview: 'Join us for Adoration and Midnight Holy Qurbana.',
+            raw_message: 'Join us for Adoration and Midnight Holy Qurbana.',
+            structured_blocks: { eventDateLabel: 'Thu, Dec 31 at 9:00 PM' },
+            flyer_url: 'https://stmarys-hub.github.io/syro-malabar-clt/images/home1.jpg',
+            flyer_mime_type: 'image/jpeg',
+            sign_off: 'Fr. Rajeev Valiyaveettil',
+            is_pinned: false,
+            published_at: pastStart,
+          },
+          {
+            id: 'other-notice-2',
+            title: 'Counseling Session Update',
+            category_badge: 'Vicar Note',
+            summary_preview: 'Sessions available this weekend.',
+            raw_message: 'Sessions available this weekend.',
+            structured_blocks: {},
+            flyer_url: null,
+            flyer_mime_type: null,
+            sign_off: 'Fr. Rajeev Valiyaveettil',
+            is_pinned: false,
+            published_at: pastStart,
+          },
+        ]),
+      })
+    );
     await page.goto(routeUrl('/'));
     const noticeBar = page.locator('#parish-notice-bar');
     await expect(noticeBar).toBeVisible();
@@ -155,7 +191,16 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(spotlight).toContainText("New Year's Eve Vigil");
     await expect(spotlight).not.toContainText('Active until');
 
+    // Scroll to bulletin section to hydrate LiveBulletinIsland and confirm spotlight is deduplicated
+    const bulletinHeading = page.getByText('Parish Bulletin & Announcements');
+    await bulletinHeading.scrollIntoViewIfNeeded();
+    const specialMessages = page.locator('[aria-label="Special Messages from Our Parish Vicar"]');
+    await expect(specialMessages).toBeVisible();
+    await expect(specialMessages).toContainText('Counseling Session Update');
+    await expect(specialMessages).not.toContainText("New Year's Eve Vigil");
+
     // Clicking the spotlight poster opens the gallery-style lightbox modal and Escape closes it
+    await spotlight.scrollIntoViewIfNeeded();
     await spotlight.getByRole('button', { name: /Enlarge New Year's Eve Vigil poster/i }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

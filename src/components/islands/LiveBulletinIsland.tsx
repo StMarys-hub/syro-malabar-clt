@@ -12,7 +12,11 @@ import {
   Radio,
 } from 'lucide-react';
 import { FALLBACK_WEEKLY_BULLETIN, SOCIAL_LINKS } from '../../data/parishContent';
-import { fetchLiveBulletins, fetchLiveSpecialNotices } from '../../lib/parishApi';
+import {
+  fetchActiveWebsiteSpotlights,
+  fetchLiveBulletins,
+  fetchLiveSpecialNotices,
+} from '../../lib/parishApi';
 import { sanitizeActionUrl } from '../../lib/sanitize';
 import type {
   AnnouncementCard,
@@ -198,18 +202,36 @@ export default function LiveBulletinIsland({ mode, bulletinsHref }: Props) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetchLiveBulletins(4), fetchLiveSpecialNotices(4)]).then(
-      ([bRes, nRes]) => {
-        if (!active) return;
-        setBulletins(bRes.bulletins);
-        setNotices(nRes.notices);
-        setSource(bRes.source === 'live' || nRes.source === 'live' ? 'live' : bRes.source);
+    const spotlightPromise =
+      mode === 'home' ? fetchActiveWebsiteSpotlights() : Promise.resolve([]);
+
+    Promise.all([
+      fetchLiveBulletins(4),
+      fetchLiveSpecialNotices(mode === 'home' ? 5 : 4),
+      spotlightPromise,
+    ]).then(([bRes, nRes, spotlights]) => {
+      if (!active) return;
+
+      let displayNotices = nRes.notices;
+      if (mode === 'home') {
+        const featuredSpotlight = spotlights.find(
+          (n) =>
+            (n.display_mode === 'poster_spotlight' || n.display_mode === 'banner_and_poster') &&
+            isImageFlyer(n.flyer_url, n.flyer_mime_type)
+        );
+        if (featuredSpotlight) {
+          displayNotices = displayNotices.filter((n) => n.id !== featuredSpotlight.id);
+        }
       }
-    );
+
+      setBulletins(bRes.bulletins);
+      setNotices(displayNotices);
+      setSource(bRes.source === 'live' || nRes.source === 'live' ? 'live' : bRes.source);
+    });
     return () => {
       active = false;
     };
-  }, []);
+  }, [mode]);
 
   const currentBulletin =
     bulletins[selectedBulletinIdx] ?? bulletins[0] ?? FALLBACK_WEEKLY_BULLETIN;
