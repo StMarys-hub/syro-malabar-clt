@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import type { ParishGalleryItem } from '../../data/parishContent';
+import { fetchLiveGalleryState } from '../../lib/parishApi';
 import MediaLightbox, { type LightboxMediaItem } from './MediaLightbox';
 
 interface Props {
@@ -16,24 +17,44 @@ export default function ParishGalleryIsland({
   galleryHref,
   totalCount,
 }: Props) {
+  const [livePhotos, setLivePhotos] = useState<ParishGalleryItem[]>([]);
+  const [hiddenStaticIds, setHiddenStaticIds] = useState<string[]>([]);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    fetchLiveGalleryState().then((state) => {
+      if (!active) return;
+      if (state.photos.length > 0) setLivePhotos(state.photos);
+      if (state.hiddenStaticIds.length > 0) setHiddenStaticIds(state.hiddenStaticIds);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const mergedItems = useMemo(() => {
+    const hiddenSet = new Set(hiddenStaticIds);
+    const visibleStatic = items.filter((it) => !hiddenSet.has(it.id));
+    return [...livePhotos, ...visibleStatic];
+  }, [items, livePhotos, hiddenStaticIds]);
+
   const categories = useMemo(() => {
     const set = new Set<string>(['All']);
-    for (const item of items) {
+    for (const item of mergedItems) {
       set.add(item.category);
     }
     return Array.from(set);
-  }, [items]);
+  }, [mergedItems]);
 
   const filtered = useMemo(() => {
-    if (compact || activeCategory === 'All') return items;
-    return items.filter((it) => it.category === activeCategory);
-  }, [items, activeCategory, compact]);
+    if (compact || activeCategory === 'All') return mergedItems;
+    return mergedItems.filter((it) => it.category === activeCategory);
+  }, [mergedItems, activeCategory, compact]);
 
   function updateScrollButtons() {
     const el = scrollerRef.current;
@@ -111,7 +132,7 @@ export default function ParishGalleryIsland({
               href={galleryHref}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1E3A5F] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#13294B]"
             >
-              <span>View All {totalCount ?? items.length} Parish Photos →</span>
+              <span>View All {mergedItems.length || totalCount || items.length} Parish Photos →</span>
             </a>
           </div>
         ) : (

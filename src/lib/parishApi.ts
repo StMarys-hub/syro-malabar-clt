@@ -1,6 +1,7 @@
 import {
   FALLBACK_REGULAR_SCHEDULES,
   FALLBACK_WEEKLY_BULLETIN,
+  type ParishGalleryItem,
 } from '../data/parishContent';
 import type {
   AnnouncementCard,
@@ -565,5 +566,103 @@ export async function fetchLiveSiteOverrides(): Promise<Record<string, string>> 
     return await siteOverridesInFlight;
   } finally {
     siteOverridesInFlight = null;
+  }
+}
+
+export interface LiveGalleryState {
+  photos: ParishGalleryItem[];
+  hiddenStaticIds: string[];
+}
+
+let galleryStateInFlight: Promise<LiveGalleryState> | null = null;
+const GALLERY_STATE_CACHE_KEY = 'syro_clt_live_gallery_v1';
+
+/**
+ * Fetches live Cloudflare R2 gallery photos (`public_website_gallery`) and any hidden
+ * starter photo IDs (`parish_gallery_hidden_static`), deduplicated and cached for 60s.
+ */
+export async function fetchLiveGalleryState(): Promise<LiveGalleryState> {
+  if (!isSupabaseConfigured || typeof window === 'undefined') {
+    return { photos: [], hiddenStaticIds: [] };
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(GALLERY_STATE_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { expiresAt: number; data: LiveGalleryState };
+      if (parsed?.data && Date.now() < parsed.expiresAt) {
+        return parsed.data;
+      }
+    }
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+
+  if (galleryStateInFlight) return galleryStateInFlight;
+
+  galleryStateInFlight = (async () => {
+    try {
+      const [photoRows, hiddenRows] = await Promise.all([
+        supabaseRestGet<Record<string, unknown>>('public_website_gallery', {
+          select: 'id,title,caption,category,date_label,public_url,sort_order,created_at',
+          limit: '40',
+        }).catch(() => [] as Record<string, unknown>[]),
+        supabaseRestGet<{ photo_id: string }>('parish_gallery_hidden_static', {
+          select: 'photo_id',
+          limit: '40',
+        }).catch(() => [] as { photo_id: string }[]),
+      ]);
+
+      const validCategories = new Set([
+        'Church & Sanctuary',
+        'Feasts & Liturgies',
+        'Parish Life & Youth',
+      ]);
+
+      const photos: ParishGalleryItem[] = [];
+      for (const r of photoRows ?? []) {
+        const safeUrl = sanitizeActionUrl(r.public_url);
+        if (!safeUrl) continue;
+        const cat = sanitizePlainText(r.category, 60);
+        const category = (
+          validCategories.has(cat) ? cat : 'Feasts & Liturgies'
+        ) as ParishGalleryItem['category'];
+        const title = sanitizePlainText(r.title, 140);
+        const caption = sanitizePlainText(r.caption, 400);
+        if (!title || !caption) continue;
+        photos.push({
+          id: `r2-${sanitizePlainText(r.id, 80)}`,
+          title,
+          category,
+          src: safeUrl,
+          alt: `${title} — St. Mary's Syro-Malabar Catholic Church, Charlotte`,
+          caption,
+          dateLabel: r.date_label ? sanitizePlainText(r.date_label, 60) : undefined,
+        });
+      }
+
+      const hiddenStaticIds = (hiddenRows ?? [])
+        .map((h) => sanitizePlainText(h.photo_id, 80))
+        .filter(Boolean);
+
+      const result: LiveGalleryState = { photos, hiddenStaticIds };
+      try {
+        window.sessionStorage.setItem(
+          GALLERY_STATE_CACHE_KEY,
+          JSON.stringify({ expiresAt: Date.now() + 60_000, data: result })
+        );
+      } catch {
+        // Ignore
+      }
+      return result;
+    } catch {
+      return { photos: [], hiddenStaticIds: [] };
+    }
+  })();
+
+  try {
+    return await galleryStateInFlight;
+  } finally {
+    galleryStateInFlight = null;
   }
 }

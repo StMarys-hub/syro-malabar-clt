@@ -23,7 +23,9 @@ export async function supabaseRestGet<T>(
     | 'special_notices'
     | 'ministry_updates'
     | 'public_website_notices'
-    | 'site_content_overrides',
+    | 'site_content_overrides'
+    | 'public_website_gallery'
+    | 'parish_gallery_hidden_static',
   params: Record<string, string>,
   timeoutMs = 6000
 ): Promise<T[]> {
