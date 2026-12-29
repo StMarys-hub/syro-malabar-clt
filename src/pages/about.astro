@@ -1,4 +1,6 @@
 ---
+import RevealPhoneIsland from '../components/islands/RevealPhoneIsland';
+import SiteOverrideTextIsland from '../components/islands/SiteOverrideTextIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import {
@@ -50,15 +52,21 @@ import { withBase } from '../lib/paths';
           {VERIFIED_PARISH_INFO.vicar_name}
         </h2>
         <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
-          Shepherding the St. Mary&apos;s Syro-Malabar Catholic community in Charlotte and our South Carolina outreach missions in Blythewood and Greer.
+          <SiteOverrideTextIsland
+            client:idle
+            slotKey="about.vicar_message"
+            fallbackText="Shepherding the St. Mary's Syro-Malabar Catholic community in Charlotte and our South Carolina outreach missions in Blythewood and Greer."
+          />
         </p>
-        <div class="mt-4 flex flex-wrap gap-3 text-xs font-bold">
-          <a href="tel:18133182186" class="rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-white hover:bg-[#13294B]">
-            Call {VERIFIED_PARISH_INFO.phone}
+        <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-bold">
+          <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="rounded-lg bg-[#1E3A5F] px-3.5 py-2 text-white hover:bg-[#13294B]">
+            Email {VERIFIED_PARISH_INFO.email}
           </a>
-          <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="rounded-lg border border-[#E3DCD2] bg-[#FAF8F5] px-3.5 py-2 text-[#1E3A5F] hover:bg-[#EEF3F8]">
-            {VERIFIED_PARISH_INFO.email}
-          </a>
+          <RevealPhoneIsland
+            client:visible
+            compact={true}
+            label="Urgent Pastoral Care Phone"
+          />
         </div>
       </div>
     </div>

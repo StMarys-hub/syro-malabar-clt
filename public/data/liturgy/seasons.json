@@ -1,0 +1,83 @@
+[
+  {
+    "id": "subara",
+    "name_en": "Subara (Annunciation)",
+    "name_ml": "സുബാറ (മംഗളവാർത്താക്കാലം)",
+    "theme_color": "#5B2C6F",
+    "badge_bg": "#F5EEF8",
+    "badge_text": "#5B2C6F",
+    "description": "Four weeks of joyful expectation preparing for the Nativity of Our Lord, accompanied by the 25-Day Nativity Fast (Irupathianchu Nombu)."
+  },
+  {
+    "id": "yalda",
+    "name_en": "Yalda (Nativity)",
+    "name_ml": "യൽദാ (പിറവിക്കാലം)",
+    "theme_color": "#7A5616",
+    "badge_bg": "#FEF9E7",
+    "badge_text": "#7A5616",
+    "description": "Celebration of the Incarnation and Birth of Our Lord Jesus Christ from December 25 until the Eve of Denha (Epiphany)."
+  },
+  {
+    "id": "denha",
+    "name_en": "Denha (Epiphany)",
+    "name_ml": "ദനഹാക്കാലം",
+    "theme_color": "#1B4F72",
+    "badge_bg": "#EBF5FB",
+    "badge_text": "#1B4F72",
+    "description": "Season of the Manifestation and Baptism of Christ in the Jordan (Jan 6), including the Three-Day Fast of Nineveh (Moonnu Nombu)."
+  },
+  {
+    "id": "sawma-rabba",
+    "name_en": "Sawma Rabba (Great Fast)",
+    "name_ml": "വലിയ നോമ്പ്",
+    "theme_color": "#6C3483",
+    "badge_bg": "#F4ECF7",
+    "badge_text": "#6C3483",
+    "description": "Fifty days of prayer, repentance, almsgiving, and abstinence leading through Oshana (Palm Sunday) and Pesaha to the glorious Resurrection."
+  },
+  {
+    "id": "qyamta",
+    "name_en": "Qyamta (Resurrection)",
+    "name_ml": "ഉയിർപ്പുകാലം",
+    "theme_color": "#7D6608",
+    "badge_bg": "#FEF9E7",
+    "badge_text": "#7D6608",
+    "description": "Fifty days of Paschal joy from Easter Sunday through New Sunday (St. Thomas) and the Ascension to the Feast of Pentecost."
+  },
+  {
+    "id": "slihe",
+    "name_en": "Slihe (Apostles)",
+    "name_ml": "ശ്ലീഹാക്കാലം",
+    "theme_color": "#8C1D2C",
+    "badge_bg": "#FDEDEC",
+    "badge_text": "#8C1D2C",
+    "description": "Seven weeks beginning on Pentecost Sunday celebrating the Holy Spirit's mission through the Apostles, highlighted by Dukrana (July 3)."
+  },
+  {
+    "id": "qaita",
+    "name_en": "Qaita (Summer)",
+    "name_ml": "കൈത്താക്കാലം",
+    "theme_color": "#1E6B43",
+    "badge_bg": "#E9F7EF",
+    "badge_text": "#1E6B43",
+    "description": "Seven weeks of spiritual harvest and growth of the Church, encompassing the Feast of St. Alphonsa (July 28) and the Assumption (Aug 15)."
+  },
+  {
+    "id": "eliya-sliba-muse",
+    "name_en": "Eliya–Sliba–Muse (Elijah–Cross–Moses)",
+    "name_ml": "ഏലിയാ-സ്ലീവാ-മൂശ",
+    "theme_color": "#873600",
+    "badge_bg": "#FDF2E9",
+    "badge_text": "#873600",
+    "description": "Season contemplating the eschatological triumph of the Holy Cross (Sliba, Sep 14) flanked by the Law (Moses) and Prophets (Elijah)."
+  },
+  {
+    "id": "qudash-edta",
+    "name_en": "Qudash Edta (Dedication of the Church)",
+    "name_ml": "പള്ളിക്കൂദാശക്കാലം",
+    "theme_color": "#1E3A5F",
+    "badge_bg": "#EEF3F8",
+    "badge_text": "#1E3A5F",
+    "description": "Four final weeks of the liturgical cycle celebrating Christ's Bride, the Church, crowned in heavenly glory."
+  }
+]

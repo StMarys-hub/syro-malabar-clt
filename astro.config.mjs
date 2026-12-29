@@ -7,6 +7,16 @@ const siteUrl = (process.env.PUBLIC_SITE_URL || 'https://stmarysyroclt.org').rep
 const rawBase = (process.env.PUBLIC_BASE_PATH || '/').trim();
 const basePath = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
 
+const LEGACY_REDIRECT_SEGMENTS = [
+  '/about/bulletins',
+  '/about/diocese-history',
+  '/about/our-parish-vicar',
+  '/about/parish-history',
+  '/about/syro-malabar-church',
+  '/liturgy/liturgical-books',
+  '/liturgy/sacraments',
+];
+
 export default defineConfig({
   site: siteUrl,
   base: basePath,
@@ -15,7 +25,13 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) =>
+        !LEGACY_REDIRECT_SEGMENTS.some((seg) => page.includes(seg)),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {

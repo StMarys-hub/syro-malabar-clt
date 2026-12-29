@@ -3,6 +3,7 @@ import LiveBulletinIsland from '../components/islands/LiveBulletinIsland';
 import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
 import ParishGalleryIsland from '../components/islands/ParishGalleryIsland';
 import ParishNoticeBarIsland from '../components/islands/ParishNoticeBarIsland';
+import SiteOverrideTextIsland from '../components/islands/SiteOverrideTextIsland';
 import TodaysLiturgyIsland from '../components/islands/TodaysLiturgyIsland';
 import WebsiteSpotlightIsland from '../components/islands/WebsiteSpotlightIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
@@ -85,29 +86,41 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
         </a>
       </div>
 
-      <!-- Concise 1-Line Welcome + Inline CTAs -->
+      <!-- Concise 1-Line Welcome (Vicar-editable via Parish App Website Fixes) + Inline CTAs -->
       <p class="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-        Apostolic East Syriac Catholic Parish welcoming families across Charlotte and the Carolinas in Holy Qurbana, prayer, and fellowship.
+        <SiteOverrideTextIsland
+          client:idle
+          slotKey="hero.welcome_line"
+          fallbackText="Apostolic East Syriac Catholic Parish welcoming families across Charlotte and the Carolinas in Holy Qurbana, prayer, and fellowship."
+        />
       </p>
 
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
         <a
-          href={withBase('/worship')}
+          href={withBase('/visit')}
           class="inline-flex min-h-10 items-center rounded-full bg-[#C49A45] px-5 py-2 text-xs font-extrabold tracking-wide text-[#13294B] shadow-sm transition hover:bg-[#d6ad56] sm:text-sm"
+        >
+          Plan Your First Visit
+        </a>
+        <a
+          href={withBase('/worship')}
+          class="inline-flex min-h-10 items-center rounded-full border border-white/35 bg-[#1E3A5F]/70 px-4 py-2 text-xs font-bold text-white transition hover:border-[#F5DEB3]/70 hover:bg-[#1E3A5F] sm:text-sm"
         >
           Worship &amp; Sacraments
         </a>
         <a
           href={withBase('/liturgy')}
-          class="inline-flex min-h-10 items-center rounded-full border border-white/35 bg-[#1E3A5F]/70 px-4 py-2 text-xs font-bold text-white transition hover:border-[#F5DEB3]/70 hover:bg-[#1E3A5F] sm:text-sm"
+          class="inline-flex min-h-10 items-center rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-slate-100 transition hover:border-white/50 hover:bg-white/10 sm:text-sm"
         >
           Liturgical Calendar
         </a>
         <a
-          href={withBase('/contact')}
-          class="inline-flex min-h-10 items-center rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-slate-100 transition hover:border-white/50 hover:bg-white/10 sm:text-sm"
+          href={SOCIAL_LINKS.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-10 items-center rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-[#F5DEB3] transition hover:border-[#F5DEB3]/70 hover:bg-white/10 sm:text-sm"
         >
-          Contact &amp; Directions
+          YouTube Livestream ↗
         </a>
       </div>
     </div>
@@ -183,6 +196,7 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
           initialDay={initialLiturgyDay}
           windowDays={windowLiturgyDays}
           liturgyHref={withBase('/liturgy')}
+          liturgyDataBaseUrl={withBase('/data/liturgy')}
         />
       </div>
     </div>

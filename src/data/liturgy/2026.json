@@ -1,7 +1,7 @@
 {
   "year": 2026,
   "tradition": "Syro-Malabar Catholic Church (East Syriac Rite)",
-  "generated_at": "2026-12-27T23:26:05Z",
+  "generated_at": "2026-12-29T07:54:30Z",
   "source_summary": "Official Syro-Malabar Liturgical Calendar (First Set) — 33 direct Panchangam days, 332 official First-Set cycle days.",
   "seasons": [
     {
@@ -111,10 +111,6 @@
         },
         {
           "name_en": "The Divine Motherhood of Mary",
-          "name_ml": ""
-        },
-        {
-          "name_en": "Blessed are you among women",
           "name_ml": ""
         }
       ],

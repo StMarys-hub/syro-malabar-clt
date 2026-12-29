@@ -216,10 +216,16 @@ def generate_year_dataset(
             if official.get("is_solemnity_cross") and rank == "feria":
                 rank = "solemnity"
             # Add any co-occurring named feast from alternate_reading_sets into feasts list
+            # Filter out non-feast liturgical theme lines (e.g. "Blessed are you among women")
             existing_names = {f["name_en"].lower() for f in feasts}
             for alt in alt_sets:
                 alt_title = alt.get("title", "").strip()
-                if alt_title and not alt_title.endswith("(Alternate)") and alt_title.lower() not in existing_names:
+                if (
+                    alt_title
+                    and not alt_title.endswith("(Alternate)")
+                    and not alt_title.lower().startswith("blessed are you")
+                    and alt_title.lower() not in existing_names
+                ):
                     feasts.append({"name_en": alt_title, "name_ml": ""})
                     existing_names.add(alt_title.lower())
 
@@ -235,7 +241,12 @@ def generate_year_dataset(
             existing_names = {f["name_en"].lower() for f in feasts}
             for alt in alt_sets:
                 alt_title = alt.get("title", "").strip()
-                if alt_title and not alt_title.endswith("(Alternate)") and alt_title.lower() not in existing_names:
+                if (
+                    alt_title
+                    and not alt_title.endswith("(Alternate)")
+                    and not alt_title.lower().startswith("blessed are you")
+                    and alt_title.lower() not in existing_names
+                ):
                     feasts.append({"name_en": alt_title, "name_ml": ""})
                     existing_names.add(alt_title.lower())
             notes = proj_note
@@ -311,14 +322,37 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    for yr in args.years:
+    public_liturgy_dir = REPO_ROOT / "public" / "data" / "liturgy"
+    public_liturgy_dir.mkdir(parents=True, exist_ok=True)
+    (public_liturgy_dir / "seasons.json").write_text(
+        json.dumps(SEASON_CATALOG, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    sorted_years = sorted(set(args.years))
+    for yr in sorted_years:
         dataset = generate_year_dataset(yr, official_days, cycle_index)
         target = out_dir / f"{yr}.json"
         target.write_text(
             json.dumps(dataset, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        print(f"[liturgy] Generated {target.relative_to(REPO_ROOT)} — {dataset['source_summary']}")
+        # Compact static JSON for on-demand browser fetch (Website + Parish App)
+        public_target = public_liturgy_dir / f"{yr}.json"
+        public_target.write_text(
+            json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[liturgy] Generated {target.relative_to(REPO_ROOT)} & {public_target.relative_to(REPO_ROOT)} — {dataset['source_summary']}")
+
+    manifest = {
+        "years": sorted_years,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    (public_liturgy_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
     return 0
 

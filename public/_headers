@@ -1,8 +1,7 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://wpdxzbtujvsukwptzpdn.supabase.co; connect-src 'self' https://wpdxzbtujvsukwptzpdn.supabase.co; frame-ancestors 'self' https://parish-7tg.pages.dev https://app.stmarysyroclt.org; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
@@ -12,6 +11,14 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/data/liturgy/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Access-Control-Allow-Origin: *
+
+/images/gallery/*
+  X-Robots-Tag: noimageindex
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400

@@ -6,7 +6,9 @@ const routeUrl = (p: string) => (p === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}
 
 const CORE_ROUTES = [
   { path: '/', heading: "St. Mary's Syro-Malabar Catholic Church" },
+  { path: '/visit', heading: 'Plan Your First Visit' },
   { path: '/worship', heading: 'Holy Qurbana & Sacramental Life' },
+  { path: '/visiting-priests', heading: 'Welcome, Visiting & Guest Priests' },
   { path: '/liturgy', heading: 'Liturgical Calendar & Bible Readings' },
   { path: '/bulletins', heading: 'Weekly Bulletins & Parish Notices' },
   { path: '/ministries', heading: 'Ministries & Family Units' },

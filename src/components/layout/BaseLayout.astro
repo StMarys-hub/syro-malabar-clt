@@ -1,6 +1,6 @@
 ---
 import '../../styles/global.css';
-import { VERIFIED_PARISH_INFO } from '../../data/parishContent';
+import { SOCIAL_LINKS, VERIFIED_PARISH_INFO } from '../../data/parishContent';
 import { withBase } from '../../lib/paths';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -21,16 +21,20 @@ const fullTitle = title.includes("St. Mary's")
   ? title
   : `${title} | St. Mary's Syro-Malabar Catholic Church, Charlotte`;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://stmarysyroclt.org').toString();
+const siteBase = Astro.site || 'https://stmarysyroclt.org';
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(withBase('/images/home1.jpg'), siteBase).toString();
 
+// Intentionally omits personal mobile phone from sitewide JSON-LD to protect clergy privacy.
 const churchSchema = {
   '@context': 'https://schema.org',
   '@type': 'CatholicChurch',
   name: VERIFIED_PARISH_INFO.parish_name,
   description,
   url: 'https://stmarysyroclt.org',
-  telephone: VERIFIED_PARISH_INFO.phone,
+  image: ogImageUrl,
   email: VERIFIED_PARISH_INFO.email,
+  sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube],
   address: {
     '@type': 'PostalAddress',
     streetAddress: '715 E Arrowood Rd',
@@ -56,12 +60,26 @@ const churchSchema = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href={withBase('/images/favicon.png')} />
 
-    <!-- Open Graph -->
+    <!-- Open Graph & Social Previews (absolute image URL for WhatsApp / iMessage / Facebook) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={withBase('/images/home1.jpg')} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Restore senior reading text scale before first paint -->
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('syro_clt_text_scale');
+        if (s === 'large' || s === 'xlarge') {
+          document.documentElement.setAttribute('data-text-scale', s);
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Fonts: Cormorant Garamond, Plus Jakarta Sans & Noto Sans Malayalam -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

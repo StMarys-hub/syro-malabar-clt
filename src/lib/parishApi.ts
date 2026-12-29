@@ -119,14 +119,26 @@ export async function fetchLiveBulletins(limit = 4): Promise<{
     return { bulletins: [FALLBACK_WEEKLY_BULLETIN], source: 'fallback' };
   }
 
+  const selectCols =
+    'id,week_start,week_end,title,subtitle,greeting,intro_text,daily_schedule,announcements,sign_off,status,published_at,scheduled_publish_at,updated_at';
+
   try {
-    const data = await supabaseRestGet<WeeklyBulletin>('weekly_bulletins', {
-      select:
-        'id,week_start,week_end,title,subtitle,greeting,intro_text,daily_schedule,announcements,sign_off,status,published_at,scheduled_publish_at,updated_at',
-      status: 'eq.published',
-      order: 'week_start.desc',
-      limit: String(limit + 2),
-    });
+    let data: WeeklyBulletin[] | null = null;
+    try {
+      // Prefer least-privilege public view (omits collection_summary & updated_by UUIDs)
+      data = await supabaseRestGet<WeeklyBulletin>('public_website_bulletins', {
+        select: selectCols,
+        limit: String(limit + 2),
+      });
+    } catch {
+      // Graceful fallback before migration 20261230_security_hardening.sql is applied
+      data = await supabaseRestGet<WeeklyBulletin>('weekly_bulletins', {
+        select: selectCols,
+        status: 'eq.published',
+        order: 'week_start.desc',
+        limit: String(limit + 2),
+      });
+    }
 
     const nowMs = Date.now();
     const rows = ((data ?? []) as WeeklyBulletin[])
@@ -313,11 +325,14 @@ function isSpotlightActiveNow(startsAt: string | null | undefined, expiresAt: st
   return true;
 }
 
+let spotlightInFlight: Promise<WebsiteSpotlightNotice[]> | null = null;
+let spotlightMemo: { expiresAt: number; data: WebsiteSpotlightNotice[] } | null = null;
+const SPOTLIGHT_DEDUPE_TTL_MS = 15_000;
+
 /**
  * Fetches currently active, time-bounded Website Spotlight notices (ticker & featured poster).
- * Prefers the least-privilege `public_website_notices` view and gracefully falls back to
- * `special_notices.structured_blocks.websiteSpotlight` when the SQL migration is not yet applied.
- * Always enforces [startsAt, expiresAt) on page load/reload.
+ * Deduplicates simultaneous calls from ParishNoticeBarIsland, WebsiteSpotlightIsland, and
+ * LiveBulletinIsland into a single PostgREST GET request.
  */
 export async function fetchActiveWebsiteSpotlights(): Promise<WebsiteSpotlightNotice[]> {
   if (!isSupabaseConfigured) {
@@ -325,110 +340,129 @@ export async function fetchActiveWebsiteSpotlights(): Promise<WebsiteSpotlightNo
   }
 
   const nowMs = Date.now();
+  if (spotlightMemo && nowMs < spotlightMemo.expiresAt) {
+    return spotlightMemo.data;
+  }
+  if (spotlightInFlight) {
+    return spotlightInFlight;
+  }
 
-  // 1. Try dedicated server-filtered view `public_website_notices` first
-  try {
-    const viewRows = await supabaseRestGet<Record<string, unknown>>('public_website_notices', {
-      select: '*',
-      limit: '6',
-    });
+  spotlightInFlight = (async () => {
+    // 1. Try dedicated server-filtered view `public_website_notices` first
+    try {
+      const viewRows = await supabaseRestGet<Record<string, unknown>>('public_website_notices', {
+        select: '*',
+        limit: '6',
+      });
 
-    const mapped = (viewRows ?? [])
-      .map((raw): WebsiteSpotlightNotice | null => {
-        const startsAt = raw.website_starts_at ? String(raw.website_starts_at) : null;
-        const expiresAt = raw.website_expires_at ? String(raw.website_expires_at) : null;
-        if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) return null;
+      const mapped = (viewRows ?? [])
+        .map((raw): WebsiteSpotlightNotice | null => {
+          const startsAt = raw.website_starts_at ? String(raw.website_starts_at) : null;
+          const expiresAt = raw.website_expires_at ? String(raw.website_expires_at) : null;
+          if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) return null;
+
+          const title = sanitizePlainText(raw.title, 200);
+          const eventDate = raw.event_date_label
+            ? sanitizePlainText(raw.event_date_label, 140)
+            : null;
+          const rawTicker = sanitizePlainText(raw.ticker_text, 220);
+          const tickerText = rawTicker || (eventDate ? `${title} — ${eventDate}` : title);
+
+          return {
+            id: sanitizePlainText(raw.id, 80),
+            title,
+            category_badge: sanitizePlainText(raw.category_badge, 60) || 'Special Notice',
+            summary_preview: sanitizePlainText(raw.summary_preview, 400),
+            description: sanitizePlainText(raw.description ?? raw.summary_preview, 1200),
+            event_date_label: eventDate,
+            location_label: raw.location_label ? sanitizePlainText(raw.location_label, 160) : null,
+            flyer_url: sanitizeActionUrl(raw.flyer_url),
+            flyer_mime_type: raw.flyer_mime_type
+              ? sanitizePlainText(raw.flyer_mime_type, 80)
+              : null,
+            display_mode: normalizeDisplayMode(raw.website_display_mode),
+            ticker_text: tickerText,
+            starts_at: startsAt,
+            expires_at: expiresAt,
+            is_pinned: Boolean(raw.is_pinned),
+            published_at: sanitizePlainText(raw.published_at, 40),
+          };
+        })
+        .filter((x): x is WebsiteSpotlightNotice => x !== null);
+
+      spotlightMemo = { expiresAt: Date.now() + SPOTLIGHT_DEDUPE_TTL_MS, data: mapped };
+      return mapped;
+    } catch {
+      // Fall through to structured_blocks.websiteSpotlight compatibility path
+    }
+
+    // 2. Fallback: read `special_notices` and extract `structured_blocks.websiteSpotlight`
+    try {
+      const rows = await supabaseRestGet<Record<string, unknown>>('special_notices', {
+        select:
+          'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,flyer_mime_type,is_pinned,published_at',
+        status: 'eq.published',
+        order: 'is_pinned.desc,created_at.desc',
+        limit: '12',
+      });
+
+      const activeList: WebsiteSpotlightNotice[] = [];
+      for (const raw of rows ?? []) {
+        const blocks =
+          raw.structured_blocks && typeof raw.structured_blocks === 'object'
+            ? (raw.structured_blocks as Record<string, unknown>)
+            : {};
+        const cfg =
+          blocks.websiteSpotlight && typeof blocks.websiteSpotlight === 'object'
+            ? (blocks.websiteSpotlight as Record<string, unknown>)
+            : null;
+        if (!cfg || !cfg.enabled) continue;
+
+        const startsAt = cfg.startsAt ? String(cfg.startsAt) : null;
+        const expiresAt = cfg.expiresAt ? String(cfg.expiresAt) : null;
+        if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) continue;
 
         const title = sanitizePlainText(raw.title, 200);
-        const eventDate = raw.event_date_label ? sanitizePlainText(raw.event_date_label, 140) : null;
-        const rawTicker = sanitizePlainText(raw.ticker_text, 220);
-        const tickerText =
-          rawTicker || (eventDate ? `${title} — ${eventDate}` : title);
+        const eventDate = blocks.eventDateLabel
+          ? sanitizePlainText(blocks.eventDateLabel, 140)
+          : null;
+        const customTicker = cfg.tickerText ? sanitizePlainText(cfg.tickerText, 220) : '';
+        const tickerText = customTicker || (eventDate ? `${title} — ${eventDate}` : title);
 
-        return {
+        activeList.push({
           id: sanitizePlainText(raw.id, 80),
           title,
           category_badge: sanitizePlainText(raw.category_badge, 60) || 'Special Notice',
           summary_preview: sanitizePlainText(raw.summary_preview, 400),
-          description: sanitizePlainText(raw.description ?? raw.summary_preview, 1200),
+          description: sanitizePlainText(raw.raw_message || raw.summary_preview, 1200),
           event_date_label: eventDate,
-          location_label: raw.location_label ? sanitizePlainText(raw.location_label, 160) : null,
+          location_label: blocks.locationLabel ? sanitizePlainText(blocks.locationLabel, 160) : null,
           flyer_url: sanitizeActionUrl(raw.flyer_url),
           flyer_mime_type: raw.flyer_mime_type ? sanitizePlainText(raw.flyer_mime_type, 80) : null,
-          display_mode: normalizeDisplayMode(raw.website_display_mode),
+          display_mode: normalizeDisplayMode(cfg.displayMode),
           ticker_text: tickerText,
           starts_at: startsAt,
           expires_at: expiresAt,
           is_pinned: Boolean(raw.is_pinned),
           published_at: sanitizePlainText(raw.published_at, 40),
-        };
-      })
-      .filter((x): x is WebsiteSpotlightNotice => x !== null);
+        });
+      }
 
-    return mapped;
-  } catch {
-    // Fall through to structured_blocks.websiteSpotlight compatibility path
-  }
-
-  // 2. Fallback: read `special_notices` and extract `structured_blocks.websiteSpotlight`
-  try {
-    const rows = await supabaseRestGet<Record<string, unknown>>('special_notices', {
-      select:
-        'id,title,category_badge,summary_preview,raw_message,structured_blocks,flyer_url,flyer_mime_type,is_pinned,published_at',
-      status: 'eq.published',
-      order: 'is_pinned.desc,created_at.desc',
-      limit: '12',
-    });
-
-    const activeList: WebsiteSpotlightNotice[] = [];
-    for (const raw of rows ?? []) {
-      const blocks =
-        raw.structured_blocks && typeof raw.structured_blocks === 'object'
-          ? (raw.structured_blocks as Record<string, unknown>)
-          : {};
-      const cfg =
-        blocks.websiteSpotlight && typeof blocks.websiteSpotlight === 'object'
-          ? (blocks.websiteSpotlight as Record<string, unknown>)
-          : null;
-      if (!cfg || !cfg.enabled) continue;
-
-      const startsAt = cfg.startsAt ? String(cfg.startsAt) : null;
-      const expiresAt = cfg.expiresAt ? String(cfg.expiresAt) : null;
-      if (!isSpotlightActiveNow(startsAt, expiresAt, nowMs) || !expiresAt) continue;
-
-      const title = sanitizePlainText(raw.title, 200);
-      const eventDate = blocks.eventDateLabel
-        ? sanitizePlainText(blocks.eventDateLabel, 140)
-        : null;
-      const customTicker = cfg.tickerText ? sanitizePlainText(cfg.tickerText, 220) : '';
-      const tickerText =
-        customTicker || (eventDate ? `${title} — ${eventDate}` : title);
-
-      activeList.push({
-        id: sanitizePlainText(raw.id, 80),
-        title,
-        category_badge: sanitizePlainText(raw.category_badge, 60) || 'Special Notice',
-        summary_preview: sanitizePlainText(raw.summary_preview, 400),
-        description: sanitizePlainText(raw.raw_message || raw.summary_preview, 1200),
-        event_date_label: eventDate,
-        location_label: blocks.locationLabel ? sanitizePlainText(blocks.locationLabel, 160) : null,
-        flyer_url: sanitizeActionUrl(raw.flyer_url),
-        flyer_mime_type: raw.flyer_mime_type ? sanitizePlainText(raw.flyer_mime_type, 80) : null,
-        display_mode: normalizeDisplayMode(cfg.displayMode),
-        ticker_text: tickerText,
-        starts_at: startsAt,
-        expires_at: expiresAt,
-        is_pinned: Boolean(raw.is_pinned),
-        published_at: sanitizePlainText(raw.published_at, 40),
+      const sorted = activeList.sort((a, b) => {
+        if (a.is_pinned !== b.is_pinned) return a.is_pinned ? -1 : 1;
+        return Date.parse(a.expires_at) - Date.parse(b.expires_at);
       });
+      spotlightMemo = { expiresAt: Date.now() + SPOTLIGHT_DEDUPE_TTL_MS, data: sorted };
+      return sorted;
+    } catch {
+      return [];
     }
+  })();
 
-    return activeList.sort((a, b) => {
-      if (a.is_pinned !== b.is_pinned) return a.is_pinned ? -1 : 1;
-      return Date.parse(a.expires_at) - Date.parse(b.expires_at);
-    });
-  } catch {
-    return [];
+  try {
+    return await spotlightInFlight;
+  } finally {
+    spotlightInFlight = null;
   }
 }
 
@@ -443,9 +477,9 @@ export async function fetchLiveMinistryUpdates(limit = 8): Promise<{
   try {
     const data = await supabaseRestGet<Record<string, unknown>>('ministry_updates', {
       select:
-        'id,ministry_name,title,body,week_label,event_date_label,location_label,published_at',
+        'id,ministry_name,title,body,week_label,event_date_label,location_label,created_at,updated_at',
       status: 'eq.published',
-      order: 'created_at.desc',
+      order: 'sort_order.asc,updated_at.desc',
       limit: String(limit),
     });
 
@@ -457,7 +491,11 @@ export async function fetchLiveMinistryUpdates(limit = 8): Promise<{
       week_label: r.week_label ? sanitizePlainText(r.week_label, 100) : null,
       event_date_label: r.event_date_label ? sanitizePlainText(r.event_date_label, 120) : null,
       location_label: r.location_label ? sanitizePlainText(r.location_label, 160) : null,
-      published_at: r.published_at ? sanitizePlainText(r.published_at, 40) : null,
+      published_at: r.updated_at
+        ? sanitizePlainText(r.updated_at, 40)
+        : r.created_at
+          ? sanitizePlainText(r.created_at, 40)
+          : null,
     }));
 
     writeLocalCache(CACHE_KEYS.ministries, rows);
@@ -468,5 +506,64 @@ export async function fetchLiveMinistryUpdates(limit = 8): Promise<{
       return { updates: cached.slice(0, limit), source: 'cache' };
     }
     return { updates: [], source: 'fallback' };
+  }
+}
+
+let siteOverridesInFlight: Promise<Record<string, string>> | null = null;
+const SITE_OVERRIDES_CACHE_KEY = 'syro_clt_site_overrides_v1';
+
+/**
+ * Fetches whitelisted plain-text overrides edited by the Vicar / Trustees in the Parish App
+ * (`site_content_overrides`), deduplicated across islands and cached in sessionStorage (60s).
+ */
+export async function fetchLiveSiteOverrides(): Promise<Record<string, string>> {
+  if (!isSupabaseConfigured || typeof window === 'undefined') {
+    return {};
+  }
+
+  try {
+    const raw = window.sessionStorage.getItem(SITE_OVERRIDES_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { expiresAt: number; data: Record<string, string> };
+      if (parsed?.data && Date.now() < parsed.expiresAt) {
+        return parsed.data;
+      }
+    }
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+
+  if (siteOverridesInFlight) return siteOverridesInFlight;
+
+  siteOverridesInFlight = (async () => {
+    try {
+      const rows = await supabaseRestGet<{ slot_key: string; value_text: string }>(
+        'site_content_overrides',
+        { select: 'slot_key,value_text', limit: '30' }
+      );
+      const map: Record<string, string> = {};
+      for (const row of rows ?? []) {
+        const key = sanitizePlainText(row.slot_key, 80);
+        const val = sanitizePlainText(row.value_text, 600).replace(/[<>]/g, '');
+        if (key && val) map[key] = val;
+      }
+      try {
+        window.sessionStorage.setItem(
+          SITE_OVERRIDES_CACHE_KEY,
+          JSON.stringify({ expiresAt: Date.now() + 60_000, data: map })
+        );
+      } catch {
+        // Ignore
+      }
+      return map;
+    } catch {
+      return {};
+    }
+  })();
+
+  try {
+    return await siteOverridesInFlight;
+  } finally {
+    siteOverridesInFlight = null;
   }
 }

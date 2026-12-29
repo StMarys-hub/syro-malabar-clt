@@ -1,6 +1,3 @@
-import liturgy2026Raw from '../data/liturgy/2026.json';
-import liturgy2027Raw from '../data/liturgy/2027.json';
-import liturgy2028Raw from '../data/liturgy/2028.json';
 import seasonsRaw from '../data/liturgy/seasons.json';
 import type {
   LiturgicalDay,
@@ -9,19 +6,29 @@ import type {
   LiturgicalYearDataset,
 } from '../types/parish';
 
+// Dynamic build-time discovery so annual sync years (2029+) work automatically with zero code edits.
+// IMPORTANT: Import this file ONLY in server/build `.astro` files — browser islands use `liturgyClient.ts`.
+const YEAR_MODULES = import.meta.glob('../data/liturgy/[0-9][0-9][0-9][0-9].json', {
+  eager: true,
+}) as Record<string, { default?: LiturgicalYearDataset } & LiturgicalYearDataset>;
+
 export const LITURGICAL_SEASONS = seasonsRaw as LiturgicalSeasonMeta[];
 
-const DATASETS: Record<number, LiturgicalYearDataset> = {
-  2026: liturgy2026Raw as LiturgicalYearDataset,
-  2027: liturgy2027Raw as LiturgicalYearDataset,
-  2028: liturgy2028Raw as LiturgicalYearDataset,
-};
+const DATASETS: Record<number, LiturgicalYearDataset> = {};
+for (const mod of Object.values(YEAR_MODULES)) {
+  const ds = (mod.default ?? mod) as LiturgicalYearDataset;
+  if (ds?.year && Array.isArray(ds.days)) {
+    DATASETS[ds.year] = ds;
+  }
+}
 
-export const ALL_LITURGICAL_DAYS: LiturgicalDay[] = [
-  ...DATASETS[2026].days,
-  ...DATASETS[2027].days,
-  ...DATASETS[2028].days,
-];
+export const AVAILABLE_LITURGY_YEARS: number[] = Object.keys(DATASETS)
+  .map(Number)
+  .sort((a, b) => a - b);
+
+export const ALL_LITURGICAL_DAYS: LiturgicalDay[] = AVAILABLE_LITURGY_YEARS.flatMap(
+  (yr) => DATASETS[yr].days
+);
 
 const DAY_MAP = new Map<string, LiturgicalDay>(
   ALL_LITURGICAL_DAYS.map((d) => [d.date, d])
@@ -61,9 +68,13 @@ export function getLiturgicalDay(isoDate?: string): LiturgicalDay {
   const exact = DAY_MAP.get(target);
   if (exact) return exact;
 
-  // Graceful fallback to same month-day in 2026 if outside 2026–2027 window
+  const fallbackYear = AVAILABLE_LITURGY_YEARS[0] ?? 2026;
   const monthDay = target.slice(5);
-  return DAY_MAP.get(`2026-${monthDay}`) ?? ALL_LITURGICAL_DAYS[0];
+  return DAY_MAP.get(`${fallbackYear}-${monthDay}`) ?? ALL_LITURGICAL_DAYS[0];
+}
+
+export function getMonthDays(monthKey: string): LiturgicalDay[] {
+  return ALL_LITURGICAL_DAYS.filter((d) => d.date.startsWith(monthKey));
 }
 
 export function getUpcomingMajorDays(fromIsoDate?: string, count = 6): LiturgicalDay[] {

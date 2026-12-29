@@ -8,6 +8,7 @@ interface Props {
 
 const { to, label } = Astro.props;
 const targetUrl = withBase(to);
+const absoluteTarget = new URL(targetUrl, Astro.site || 'https://stmarysyroclt.org').toString();
 ---
 
 <!doctype html>
@@ -15,9 +16,10 @@ const targetUrl = withBase(to);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
     <title>Redirecting to {label}…</title>
     <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
-    <link rel="canonical" href={targetUrl} />
+    <link rel="canonical" href={absoluteTarget} />
   </head>
   <body style="font-family: system-ui, sans-serif; padding: 2rem; background: #FAF8F5; color: #1E293B;">
     <p>

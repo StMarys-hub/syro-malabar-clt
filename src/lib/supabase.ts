@@ -18,10 +18,12 @@ export const isSupabaseConfigured = Boolean(
 export async function supabaseRestGet<T>(
   table:
     | 'weekly_bulletins'
+    | 'public_website_bulletins'
     | 'regular_schedules'
     | 'special_notices'
     | 'ministry_updates'
-    | 'public_website_notices',
+    | 'public_website_notices'
+    | 'site_content_overrides',
   params: Record<string, string>,
   timeoutMs = 6000
 ): Promise<T[]> {

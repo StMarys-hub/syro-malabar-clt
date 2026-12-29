@@ -1,8 +1,11 @@
 ---
 import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
+import RevealPhoneIsland from '../components/islands/RevealPhoneIsland';
+import SiteOverrideTextIsland from '../components/islands/SiteOverrideTextIsland';
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import PageHero from '../components/ui/PageHero.astro';
-import { SACRAMENTS_LIST, VERIFIED_PARISH_INFO } from '../data/parishContent';
+import { SACRAMENTS_LIST, SOCIAL_LINKS, VERIFIED_PARISH_INFO } from '../data/parishContent';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -30,8 +33,28 @@ import { SACRAMENTS_LIST, VERIFIED_PARISH_INFO } from '../data/parishContent';
           Confession &amp; Weekly Devotions
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-[#475569]">
-          The Sacrament of Reconciliation (Confession) is available before weekday and weekend Holy Qurbana or by appointment with {VERIFIED_PARISH_INFO.vicar_name}. Eucharistic Adoration is held every Friday following the 7:00 PM Holy Qurbana.
+          <SiteOverrideTextIsland
+            client:idle
+            slotKey="contact.pastoral_note"
+            fallbackText={`The Sacrament of Reconciliation (Confession) is available before weekday and weekend Holy Qurbana or by appointment with ${VERIFIED_PARISH_INFO.vicar_name}. Eucharistic Adoration is held every Friday following the 7:00 PM Holy Qurbana.`}
+          />
         </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            href={SOCIAL_LINKS.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-4 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            Watch Sunday Livestream ↗
+          </a>
+          <a
+            href={withBase('/visiting-priests')}
+            class="inline-flex rounded-full border border-[#C49A45]/50 bg-[#FEF9E7]/70 px-4 py-1.5 text-xs font-bold text-[#7A5616] hover:bg-[#FEF9E7]"
+          >
+            Visiting &amp; Local Guest Priests →
+          </a>
+        </div>
       </article>
 
       <article class="sanctuary-card p-6">
@@ -42,15 +65,15 @@ import { SACRAMENTS_LIST, VERIFIED_PARISH_INFO } from '../data/parishContent';
           Hospital Visits, Sick Calls &amp; Bereavement
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-[#475569]">
-          For urgent Anointing of the Sick, homebound Holy Communion, or Christian funeral liturgy coordination, please call the Parish Vicar directly at{' '}
-          <a href="tel:18133182186" class="font-bold text-[#235789] underline">
-            {VERIFIED_PARISH_INFO.phone}
-          </a>{' '}
-          or email{' '}
+          For urgent Anointing of the Sick, homebound Holy Communion, or Christian funeral liturgy coordination, please email{' '}
           <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="font-bold text-[#235789] underline">
             {VERIFIED_PARISH_INFO.email}
-          </a>.
+          </a>{' '}
+          or tap below for the Vicar&apos;s urgent pastoral care line:
         </p>
+        <div class="mt-3">
+          <RevealPhoneIsland client:visible />
+        </div>
       </article>
     </div>
   </section>

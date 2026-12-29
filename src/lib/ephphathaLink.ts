@@ -1,7 +1,7 @@
 import { SOCIAL_LINKS } from '../data/parishContent';
 import { withBase } from './paths';
 
-const DEFAULT_RETURN_URL = 'https://stmarys-hub.github.io/syro-malabar-clt/liturgy';
+const DEFAULT_RETURN_URL = 'https://stmarysyroclt.org/liturgy';
 
 /**
  * Builds a safe deep-link URL to open a specific Syro-Malabar Holy Qurbana

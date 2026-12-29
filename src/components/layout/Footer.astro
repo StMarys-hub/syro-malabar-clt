@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
         <h2 class="font-serif text-lg font-bold text-[#F5DEB3]">Holy Qurbana</h2>
         <ul class="tabular-times mt-3 space-y-2 text-sm text-slate-200">
           <li>
-            <span class="font-semibold text-white">Sunday:</span> 8:00 AM (Mal) &amp; 10:30 AM (Mal/Eng)
+            <span class="font-semibold text-white">Sunday:</span> 8:00 AM (Mal) &amp; 10:30 AM (Eng 1st &amp; 3rd Sun / Mal)
           </li>
           <li>
             <span class="font-semibold text-white">Tue – Fri:</span> 7:00 PM (+ Novenas / Adoration)
@@ -50,23 +50,20 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="font-serif text-lg font-bold text-[#F5DEB3]">Explore Parish</h2>
         <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-slate-200">
+          <li><a href={withBase('/visit')} class="hover:text-white underline-offset-4 hover:underline">First Time Here</a></li>
           <li><a href={withBase('/worship')} class="hover:text-white underline-offset-4 hover:underline">Worship</a></li>
           <li><a href={withBase('/liturgy')} class="hover:text-white underline-offset-4 hover:underline">Daily Readings</a></li>
           <li><a href={withBase('/bulletins')} class="hover:text-white underline-offset-4 hover:underline">Bulletins</a></li>
           <li><a href={withBase('/ministries')} class="hover:text-white underline-offset-4 hover:underline">Ministries</a></li>
           <li><a href={withBase('/apps')} class="hover:text-white underline-offset-4 hover:underline">Parish Apps</a></li>
           <li><a href={withBase('/gallery')} class="hover:text-white underline-offset-4 hover:underline">Photo Gallery</a></li>
-          <li><a href={withBase('/about')} class="hover:text-white underline-offset-4 hover:underline">Parish History</a></li>
+          <li><a href={withBase('/visiting-priests')} class="hover:text-white underline-offset-4 hover:underline">Visiting Priests</a></li>
+          <li><a href={withBase('/about')} class="hover:text-white underline-offset-4 hover:underline">About Parish</a></li>
           <li><a href={withBase('/contact')} class="hover:text-white underline-offset-4 hover:underline">Contact</a></li>
-          <li>
-            <a href={SOCIAL_LINKS.parishOnNet} target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-4 hover:underline">
-              Parish On Net
-            </a>
-          </li>
         </ul>
       </div>
 
-      <!-- Contact & Location -->
+      <!-- Contact & Location (Privacy-safe: links to tap-to-reveal pastoral care on Contact page) -->
       <div>
         <h2 class="font-serif text-lg font-bold text-[#F5DEB3]">Visit &amp; Contact</h2>
         <address class="mt-3 not-italic space-y-2 text-sm text-slate-200">
@@ -75,13 +72,13 @@ const year = new Date().getFullYear();
             <span class="font-semibold text-white">Vicar:</span> {VERIFIED_PARISH_INFO.vicar_name}
           </p>
           <p>
-            <a href="tel:18133182186" class="hover:text-white underline underline-offset-4">
-              {VERIFIED_PARISH_INFO.phone}
+            <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="hover:text-white underline underline-offset-4">
+              {VERIFIED_PARISH_INFO.email}
             </a>
           </p>
           <p>
-            <a href={`mailto:${VERIFIED_PARISH_INFO.email}`} class="hover:text-white underline underline-offset-4">
-              {VERIFIED_PARISH_INFO.email}
+            <a href={withBase('/contact')} class="text-[#F5DEB3] hover:text-white underline underline-offset-4">
+              Urgent Pastoral Care / Sick Calls →
             </a>
           </p>
         </address>

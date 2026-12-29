@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Calendar, ExternalLink } from 'lucide-react';
 import { buildEphphathaReadingUrl } from '../../lib/ephphathaLink';
+import { fetchLiturgyYear } from '../../lib/liturgyClient';
 import { getCharlotteDateIso, getSeasonMeta } from '../../lib/liturgySeasons';
 import type { LiturgicalDay } from '../../types/parish';
 import MarThomaCrossIcon from '../ui/MarThomaCrossIcon';
@@ -9,12 +10,14 @@ interface Props {
   initialDay: LiturgicalDay;
   windowDays: LiturgicalDay[];
   liturgyHref: string;
+  liturgyDataBaseUrl: string;
 }
 
 export default function TodaysLiturgyIsland({
   initialDay,
   windowDays,
   liturgyHref,
+  liturgyDataBaseUrl,
 }: Props) {
   const [day, setDay] = useState<LiturgicalDay>(initialDay);
 
@@ -28,11 +31,13 @@ export default function TodaysLiturgyIsland({
       return;
     }
 
-    // Lazy-load full multi-year dataset only if visitor date is outside the preloaded window
-    import('../../lib/liturgy').then((mod) => {
-      setDay(mod.getLiturgicalDay(todayIso));
+    // Fetch only the active year's static JSON (never bundle multi-year JSON into client JS)
+    const targetYear = Number(todayIso.slice(0, 4));
+    fetchLiturgyYear(targetYear, liturgyDataBaseUrl).then((dataset) => {
+      const found = dataset?.days.find((d) => d.date === todayIso);
+      if (found) setDay(found);
     });
-  }, []);
+  }, [liturgyDataBaseUrl]);
 
   const season = getSeasonMeta(day.season_id);
   const formattedDate = new Date(`${day.date}T12:00:00`).toLocaleDateString('en-US', {

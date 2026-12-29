@@ -115,3 +115,58 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Senior-friendly reading text scale (parity with Parish App A- / A+ toggle) */
+html[data-text-scale='large'] {
+  font-size: 18px;
+}
+
+html[data-text-scale='xlarge'] {
+  font-size: 20px;
+}
+
+/* Print-only helper hidden on screen */
+.print-only {
+  display: none;
+}
+
+/* Crisp black-on-white Sacristy, Lector & Bulletin print stylesheet */
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .sanctuary-card,
+  .sanctuary-card-gold,
+  .print-sheet {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

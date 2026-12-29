@@ -290,7 +290,7 @@ export const SACRAMENTS_LIST = [
     summary:
       'Administered with blessed oil and prayer for spiritual strength, peace, healing, and forgiveness of sins during serious illness or advanced age.',
     guideline:
-      'For hospital visits, emergency sacraments, or Christian funeral arrangements, call the Parish Vicar immediately at 813-318-2186.',
+      'For hospital visits, emergency sacraments, or Christian funeral arrangements, please contact the Parish Vicar immediately via the Urgent Pastoral Care button on our Contact or Worship page.',
   },
   {
     name: 'Holy Orders (Priesthood)',
@@ -501,13 +501,13 @@ export const PARISH_APPS: readonly ParishAppCardItem[] = [
   {
     id: 'ephphatha',
     status: 'active',
-    badge: 'Daily Scripture & Catechism',
+    badge: 'Daily Scripture & Fellowship',
     name: 'Ephphatha — Bible in a Year',
-    tagline: '365-Day Bilingual Scripture Sanctuary',
+    tagline: '365-Day Bilingual Scripture & Fellowship Groups',
     url: 'https://stmarys-hub.github.io/Ephphatha/',
     description:
-      'Structured 365-day Catholic Bible reading companion with English & Malayalam Scripture, daily reflections, and reading progress tracking.',
-    highlights: ['365-Day Reading Plan', 'Audio & Reflections', 'Mobile Friendly'],
+      'A 365-day guided Catholic Bible reading companion with side-by-side English and Malayalam multi-translation Scripture, daily reflections, reading streaks, and Fellowship / Group reading for families, wards, and youth.',
+    highlights: ['EN & Malayalam Multi-Translation', 'Fellowship / Group Reading', '365-Day Plan & Offline'],
     secondaryLinks: [],
   },
   {
@@ -651,7 +651,7 @@ export const PARISH_GALLERY_BASE: readonly ParishGalleryItem[] = [
     id: 'madbaha-sanctuary',
     title: 'The Madbaha (Main Sanctuary & Altar)',
     category: 'Church & Sanctuary',
-    src: '/images/home3.png',
+    src: '/images/home3.webp',
     alt: "Main sanctuary and altar of St. Mary's Syro-Malabar Catholic Church featuring the Risen Christ mural and carved Mar Thoma Cross",
     caption:
       'Our consecrated sanctuary altar adorned with the Risen Lord, the carved wooden Mar Thoma Cross, Our Blessed Mother, and St. Thomas.',

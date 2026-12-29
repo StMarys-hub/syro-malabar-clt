@@ -1,4 +1,293 @@
 ---
-import LegacyRedirect from '../components/ui/LegacyRedirect.astro';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { PARISH_GIVING_PROVISION } from '../config/givingConfig';
+import {
+  SOCIAL_LINKS,
+  VERIFIED_PARISH_INFO,
+  WARD_REPRESENTATIVES,
+} from '../data/parishContent';
+import { withBase } from '../lib/paths';
+
+const GLOSSARY_ITEMS = [
+  {
+    term: 'Holy Qurbana',
+    meaning:
+      'The Eucharistic Liturgy (Mass) of the Syro-Malabar Catholic Church—in full communion with the Pope and the universal Catholic Church.',
+  },
+  {
+    term: 'Madbaha',
+    meaning:
+      'The raised sanctuary area around the altar, representing heaven where the Holy Qurbana is offered.',
+  },
+  {
+    term: 'Mar Thoma Cross',
+    meaning:
+      'The ancient St. Thomas Cross without a corpus, adorned with lotus petals and a descending dove symbolizing the Risen Christ and the Holy Spirit.',
+  },
+  {
+    term: 'Kaikkaran',
+    meaning:
+      'Elected parish Trustees who assist the Parish Vicar in stewardship, finance, and community coordination.',
+  },
+  {
+    term: 'Thirunnal / Perunnal',
+    meaning:
+      'A solemn parish feast day, often celebrated with novenas, Holy Qurbana, and a joyful outdoor procession (Pradakshinam) with ceremonial umbrellas (Muthukkuda).',
+  },
+  {
+    term: 'Pesaha & Dukrana',
+    meaning:
+      'Pesaha is Maundy Thursday (commemorating the Last Supper); Dukrana (July 3) is the solemn Feast of St. Thomas the Apostle.',
+  },
+] as const;
 ---
-<LegacyRedirect to="/contact" label="Contact & Visit Us" />
+
+<BaseLayout
+  title="Plan Your First Visit — What to Expect at Syro-Malabar Holy Qurbana"
+  description="Visiting St. Mary's Syro-Malabar Catholic Church in Charlotte, NC for the first time? Find English & Malayalam Qurbana times, parking, Roman Catholic Communion welcome, and an East Syriac glossary."
+  currentPath="/visit"
+>
+  <PageHero
+    eyebrow="Welcome to St. Mary's Charlotte"
+    title="Plan Your First Visit"
+    subtitle="Whether you are a newly arrived Malayalee family, a Roman Catholic neighbor curious about the Syro-Malabar liturgy, or a friend attending a celebration, you are warmly welcome here."
+  />
+
+  <!-- Quick 5-Second Visitor Essentials -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-3">
+      <article class="sanctuary-card-gold p-6">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Sunday Language Guide
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          English &amp; Malayalam Qurbana
+        </h2>
+        <ul class="tabular-times mt-3 space-y-2 text-sm text-[#475569]">
+          <li>
+            <strong class="text-[#1E293B]">8:00 AM Sunday:</strong> Holy Qurbana in Malayalam.
+          </li>
+          <li>
+            <strong class="text-[#1E293B]">10:30 AM Sunday:</strong>{' '}
+            <span class="rounded bg-[#FEF9E7] px-1.5 py-0.5 font-bold text-[#7A5616]">
+              English on 1st &amp; 3rd Sundays
+            </span>{' '}
+            · Malayalam on 2nd, 4th &amp; 5th Sundays.
+          </li>
+          <li>
+            <strong class="text-[#1E293B]">Duration:</strong> Typically 75–90 minutes. Bilingual projection screens make it easy to follow along.
+          </li>
+        </ul>
+      </article>
+
+      <article class="sanctuary-card p-6">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Roman Catholic Guests
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          In Full Communion with Rome
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#475569]">
+          The Syro-Malabar Church is one of the 23 Eastern Catholic Churches in full communion with the Pope. Attending Sunday Holy Qurbana fulfills your Catholic Sunday Mass obligation, and practicing Catholics in a state of grace are welcome to receive Holy Communion.
+        </p>
+      </article>
+
+      <article class="sanctuary-card p-6">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Arrival &amp; Parking
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          Easy Parking Near I-77
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#475569]">
+          We are located at <strong>{VERIFIED_PARISH_INFO.address_line}</strong> with free paved parking directly surrounding the church and step-free entry. Arrive 10 minutes early to settle in comfortably.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a
+            href={VERIFIED_PARISH_INFO.maps_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
+          >
+            Google Maps Directions ↗
+          </a>
+          <a
+            href={SOCIAL_LINKS.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-4 py-2 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            YouTube Livestream ↗
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- What to Expect During Holy Qurbana -->
+    <div class="mt-12 sanctuary-card p-7 sm:p-8">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        Four Simple Steps
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        What to Expect at Your First Holy Qurbana
+      </h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+          <p class="text-xs font-extrabold text-[#7A5616]">1. Entrance &amp; Praise</p>
+          <p class="mt-1.5 text-sm text-[#475569]">
+            Liturgy opens with joyful hymns, Psalms, and the Trisagion ("Holy God, Holy Mighty, Holy Immortal"). Simply stand and sit along with the congregation.
+          </p>
+        </div>
+        <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+          <p class="text-xs font-extrabold text-[#7A5616]">2. Scripture Readings</p>
+          <p class="mt-1.5 text-sm text-[#475569]">
+            Sundays feature Old Testament, Epistle, and Gospel readings from the official Syro-Malabar Lectionary, followed by the homily.
+          </p>
+        </div>
+        <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+          <p class="text-xs font-extrabold text-[#7A5616]">3. Anaphora &amp; Communion</p>
+          <p class="mt-1.5 text-sm text-[#475569]">
+            During the Eucharistic Prayer, bells chime at the consecration. Holy Communion is offered by intinction (Body and Blood of Christ together) on the tongue.
+          </p>
+        </div>
+        <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+          <p class="text-xs font-extrabold text-[#7A5616]">4. Fellowship &amp; CCD</p>
+          <p class="mt-1.5 text-sm text-[#475569]">
+            After Qurbana, stay and introduce yourself to Fr. Rajeev and parish families. CCD classes and ministry groups gather on Sundays during the school year.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plain-English Syro-Malabar Glossary -->
+  <section class="border-y border-[#E3DCD2] bg-[#F2ECE3]/60 py-14" id="glossary">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+        Plain-English Guide
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+        Common Syro-Malabar Terms You May Hear
+      </h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          GLOSSARY_ITEMS.map((item) => (
+            <article class="sanctuary-card p-5">
+              <h3 class="font-serif text-xl font-bold text-[#1E3A5F]">{item.term}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#475569]">{item.meaning}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Connecting With Wards, Registration & Giving Provision -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="sanctuary-card p-6 sm:p-7 lg:col-span-7">
+        <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+          Neighborhood Community
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+          Parish Family Units (Wards 1 – 5)
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+          Our parish is organized into five neighborhood Family Units (Wards) for monthly prayer meetings, fellowship, and mutual support. Register through Parish On Net or email our Vicar and we will connect you directly with your neighborhood Ward representatives:
+        </p>
+        <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+          {
+            WARD_REPRESENTATIVES.map((w) => (
+              <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] px-3.5 py-2.5 text-xs">
+                <p class="font-extrabold text-[#1E3A5F]">{w.ward}</p>
+                <p class="mt-0.5 text-[#475569]">
+                  {w.rep1} &amp; {w.rep2}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={SOCIAL_LINKS.parishOnNet}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-full bg-[#1E3A5F] px-5 py-2 text-xs font-bold text-white hover:bg-[#13294B]"
+          >
+            Register on Parish On Net ↗
+          </a>
+          <a
+            href={`mailto:${VERIFIED_PARISH_INFO.email}?subject=New%20Family%20Welcome%20%26%20Ward%20Connection`}
+            class="inline-flex rounded-full border border-[#E3DCD2] bg-white px-5 py-2 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+          >
+            Email Vicar to Connect
+          </a>
+        </div>
+      </article>
+
+      <div class="space-y-5 lg:col-span-5">
+        <article class="sanctuary-card-gold p-6">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Stewardship &amp; Offerings
+          </p>
+          <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            Supporting Our Parish
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+            Visitors are never expected to give—your presence at Holy Qurbana is our joy. Registered families manage contributions through Parish On Net, and in-person offertory is welcomed during Qurbana.
+          </p>
+          {
+            PARISH_GIVING_PROVISION.enabled &&
+              (PARISH_GIVING_PROVISION.onlinePortalUrl || PARISH_GIVING_PROVISION.zelleEmail) && (
+                <div class="mt-4 rounded-xl border border-[#C49A45]/45 bg-[#FEF9E7]/60 p-3.5 text-xs text-[#1E293B]">
+                  <p class="font-bold text-[#1E3A5F]">{PARISH_GIVING_PROVISION.headline}</p>
+                  {PARISH_GIVING_PROVISION.zelleEmail && (
+                    <p class="mt-1">
+                      <strong>Zelle:</strong> {PARISH_GIVING_PROVISION.zelleEmail}
+                    </p>
+                  )}
+                  {PARISH_GIVING_PROVISION.onlinePortalUrl && (
+                    <a
+                      href={PARISH_GIVING_PROVISION.onlinePortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-2 inline-flex rounded-full bg-[#1E3A5F] px-4 py-1.5 font-bold text-white"
+                    >
+                      {PARISH_GIVING_PROVISION.onlinePortalLabel} ↗
+                    </a>
+                  )}
+                </div>
+              )
+          }
+          <div class="mt-4">
+            <a
+              href={withBase('/contact#giving')}
+              class="text-xs font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+            >
+              More Giving &amp; Stewardship Details →
+            </a>
+          </div>
+        </article>
+
+        <article class="sanctuary-card p-6">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Clergy Visitors
+          </p>
+          <h3 class="mt-1 font-serif text-xl font-bold text-[#1E3A5F]">
+            Visiting or Local Guest Priest?
+          </h3>
+          <p class="mt-1.5 text-sm text-[#475569]">
+            See our concise welcome guide for visiting Syro-Malabar and local English-speaking priests assisting with Qurbana or confessions.
+          </p>
+          <a
+            href={withBase('/visiting-priests')}
+            class="mt-3 inline-flex text-xs font-bold text-[#235789] hover:text-[#1E3A5F] hover:underline"
+          >
+            Visiting &amp; Guest Priest Guide →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

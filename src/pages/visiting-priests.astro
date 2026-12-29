@@ -1,0 +1,148 @@
+---
+import RevealPhoneIsland from '../components/islands/RevealPhoneIsland';
+import SiteOverrideTextIsland from '../components/islands/SiteOverrideTextIsland';
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { VERIFIED_PARISH_INFO } from '../data/parishContent';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Visiting & Guest Priests — Liturgical Welcome & Sacristy Overview"
+  description="Welcome guide for visiting Syro-Malabar priests and local English-speaking (Latin-rite) guest priests assisting with Holy Qurbana, confessions, and retreats at St. Mary's Charlotte."
+  currentPath="/visiting-priests"
+>
+  <PageHero
+    eyebrow="Clergy Hospitality"
+    title="Welcome, Visiting & Guest Priests"
+    subtitle="We are deeply grateful to visiting Syro-Malabar celebrants and local English-speaking priests from across the Charlotte area who assist our parish with Holy Qurbana, confessions, and retreats."
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Main Liturgical & Sacristy Overview -->
+      <div class="space-y-6 lg:col-span-8">
+        <article class="sanctuary-card-gold p-7">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Pastoral Welcome
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-[#1E3A5F]">
+            Assisting With Holy Qurbana, Liturgy &amp; Confessions
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+            <SiteOverrideTextIsland
+              client:idle
+              slotKey="worship.visiting_priest_note"
+              fallbackText="Visiting Syro-Malabar priests and local English-speaking Catholic priests assisting with Qurbana, confessions, or retreats are warmly welcomed. Please coordinate with Fr. Rajeev Valiyaveettil ahead of your visit so our sacristy and altar servers are ready for you."
+            />
+          </p>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <h3 class="font-serif text-lg font-bold text-[#1E3A5F]">
+                Local English / Latin-Rite Priests
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                When assisting with English Confessions, homilies, retreats, or bi-ritual/concelebrated liturgies, our sanctuary team provides English liturgical texts and clearly marked projection cues. 1st &amp; 3rd Sunday 10:30 AM Qurbana is celebrated in English.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[#E3DCD2] bg-[#FAF8F5] p-4">
+              <h3 class="font-serif text-lg font-bold text-[#1E3A5F]">
+                Visiting Syro-Malabar Celebrants
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                Our parish follows the official Mount St. Thomas First Set Lectionary and East Syriac rubrics. Syro-Malabar vestments, altar books (Malayalam, Manglish, and English), and altar servers are prepared in the sacristy prior to Qurbana.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quick Sacristy & Liturgy Checklist (Zero door codes or private credentials) -->
+        <article class="sanctuary-card p-7">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Practical Reference
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            Before You Arrive at the Sanctuary
+          </h2>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-[#475569]">
+            <li>
+              <strong class="text-[#1E293B]">Location &amp; Arrival:</strong> 715 E Arrowood Rd, Charlotte, NC 28217 (just off I-77). Arriving 15–20 minutes prior to Qurbana allows time to meet our sacristan and altar server coordinator.
+            </li>
+            <li>
+              <strong class="text-[#1E293B]">Faculties / Letter of Good Standing:</strong> Visiting priests from outside the St. Thomas Diocese of Chicago or the Diocese of Charlotte are kindly asked to share their current celebret or Letter of Good Standing with the Parish Vicar beforehand.
+            </li>
+            <li>
+              <strong class="text-[#1E293B]">Printable Readings &amp; Anaphora Sheet:</strong> Use our ink-free Sacristy &amp; Lector view to view or print today&apos;s exact Syro-Malabar readings, co-occurring feast sets, and seasonal Anaphora cues.
+            </li>
+          </ul>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={withBase('/liturgy?view=sacristy')}
+              class="inline-flex rounded-full bg-[#1E3A5F] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#13294B]"
+            >
+              Open Printable Sacristy &amp; Lector Sheet →
+            </a>
+            <a
+              href={withBase('/liturgy#books')}
+              class="inline-flex rounded-full border border-[#E3DCD2] bg-[#FAF8F5] px-5 py-2.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#EEF3F8]"
+            >
+              View Qurbana Texts (EN / ML)
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Sidebar: Direct Vicar Coordination -->
+      <aside class="space-y-6 lg:col-span-4">
+        <article class="sanctuary-card-gold p-6">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Coordinate With Our Vicar
+          </p>
+          <h3 class="mt-1 font-serif text-2xl font-bold text-[#1E3A5F]">
+            {VERIFIED_PARISH_INFO.vicar_name}
+          </h3>
+          <p class="mt-1 text-xs font-semibold text-[#475569]">
+            {VERIFIED_PARISH_INFO.vicar_title} · St. Mary&apos;s Charlotte
+          </p>
+          <div class="mt-4 space-y-3">
+            <a
+              href={`mailto:${VERIFIED_PARISH_INFO.email}?subject=Visiting%20Priest%20Coordination`}
+              class="flex w-full items-center justify-center rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#13294B]"
+            >
+              Email {VERIFIED_PARISH_INFO.email}
+            </a>
+            <div>
+              <RevealPhoneIsland
+                client:visible
+                compact={true}
+                label="Tap to Reveal Vicar Phone"
+              />
+            </div>
+          </div>
+        </article>
+
+        <article class="sanctuary-card p-6">
+          <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-[#7A5616]">
+            Regular Weekly Timings
+          </p>
+          <ul class="tabular-times mt-3 space-y-2 text-sm text-[#475569]">
+            <li><strong class="text-[#1E293B]">Sunday:</strong> 8:00 AM (Mal) · 10:30 AM (Eng 1st &amp; 3rd Sun)</li>
+            <li><strong class="text-[#1E293B]">Tue – Fri:</strong> 7:00 PM Qurbana</li>
+            <li><strong class="text-[#1E293B]">Saturday:</strong> 10:00 AM Qurbana</li>
+            <li><strong class="text-[#1E293B]">Confessions:</strong> Before Qurbana or as scheduled</li>
+          </ul>
+          <a
+            href={VERIFIED_PARISH_INFO.maps_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex text-xs font-bold text-[#235789] hover:underline"
+          >
+            Open Church Directions in Google Maps ↗
+          </a>
+        </article>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

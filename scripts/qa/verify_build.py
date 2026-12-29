@@ -10,6 +10,7 @@ Checks every generated HTML file in `dist/` to ensure:
 
 from __future__ import annotations
 
+import gzip
 import re
 import sys
 from html.parser import HTMLParser
@@ -24,7 +25,10 @@ FORBIDDEN_PATTERNS = [
     re.compile(r"firebaseConfig", re.IGNORECASE),
     re.compile(r"AIzaSy[0-9A-Za-z_-]{20,}"),
     re.compile(r"script\.google\.com/macros", re.IGNORECASE),
+    re.compile(r"tel:1?8133182186"),
 ]
+
+MAX_CLIENT_JS_GZIP_KB = 120
 
 
 class LinkAndAssetParser(HTMLParser):
@@ -94,9 +98,17 @@ def main() -> int:
             if not resolve_dist_target(ref):
                 errors.append(f"{rel_name}: broken internal {tag} reference '{ref}'")
 
-    # Also scan compiled JS bundles for forbidden tokens
+    # Also scan compiled JS bundles for forbidden tokens and enforce gzipped route JS budget
+    max_js_gzip_kb = 0.0
     for jsf in DIST_DIR.rglob("*.js"):
-        js_text = jsf.read_text(encoding="utf-8", errors="ignore")
+        raw_bytes = jsf.read_bytes()
+        gzip_kb = len(gzip.compress(raw_bytes, compresslevel=6)) / 1024.0
+        max_js_gzip_kb = max(max_js_gzip_kb, gzip_kb)
+        if gzip_kb > MAX_CLIENT_JS_GZIP_KB:
+            errors.append(
+                f"{jsf.relative_to(DIST_DIR)}: gzipped JS size {gzip_kb:.1f} KB exceeds {MAX_CLIENT_JS_GZIP_KB} KB budget"
+            )
+        js_text = raw_bytes.decode("utf-8", errors="ignore")
         for pat in FORBIDDEN_PATTERNS:
             if pat.search(js_text):
                 errors.append(f"{jsf.relative_to(DIST_DIR)}: matched forbidden pattern '{pat.pattern}'")
@@ -107,7 +119,8 @@ def main() -> int:
         return 1
 
     print(
-        f"[verify_build] PASS: {len(html_files)} HTML pages & JS bundles verified, "
+        f"[verify_build] PASS: {len(html_files)} HTML pages & JS bundles verified "
+        f"(largest JS gzip: {max_js_gzip_kb:.1f} KB <= {MAX_CLIENT_JS_GZIP_KB} KB), "
         f"{checked_refs} internal links/assets resolved, 0 forbidden tokens."
     )
     return 0
