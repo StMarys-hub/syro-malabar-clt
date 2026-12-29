@@ -1,40 +1,32 @@
 import { useEffect, useState } from 'react';
-import { getCharlotteDateIso } from '../../lib/liturgySeasons';
-import {
-  fetchActiveWebsiteSpotlights,
-  fetchLiveSpecialNotices,
-} from '../../lib/parishApi';
-import {
-  type ParsedParishNotice,
-  parseParishNoticeText,
-} from '../../lib/parishNotice';
+import { fetchActiveWebsiteSpotlights } from '../../lib/parishApi';
 
 interface Props {
-  initialRawText: string;
-  noticeTxtUrl: string;
   bulletinsHref: string;
 }
 
-export default function ParishNoticeBarIsland({
-  initialRawText,
-  noticeTxtUrl,
-  bulletinsHref,
-}: Props) {
-  const [notice, setNotice] = useState<ParsedParishNotice | null>(() =>
-    parseParishNoticeText(initialRawText)
-  );
+interface SpotlightBanner {
+  badge: string;
+  message: string;
+  href: string;
+  linkLabel: string;
+}
+
+export default function ParishNoticeBarIsland({ bulletinsHref }: Props) {
+  const [notice, setNotice] = useState<SpotlightBanner | null>(null);
 
   useEffect(() => {
     let active = true;
 
     async function syncNotice() {
-      // 1. Prioritize active time-bounded Website Spotlight ticker from the Parish App
       try {
         const spotlights = await fetchActiveWebsiteSpotlights();
         if (!active) return;
+
         const tickerSpotlight = spotlights.find(
           (s) => s.display_mode === 'ticker_only' || s.display_mode === 'banner_and_poster'
         );
+
         if (tickerSpotlight && tickerSpotlight.ticker_text) {
           setNotice({
             badge: (tickerSpotlight.category_badge || 'SPECIAL NOTICE').toUpperCase(),
@@ -42,51 +34,11 @@ export default function ParishNoticeBarIsland({
             href: bulletinsHref,
             linkLabel: 'Details →',
           });
-          return;
-        }
-      } catch {
-        // Continue to parish-notice.txt fallback
-      }
-
-      const todayIso = getCharlotteDateIso();
-      let fromFile: ParsedParishNotice | null = null;
-
-      try {
-        const res = await fetch(noticeTxtUrl, { cache: 'no-cache' });
-        if (res.ok) {
-          const txt = await res.text();
-          fromFile = parseParishNoticeText(txt, todayIso);
         } else {
-          fromFile = parseParishNoticeText(initialRawText, todayIso);
+          setNotice(null);
         }
       } catch {
-        fromFile = parseParishNoticeText(initialRawText, todayIso);
-      }
-
-      if (!active) return;
-
-      if (fromFile) {
-        setNotice(fromFile);
-        return;
-      }
-
-      // When parish-notice.txt is empty/expired, automatically surface any Pinned Special Notice from the Parish App
-      const liveRes = await fetchLiveSpecialNotices(3);
-      if (!active) return;
-
-      const pinned = liveRes.notices.find((n) => n.is_pinned);
-      if (pinned) {
-        const summary = pinned.event_date_label
-          ? `${pinned.title} — ${pinned.event_date_label}`
-          : pinned.title;
-        setNotice({
-          badge: (pinned.category_badge || 'PARISH NOTICE').toUpperCase(),
-          message: summary,
-          href: bulletinsHref,
-          linkLabel: 'Details →',
-        });
-      } else {
-        setNotice(null);
+        if (active) setNotice(null);
       }
     }
 
@@ -94,7 +46,7 @@ export default function ParishNoticeBarIsland({
     return () => {
       active = false;
     };
-  }, [initialRawText, noticeTxtUrl, bulletinsHref]);
+  }, [bulletinsHref]);
 
   if (!notice) {
     return null;

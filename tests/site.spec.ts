@@ -101,29 +101,59 @@ test.describe('Syro-Malabar Liturgical Calendar, Readings & Upcoming Choir App',
     await expect(page.getByRole('heading', { name: 'Holy Matrimony', exact: true })).toBeVisible();
   });
 
-  test('renders one-line Parish Notice ribbon when posted and auto-hides when cleared', async ({
+  test('renders Website Spotlight notice ribbon and poster only when published from Parish App, and hides when empty', async ({
     page,
   }) => {
-    // Isolate parish-notice.txt behavior from any live Supabase spotlight/special notices
+    const futureExpiry = new Date(Date.now() + 86_400_000).toISOString();
+    const pastStart = new Date(Date.now() - 60_000).toISOString();
+
+    // 1. When no Website Spotlight notice is active, both notice bar and spotlight stay hidden (no static fallback banner)
     await page.route('**/rest/v1/public_website_notices**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
     );
     await page.route('**/rest/v1/special_notices**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
     );
+    await page.goto(routeUrl('/'));
+    await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
+    await expect(page.locator('#parish-website-spotlight')).toHaveCount(0);
 
+    // 2. When a Website Spotlight notice is active, ribbon and poster appear without showing expiration date
+    await page.unroute('**/rest/v1/public_website_notices**');
+    await page.route('**/rest/v1/public_website_notices**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            id: 'spotlight-test-1',
+            title: "New Year's Eve Vigil",
+            category_badge: 'Feast Day',
+            summary_preview: 'Join us for Adoration and Midnight Holy Qurbana.',
+            description: 'Join us for Adoration and Midnight Holy Qurbana.',
+            event_date_label: 'Thu, Dec 31 at 9:00 PM',
+            location_label: null,
+            flyer_url: 'https://stmarys-hub.github.io/syro-malabar-clt/images/home1.jpg',
+            flyer_mime_type: 'image/jpeg',
+            is_pinned: false,
+            website_display_mode: 'banner_and_poster',
+            ticker_text: "New Year's Eve Vigil — Thu, Dec 31 at 9:00 PM",
+            website_starts_at: pastStart,
+            website_expires_at: futureExpiry,
+            published_at: pastStart,
+          },
+        ]),
+      })
+    );
     await page.goto(routeUrl('/'));
     const noticeBar = page.locator('#parish-notice-bar');
     await expect(noticeBar).toBeVisible();
-    await expect(noticeBar).toContainText('PARISH NOTICE');
-    await expect(noticeBar).toContainText('Christmas Eve Qurbana');
+    await expect(noticeBar).toContainText("New Year's Eve Vigil — Thu, Dec 31 at 9:00 PM");
 
-    // Simulate clearing parish-notice.txt -> bar hides cleanly
-    await page.route('**/parish-notice.txt', (route) =>
-      route.fulfill({ status: 200, contentType: 'text/plain', body: '# No active notice\n' })
-    );
-    await page.goto(routeUrl('/'));
-    await expect(page.locator('#parish-notice-bar')).toHaveCount(0);
+    const spotlight = page.locator('#parish-website-spotlight');
+    await expect(spotlight).toBeVisible();
+    await expect(spotlight).toContainText("New Year's Eve Vigil");
+    await expect(spotlight).not.toContainText('Active until');
   });
 });
 

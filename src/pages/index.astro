@@ -1,6 +1,4 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import LiveBulletinIsland from '../components/islands/LiveBulletinIsland';
 import LiveScheduleIsland from '../components/islands/LiveScheduleIsland';
 import ParishGalleryIsland from '../components/islands/ParishGalleryIsland';
@@ -29,16 +27,6 @@ const startIdx = Math.max(
   ALL_LITURGICAL_DAYS.findIndex((d) => d.date === todayIso) - 2
 );
 const windowLiturgyDays = ALL_LITURGICAL_DAYS.slice(startIdx, startIdx + 45);
-
-let initialNoticeRaw = '';
-try {
-  initialNoticeRaw = fs.readFileSync(
-    path.resolve(process.cwd(), 'public/parish-notice.txt'),
-    'utf-8'
-  );
-} catch {
-  initialNoticeRaw = '';
-}
 
 const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
   ...item,
@@ -167,11 +155,9 @@ const galleryItems = PARISH_GALLERY_BASE.map((item) => ({
     </div>
   </section>
 
-  <!-- One-Line Parish Notice / Urgent Event Timings Ribbon (auto-hides when empty) -->
+  <!-- One-Line Parish Notice Ribbon (only shown when published with "Also show on Official Website") -->
   <ParishNoticeBarIsland
     client:load
-    initialRawText={initialNoticeRaw}
-    noticeTxtUrl={withBase('/parish-notice.txt')}
     bulletinsHref={withBase('/bulletins')}
   />
 

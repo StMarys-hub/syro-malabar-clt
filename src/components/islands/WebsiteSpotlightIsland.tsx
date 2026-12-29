@@ -8,19 +8,6 @@ interface Props {
   bulletinsHref: string;
 }
 
-function formatUntilLabel(iso: string): string {
-  try {
-    return new Date(iso).toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-  } catch {
-    return '';
-  }
-}
-
 function isImagePoster(notice: WebsiteSpotlightNotice): boolean {
   if (!notice.flyer_url) return false;
   if (!notice.flyer_mime_type) return true;
@@ -52,7 +39,6 @@ export default function WebsiteSpotlightIsland({ bulletinsHref }: Props) {
     return null;
   }
 
-  const untilLabel = formatUntilLabel(featured.expires_at);
   const bodyText =
     featured.description && featured.description.trim() !== featured.title.trim()
       ? featured.description
@@ -83,11 +69,6 @@ export default function WebsiteSpotlightIsland({ bulletinsHref }: Props) {
             <span className="inline-flex items-center rounded-full border border-[#C49A45]/45 bg-[#FEF9E7] px-3 py-1 text-xs font-extrabold tracking-[0.06em] uppercase text-[#7A5616]">
               {featured.category_badge || 'Special Notice'}
             </span>
-            {untilLabel && (
-              <span className="inline-flex items-center rounded-full border border-[#E3DCD2] bg-[#EEF3F8] px-3 py-1 text-xs font-bold text-[#1E3A5F]">
-                Active until {untilLabel}
-              </span>
-            )}
           </div>
 
           <h2 className="font-serif text-2xl font-bold leading-tight text-[#13294B] sm:text-3xl">
